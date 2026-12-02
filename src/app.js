@@ -473,7 +473,7 @@ function renderStatus() {
   var over = R.seasonOver(S, k), pre = R.notStarted(S, k);
   var op = opOn(k);
   html += safe('WINTER ARC', function () { return over ? finishCardHTML(k) : pre ? startCardHTML(k) : op ? (k >= OPK.end ? opFinishCardHTML(k) : '') + trackerCardHTML(k) : planCardHTML(k); });
-  if (op) html += safe('TONIGHT', function () { return nudgeHTML(k); });
+  if (op) html += safe('TODAY', function () { return motiveHTML(k); }) + safe('TONIGHT', function () { return nudgeHTML(k); });
   html += safe('TODAY’S BOSS', function () { return over && !R.duelsToday(S, k).length ? '' : duelCardsHTML(k, true); });
   html += safe('TODAY', function () {
     var d = R.getDay(S, k), tot = R.dayTotals(d), ct = R.calTarget(S, k), eb = R.energyBreakdown(S, d), DR = R.dayRules(S, k);
@@ -1666,7 +1666,7 @@ function duelCardsHTML(k, compact) {
 function bossRuleText() {
   var p = R.duelPlan(S), end = S.profile.seasonEnd, last = R.fmtDate(end).slice(4);
   var base = 'You get the day a boss arrives and the day after to beat its challenge. Win and you take their nickname as a title and their weapon, which you open from the boss itself. Miss both days and the boss escapes for good.';
-  if (R.duelOp(S)) { var back = Object.keys(R.duelOp(S).hard || {}).length; return 'OPERATION 79.9 redrew every boss you had not beaten onto a new day up to 30 Dec, at random: one most days, two on some, none in Iceland. ' + (back ? back + ' that had escaped are back with a harder challenge. ' : '') + 'Bosses you beat stay beaten. ' + base; }
+  if (R.duelOp(S)) { var back = Object.keys(R.duelOp(S).hard || {}).length; return R.OP.name + ' put every boss you had not beaten back in the draw, spread at random over the days to 31 Dec, none while you are in Iceland. Each one is set at its most achievable level, and nothing comes back harder. Bosses you beat stay beaten. ' + base; }
   if (!p) return 'One boss a day. ' + base;
   if (!p.doubled) return 'One boss a day for ' + NB + ' days, ' + R.fmtDate(p.start).slice(4) + ' to ' + R.fmtDate(R.duelDay(S, NB - 1)).slice(4) + '. ' + base;
   var close = ' Nothing can be fought after ' + last + ', the last day of the arc.';
@@ -1778,7 +1778,7 @@ function heroesHTML(k) {
       return h.unlocked ? '<button class="shero won" data-act="hero-info" data-s="' + h.slot + '">' + artHTML(h.art, '🌟', '', false, true) + '<i class="shine"></i><span class="rt"><b>' + esc(h.name) + '</b><small>' + esc(h.power) + '</small></span></button>'
         : '<button class="shero locked' + (h.reachable ? '' : ' gone') + '" data-act="hero-info" data-s="' + h.slot + '" aria-label="Secret hero, locked"><span class="clip"><span class="chains gold"></span><span class="lockic gold lk"></span><span class="rt"><b>Secret hero</b><small>' + (h.reachable ? n2(h.need) + 'kg' : 'out of reach') + '</small></span></span></button>';
     }).join('') + '</div>' +
-    '<p class="dim" style="font-size:11.5px;margin:10px 0 0">' + (R.heroOp(S) ? 'OPERATION 79.9: the heroes you had freed stay freed. The rest are spread evenly from 86.5kg, so the last one breaks free at 80.0kg. Only weigh-ins from 13 Nov count.' : 'One hero for every kilogram you lose from your ' + n1(S.profile.startKg) + 'kg start, in a hidden order. It counts the moment you weigh in, and a hero freed stays freed. The eleventh comes at ' + n2(S.profile.startKg - 11) + 'kg.') + '</p></div>';
+    '<p class="dim" style="font-size:11.5px;margin:10px 0 0">' + (R.heroOp(S) ? R.OP.name + ': the heroes you had freed stay freed. The rest are spread evenly from ' + n1(R.OP.startKg) + 'kg, so the last one breaks free at ' + R.OP.heroAt.toFixed(1) + 'kg. Only weigh-ins from ' + R.fmtDate(R.OP.start).slice(4) + ' count.' : 'One hero for every kilogram you lose from your ' + n1(S.profile.startKg) + 'kg start, in a hidden order. It counts the moment you weigh in, and a hero freed stays freed. The eleventh comes at ' + n2(S.profile.startKg - 11) + 'kg.') + '</p></div>';
   return html;
 }
 function n2(v) { return String(Math.round(R.num(v) * 100) / 100); } // two decimals only when they are needed: 89.65, 90.5, 88
@@ -1961,7 +1961,7 @@ function settingsSheet() {
     '<div class="qname" style="margin:18px 0 8px">Your data</div><div class="row"><button class="btn small" data-act="shop">Reward shop</button><button class="btn small" data-act="export">Export backup</button><label class="btn small ghost">Import backup<input type="file" accept="application/json,.json" id="imp" class="sr"></label></div>' +
     '<div class="row" style="margin-top:8px"><button class="btn small ghost" data-act="diag">Diagnostics</button><button class="btn small danger" data-act="reset">Reset everything</button></div>' +
     '<div class="qname" style="margin:18px 0 8px">App version</div><div class="row"><button class="btn small" data-act="app-update">Update the app</button><span class="dim" style="font-size:11.5px;align-self:center">Gets the newest version and reloads</span></div>' +
-    '<p class="dim" id="app-ver" style="font-size:11px;margin-top:16px">Ascend V24 · data v' + S.version + ' · stored on this device' + (connected() ? ' + your cloud copy' : '') + '.</p>';
+    '<p class="dim" id="app-ver" style="font-size:11px;margin-top:16px">Ascend V25 · data v' + S.version + ' · stored on this device' + (connected() ? ' + your cloud copy' : '') + '.</p>';
   openLayer(html);
   $$('[data-set]').forEach(function (inp) { inp.addEventListener('change', function () { setPath(inp.dataset.set, inp.dataset.text ? inp.value.trim().slice(0, 30) || 'Pavi' : inp.value, !!inp.dataset.text, inp); }); });
   $$('[data-week]').forEach(function (sel) { sel.addEventListener('change', function () { R.freezeDays(S, today()); S.week.pattern[+sel.dataset.week] = sel.value; persist(); render(); toast('Weekly pattern updated from today.'); }); });
@@ -2142,7 +2142,7 @@ function restartNote() {
   toast('Winter Arc now starts on ' + R.fmtDate(S.profile.startDate) + ' at ' + n1(S.profile.startKg) + 'kg. Everything you logged before is kept. XP, bosses and heroes begin from day one.', { icon: '❄️', ms: 12000 });
 }
 
-/* ───────────── OPERATION 79.9 (13 Nov – 31 Dec): the tracker, the deficit bank, the checklist sheets, the reviews ───────────── */
+/* ───────────── the operation (its dates and numbers live in R.OP): the tracker, the deficit bank, the checklist sheets, the reviews ───────────── */
 QCOL.bowl = 'var(--protein)'; QCOL.treat = 'var(--gold)'; QCOL.weigh = 'var(--holo)';
 var OPK = R.OP, opChoice = { lvl: 'moderate', walk: 20, int: 'medium' }, opIntroDue = false;
 function opOn(k) { return R.inOp(S, k || today()); }
@@ -2152,23 +2152,23 @@ function dShort(k) { return esc(R.fmtDate(k).slice(4)); }
    (Settings → Restore an earlier version), and nothing logged is changed. */
 function opStart() {
   if (R.hasOp(S)) return;
-  try { backupLocal('Before OPERATION 79.9'); } catch (e) { reportErr(e, 'operation backup'); }
+  try { backupLocal('Before ' + R.OP.name); } catch (e) { reportErr(e, 'operation backup'); }
   if (R.ensureOp(S, today())) { opIntroDue = true; try { persist(); } catch (e2) { reportErr(e2, 'operation save'); } }
 }
 function opNudgeText() { try { var k = today(), m = R.opMissing(S, k); return m.length ? m.join(' · ') : ''; } catch (e) { return ''; } }
-/* ── Home: the 79.9 Tracker ── */
+/* ── Home: the weight tracker ── */
 function trackerCardHTML(k) {
   var t = R.opTracker(S, k), day = R.diffDays(OPK.start, k) + 1, total = R.diffDays(OPK.start, OPK.end) + 1, mode = R.opMode(S, k);
   var label = { green: 'ON TRACK', amber: 'BEHIND', red: 'BEHIND', hold: 'HOLD', none: 'WEIGH IN' }[t.state];
   var detail = t.state === 'none' ? 'Log this morning’s weight to start the tracker' : t.state === 'hold' ? 'Iceland: hold your level. Next weigh-in Tue 15 Dec' : t.diff < 0 ? n1(-t.diff) + 'kg ahead of the line' : t.diff === 0 ? 'Exactly on the line' : n1(t.diff) + 'kg behind the line';
   var span = OPK.startKg - OPK.target, ticks = t.checkpoints.slice(0, -1).map(function (c) { return '<i class="tk' + (c.hit === true ? ' hit' : c.hit === false ? ' miss' : '') + '" style="left:' + (100 * (OPK.startKg - c.kg) / span).toFixed(1) + '%"></i>'; }).join('');
   var pos = Math.max(0, Math.min(100, 100 * (OPK.startKg - t.cur) / span));
-  return '<button class="win opcard optrack lift st-' + t.state + '" data-act="op-track" aria-label="OPERATION 79.9 tracker: ' + esc(label) + '. ' + esc(detail) + '">' +
-    '<div class="win-h"><div class="win-t">OPERATION 79.9</div><div class="win-s">Day ' + day + ' of ' + total + ' · ' + t.daysLeft + ' day' + (t.daysLeft === 1 ? '' : 's') + ' left' + (mode === 'iceland' ? ' · Iceland' : mode === 'off' ? ' · day off' : '') + '</div></div>' +
+  return '<button class="win opcard optrack lift st-' + t.state + '" data-act="op-track" aria-label="' + esc(R.OP.name) + ' tracker: ' + esc(label) + '. ' + esc(detail) + '">' +
+    '<div class="win-h"><div class="win-t">' + esc(R.OP.name) + '</div><div class="win-s">Day ' + day + ' of ' + total + ' · ' + t.daysLeft + ' day' + (t.daysLeft === 1 ? '' : 's') + ' left' + (mode === 'iceland' ? ' · Iceland' : mode === 'off' ? ' · day off' : '') + '</div></div>' +
     '<div class="op-top"><div class="op-big"><b class="num">' + n1(t.cur) + '</b><span>kg' + (t.weighed ? ' · logged ' + (t.age === 0 ? 'today' : t.age === 1 ? 'yesterday' : dShort(t.curDay)) : ' · start weight') + '</span></div>' +
     '<div class="op-state"><span class="op-pill">' + label + '</span><span class="op-detail" id="op-detail">' + esc(detail) + '</span></div></div>' +
     '<div class="op-line" aria-hidden="true"><div class="op-fill" style="width:' + pos.toFixed(1) + '%"></div>' + ticks + '<i class="op-me" style="left:' + pos.toFixed(1) + '%"></i></div><div class="op-ends"><span>' + n1(OPK.startKg) + '</span><span>79.9</span></div>' +
-    '<div class="plan3"><div><span>7-day average</span><b>' + (t.avg7 != null ? n1(t.avg7) + 'kg' : '—') + '</b></div><div><span>' + (t.next ? 'Next: ' + dShort(t.next.date) : 'Finish') + '</span><b style="color:var(--kcal)">' + (t.next ? n1(t.next.kg) + 'kg' : '79.9kg') + '</b></div><div><span>To go</span><b style="color:var(--holo)">' + n1(t.toGo) + 'kg</b></div></div>' +
+    '<div class="plan3"><div><span>7-day average</span><b>' + (t.avg7 != null ? n1(t.avg7) + 'kg' : '—') + '</b></div><div><span>' + (t.next ? 'Next: ' + dShort(t.next.date) : 'Finish') + '</span><b style="color:var(--kcal)">' + (t.next ? n1(t.next.kg) + 'kg' : R.OP.target.toFixed(1) + 'kg') + '</b></div><div><span>To go</span><b style="color:var(--holo)">' + n1(t.toGo) + 'kg</b></div></div>' +
     (t.warn ? '<div class="op-warn" id="op-warn">' + esc(t.warn) + '</div>' : t.stale ? '<div class="op-warn soft">Last weigh-in was ' + t.age + ' days ago. Weigh in tomorrow morning so this is real.</div>' : '') +
     '</button>';
 }
@@ -2178,8 +2178,8 @@ function trackerSheet() {
     var st = c.hit === true ? '<span class="status hit">hit</span>' : c.hit === false ? '<span class="status over">+' + n1(c.actual - c.kg) + 'kg</span>' : c.date < k ? '<span class="status under">no weigh-in</span>' : '<span class="dim">' + c.daysLeft + 'd</span>';
     return '<tr><td>' + dShort(c.date) + (c.date === '2026-12-25' ? ' <span class="dim">· hardest</span>' : '') + '</td><td>' + n1(c.kg) + '</td><td>' + (c.actual != null ? n1(c.actual) : '—') + '</td><td>' + st + '</td></tr>';
   }).join('');
-  openLayer('<div class="grab"></div><div class="win-h"><div class="win-t">OPERATION 79.9</div><div class="win-s">13 Nov – 31 Dec</div></div>' +
-    '<p class="muted" style="margin:-4px 0 10px;font-size:13.5px">86.5kg to 79.9kg. Each checkpoint is judged on the weight you log that morning: at or under the line is a hit. On 31 Dec anything above 79.9 is not done.</p>' +
+  openLayer('<div class="grab"></div><div class="win-h"><div class="win-t">' + esc(R.OP.name) + '</div><div class="win-s">' + R.fmtDate(R.OP.start).slice(4) + ' – ' + R.fmtDate(R.OP.end).slice(4) + '</div></div>' +
+    '<p class="muted" style="margin:-4px 0 10px;font-size:13.5px">' + n1(R.OP.startKg) + 'kg to ' + R.OP.target.toFixed(1) + 'kg. Each checkpoint is judged on the weight you log that morning: at or under the line is a hit. On 31 Dec anything above ' + R.OP.target.toFixed(1) + ' is not done.</p>' +
     '<div class="scroll-x"><table class="tbl ptbl"><thead><tr><th>Checkpoint</th><th>Line</th><th>You</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
     '<div style="margin-top:12px"><div class="kv"><span>Current weight</span><b>' + n1(t.cur) + 'kg</b></div><div class="kv"><span>The line for that day</span><b>' + n1(t.plan) + 'kg</b></div><div class="kv"><span>7-day average (for context)</span><b>' + (t.avg7 != null ? n1(t.avg7) + 'kg' : '—') + '</b></div><div class="kv"><span>Lost since 13 Nov</span><b>' + n1(Math.max(0, t.lost)) + 'kg of 6.6</b></div>' +
     '<div class="kv"><span>Heroes freed</span><b>' + hs.unlocked + ' of ' + hs.total + (hs.current ? ' · next at ' + n2(hs.current.need) + 'kg' : '') + '</b></div></div>' +
@@ -2200,7 +2200,7 @@ function bankSheet() {
   var k = today(), b = R.opBank(S, k);
   var rows = b.days.slice().reverse().map(function (x) { return '<tr><td>' + dShort(x.day) + (x.mode === 'iceland' ? ' <span class="dim">Iceland</span>' : x.mode === 'off' ? ' <span class="dim">day off</span>' : '') + '</td><td style="text-align:right">' + (x.missing ? '<span class="dim">not logged</span>' : '<b style="color:' + (x.deficit < 0 ? 'var(--bad)' : 'var(--good)') + '">' + sgn(x.deficit) + '</b>') + '</td></tr>'; }).join('');
   openLayer('<div class="grab"></div><div class="win-h"><div class="win-t" style="color:var(--good)">DEFICIT BANK</div><div class="win-s">' + n0(b.banked) + ' of ' + n0(b.need) + '</div></div>' +
-    '<p class="muted" style="margin:-4px 0 10px;font-size:13.5px">About 6.1kg of fat is 47,000 kcal. Every day you log food, its deficit (burn minus food) goes in. A surplus comes out, holiday or not. A day with no food logged banks nothing.</p>' +
+    '<p class="muted" style="margin:-4px 0 10px;font-size:13.5px">About ' + n1(R.OP.startKg - R.OP.target) + 'kg of fat is ' + n0(R.OP.need) + ' kcal. Every day you log food, its deficit (burn minus food) goes in. A surplus comes out, holiday or not. A day with no food logged banks nothing. Iceland is counted at about ' + n0(R.OP.icelandDeficit) + ' a day, so the diet days do not carry it.</p>' +
     '<div class="kv"><span>Banked</span><b>' + n0(b.banked) + ' kcal · about ' + n1(b.kgFat) + 'kg of fat</b></div><div class="kv"><span>Left</span><b>' + n0(b.left) + ' kcal</b></div><div class="kv"><span>Diet days left</span><b>' + b.dietLeft + ' of ' + b.dietTotal + '</b></div><div class="kv"><span>Needed on each of them</span><b>' + (b.perDay != null ? n0(b.perDay) + ' kcal' : '—') + '</b></div><div class="kv"><span>Where the plan says you should be</span><b>' + n0(b.should) + ' kcal</b></div>' +
     (b.missing.length ? '<div class="alert" style="margin-top:10px"><span>📝</span><div>' + b.missing.length + ' diet day' + (b.missing.length === 1 ? ' has' : 's have') + ' no food logged (' + b.missing.slice(-4).map(dShort).join(', ') + '). Log them from the Log tab and they count.</div></div>' : '') +
     '<p class="dim" style="font-size:12px;margin:10px 0 6px">Burn = 1,900 + 35 per 1,000 steps + gym (light 175, moderate 275, high 325) + football (11.2 a minute; low ×0.75, high ×1.2) + incline walk (7 a minute). These are estimates: the scale has the final word.</p>' +
@@ -2229,25 +2229,30 @@ function reviewSheet() {
     '<p class="op-verdict" style="margin-top:12px">' + esc(w.line) + '</p><p class="dim" style="font-size:12px;margin:8px 0 0">One bad day is one day. The fix is always the next one: 1,450, protein, steps.</p>' +
     '<div class="row end" style="margin-top:14px"><button class="btn small ghost" data-act="op-bank">Deficit bank</button><button class="btn small" data-act="close">Close</button></div>');
 }
+/* one line a day, written for this operation */
+function motiveHTML(k) {
+  var m = R.opMotive(k); if (!m) return '';
+  return '<div class="win opcard opmotive" style="--c:var(--holo)"><div class="win-h"><div class="win-t">TODAY</div><div class="win-s">' + dShort(k) + '</div></div><p class="mline">' + esc(m) + '</p></div>';
+}
 function verseCardHTML(k) {
   var v = R.opVerse(k); if (!v) return '';
   return '<a class="win opcard opverse lift" style="--c:var(--gold)" href="' + esc(v.url) + '" target="_blank" rel="noopener" id="op-verse"><div class="win-h"><div class="win-t">TODAY’S VERSE</div><div class="win-s">' + v.n + ' of ' + v.total + '</div></div>' +
-    '<div class="vref">' + esc(v.ref) + '</div><p class="vline">' + esc(v.line) + '</p><div class="row between" style="font-size:12.5px"><span class="dim">In short, in our own words</span><span class="gold">Read it in the NIV ›</span></div></a>';
+    '<div class="vref">' + esc(v.ref) + '</div><p class="vline">Tap to read it in full, in the NIV.</p><div class="row between" style="font-size:12.5px"><span class="dim">New International Version</span><span class="gold">Open the verse ›</span></div></a>';
 }
 function opFinishCardHTML(k) {
   var f = R.opFinish(S, k); if (!f) return '';
-  if (!f.weighed) return '<div class="win opcard opfinish" style="--c:var(--gold)"><div class="win-h"><div class="win-t">THE FINAL WEIGH-IN</div><div class="win-s">31 Dec</div></div><p class="muted" style="margin:0 0 10px">This is the one that counts. Fasted, after the toilet. 79.9 or under and OPERATION 79.9 is done.</p><button class="btn primary" data-act="weigh">Weigh in</button></div>';
-  return '<button class="win opcard opfinish lift ' + (f.done ? 'won' : 'short') + '" style="--c:' + (f.done ? 'var(--gold)' : 'var(--warn)') + '" data-act="op-finish"><div class="win-h"><div class="win-t">' + (f.done ? 'OPERATION 79.9 · DONE' : 'OPERATION 79.9 · NOT DONE') + '</div><div class="win-s">31 Dec</div></div>' +
-    '<div class="plan3"><div><span>Final weight</span><b style="color:var(--holo)">' + n1(f.kg) + 'kg</b></div><div><span>Target</span><b>79.9kg</b></div><div><span>Since 13 Nov</span><b style="color:var(--good)">−' + n1(Math.max(0, f.lostOp)) + 'kg</b></div></div>' +
+  if (!f.weighed) return '<div class="win opcard opfinish" style="--c:var(--gold)"><div class="win-h"><div class="win-t">THE FINAL WEIGH-IN</div><div class="win-s">31 Dec</div></div><p class="muted" style="margin:0 0 10px">This is the one that counts. Fasted, after the toilet. ' + R.OP.target.toFixed(1) + ' or under and ' + R.OP.name + ' is done.</p><button class="btn primary" data-act="weigh">Weigh in</button></div>';
+  return '<button class="win opcard opfinish lift ' + (f.done ? 'won' : 'short') + '" style="--c:' + (f.done ? 'var(--gold)' : 'var(--warn)') + '" data-act="op-finish"><div class="win-h"><div class="win-t">' + (f.done ? 'OPERATION ' + R.OP.target.toFixed(1) + ' · DONE' : 'OPERATION ' + R.OP.target.toFixed(1) + ' · NOT DONE') + '</div><div class="win-s">31 Dec</div></div>' +
+    '<div class="plan3"><div><span>Final weight</span><b style="color:var(--holo)">' + n1(f.kg) + 'kg</b></div><div><span>Target</span><b>' + R.OP.target.toFixed(1) + 'kg</b></div><div><span>Since ' + R.fmtDate(R.OP.start).slice(4) + '</span><b style="color:var(--good)">−' + n1(Math.max(0, f.lostOp)) + 'kg</b></div></div>' +
     '<div class="row between" style="margin-top:8px;font-size:13px"><span class="muted">' + (f.confirmed ? 'Confirmed' : 'Tap to confirm your weigh-in') + '</span><span class="holo">See the season ›</span></div></button>';
 }
 function opFinishSheet() {
   var k = today(), f = R.confirmOpFinish(S, k); if (!f) return; persist();
   var row = function (a, b) { return '<div class="kv"><span>' + a + '</span><b>' + b + '</b></div>'; };
   if (f.done && S.player.opFinishSeen !== f.kg) { S.player.opFinishSeen = f.kg; persist(true); beep('level'); vib([120, 60, 120, 60, 200]); confetti(110, true); }
-  openLayer('<div class="grab"></div><div class="win-h"><div class="win-t" style="color:' + (f.done ? 'var(--gold)' : 'var(--warn)') + '">' + (f.done ? 'OPERATION 79.9: DONE' : 'OPERATION 79.9: NOT DONE') + '</div><button class="btn small ghost" data-act="close">Close</button></div>' +
-    '<p style="margin:-4px 0 12px;font-size:14px">' + (f.done ? 'You weighed ' + n1(f.kg) + 'kg on 31 Dec. Target met.' : 'You weighed ' + n1(f.kg) + 'kg on 31 Dec, ' + n1(f.over) + 'kg above 79.9. That is not the target, and the app will not call it one. It is still ' + n1(Math.max(0, f.lostOp)) + 'kg lost in ' + f.days + ' days.') + '</p>' +
-    '<div class="qname">The weight</div>' + row('Since 13 Nov (86.5kg)', '−' + n1(f.lostOp) + 'kg') + row('Since 14 Sept (90.5kg)', '−' + n1(f.lostSeason) + 'kg') + row('Since the start of the year (100kg)', '<span class="holo">−' + n1(f.lostYear) + 'kg</span>') +
+  openLayer('<div class="grab"></div><div class="win-h"><div class="win-t" style="color:' + (f.done ? 'var(--gold)' : 'var(--warn)') + '">' + (f.done ? '' + R.OP.name + ': DONE' : '' + R.OP.name + ': NOT DONE') + '</div><button class="btn small ghost" data-act="close">Close</button></div>' +
+    '<p style="margin:-4px 0 12px;font-size:14px">' + (f.done ? 'You weighed ' + n1(f.kg) + 'kg on 31 Dec. Target met.' : 'You weighed ' + n1(f.kg) + 'kg on 31 Dec, ' + n1(f.over) + 'kg above ' + R.OP.target.toFixed(1) + '. That is not the target, and the app will not call it one. It is still ' + n1(Math.max(0, f.lostOp)) + 'kg lost in ' + f.days + ' days.') + '</p>' +
+    '<div class="qname">The weight</div>' + row('Since ' + R.fmtDate(R.OP.start).slice(4) + ' (' + n1(R.OP.startKg) + 'kg)', '−' + n1(f.lostOp) + 'kg') + row('Since 14 Sept (90.5kg)', '−' + n1(f.lostSeason) + 'kg') + row('Since the start of the year (100kg)', '<span class="holo">−' + n1(f.lostYear) + 'kg</span>') +
     '<div class="qname" style="margin-top:12px">The season</div>' + row('Perfect days', f.perfect + ' of ' + f.days) + row('Deficit banked', n0(f.banked) + ' of ' + n0(f.need) + ' kcal') + row('Checkpoints hit', f.checkpointsHit + ' of ' + f.checkpoints) + row('Best perfect-day streak', f.bestStreak + ' days') + row('Best protein streak', f.bestProtein + ' days') + row('Bosses beaten', f.bossesWon + ' of ' + f.bossesTotal) + row('Heroes freed', f.heroes + ' of ' + f.heroesTotal) +
     '<div class="row end" style="margin-top:14px"><button class="btn small ghost" data-act="finish">The whole Winter Arc</button><button class="btn small" data-act="export">Export a backup</button></div>');
 }
@@ -2311,7 +2316,7 @@ function opIntro() {
   if (!opIntroDue) return; if ($('.ceremony') || $('#splash') || $('#layer').innerHTML || $('.notice') || evShowing || evQueue.length) { setTimeout(opIntro, 800); return; }
   opIntroDue = false; var k = today(), ds = R.duelSummary(S, k), hs = R.heroStatus(S, k), back = R.duelOp(S) ? Object.keys(R.duelOp(S).hard).length : 0;
   beep('level'); vib([80, 40, 120]);
-  ceremony('A NEW SEASON', '79.9', '86.5kg to 79.9kg by 31 Dec.\n1,450 kcal a day · protein 150–160g · 47,000 kcal to bank.\n' + (ds.total - ds.won) + ' bosses are back in the draw' + (back ? ', ' + back + ' of them harder' : '') + '. ' + (hs.total - hs.unlocked) + ' heroes break free by 80.0kg.\nEverything you logged is kept.', 'rank', function () { try { trackerSheet(); } catch (e) { reportErr(e, 'tracker'); } });
+  ceremony('A NEW SEASON', R.OP.target.toFixed(1), n1(R.OP.startKg) + 'kg to ' + R.OP.target.toFixed(1) + 'kg by 31 Dec.\n' + n0(R.OP.cal) + ' kcal a day · protein ' + R.OP.protein + 'g · ' + n0(R.OP.need) + ' kcal to bank.\n' + (ds.total - ds.won) + ' bosses are back in the draw, every one at its easiest level. ' + (hs.total - hs.unlocked) + ' heroes break free by ' + R.OP.heroAt.toFixed(1) + 'kg.\nEverything you logged is kept.' + (ds.total - ds.won) + ' bosses are back in the draw' + (back ? ', ' + back + ' of them harder' : '') + '. ' + (hs.total - hs.unlocked) + ' heroes break free by 80.0kg.\nEverything you logged is kept.', 'rank', function () { try { trackerSheet(); } catch (e) { reportErr(e, 'tracker'); } });
 }
 
 /* ───────────── system notice ───────────── */

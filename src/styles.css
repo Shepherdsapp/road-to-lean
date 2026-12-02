@@ -1369,3 +1369,7 @@ button,a,[data-act],.tab,.tile{touch-action:manipulation;-webkit-tap-highlight-c
 .bigart>.art{position:absolute;inset:0}
 .bigart .shine{position:absolute;inset:0;z-index:2;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.dropb{animation:none}.dcar{transition:none}}
+
+/* V25 · the daily line */
+.opmotive{cursor:default}
+.mline{margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--ink)}

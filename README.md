@@ -292,3 +292,26 @@ minimum could stretch one column to the full screen width, pushing the page abou
 then let you pinch and the Bosses tab sat zoomed. The grids use `minmax(0,1fr)` now, every tab measures exactly the
 viewport width, and the page is pinned: `maximum-scale=1,user-scalable=no` plus `touch-action:pan-y` on the body, so
 it only scrolls up and down. Rows that genuinely scroll sideways (`.scroll-x`, `.nodes`) keep their own gestures.
+
+## V25 · OPERATION 80.0 (2 Dec 2026)
+
+OPERATION 79.9 is replaced in place by **OPERATION 80.0**: 85.4kg on Sat 28 Nov to **80.0kg on Thu 31 Dec**.
+Everything logged, every boss beaten and every hero freed is kept; `ensureOp` now upgrades a running season
+(`s.op.v` 1 → 2) instead of only starting one.
+
+- **Bank restarted** at 41,580 kcal (5.4kg of fat). Iceland is credited at about 500 kcal a day, so the diet days
+  are not asked to carry the holiday.
+- **Targets:** 1,450 kcal (floor 1,300), 170g protein, fat under 50g, fibre 25g+, 3L water. One treat of 150 kcal
+  or less, **football days only**.
+- **Burn:** base 1,900, 35 kcal per 1,000 steps, football 700/hour, gym 240 for the weights plus 7/min incline —
+  about 450 for a session with a 30-minute walk.
+- **Week:** Sun/Mon/Sat gym (13k steps), Tue and Fri football (10k), Wed/Thu rest (18k).
+- **Special days:** Iceland 8–13 Dec at ~2,300 with no weigh-in until home; 21 Dec is a normal diet day; Christmas
+  Day is the only cheat day, at 2,200.
+- **Checkpoints:** 5 Dec 83.8 · 8 Dec 83.3 · 14 Dec 83.0 · 21 Dec 81.7 · 24 Dec 81.2 · 26 Dec 81.5 · 31 Dec 80.0.
+- **Bosses:** every one still standing goes back in the draw, spread over the days to 31 Dec with none during
+  Iceland, and **every challenge drops to its easiest level** (`duels.op.easy`). Nothing returns harder any more.
+- **Heroes:** those already freed stay freed; the rest are spread from 85.4kg so the last frees at 80.1kg.
+- **A line of motivation a day** on Home (`OP_MOTIVE`, lined up with the calendar).
+- **The verse card** now carries the reference and opens the full passage in the NIV. The NIV is copyrighted, so
+  the app does not reproduce its text, and the summary written in our own words has been removed.
