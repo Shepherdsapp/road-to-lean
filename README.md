@@ -315,3 +315,42 @@ Everything logged, every boss beaten and every hero freed is kept; `ensureOp` no
 - **A line of motivation a day** on Home (`OP_MOTIVE`, lined up with the calendar).
 - **The verse card** now carries the reference and opens the full passage in the NIV. The NIV is copyrighted, so
   the app does not reproduce its text, and the summary written in our own words has been removed.
+
+## KAIZEN · Agent: Ice (2 Dec 2026) — the final release
+
+The app is renamed **KAIZEN** ("small improvement, every day") with a new logo, *The Climb*: a white peak against a
+red rising sun on a red horizon. Home-screen icons (`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`), the
+manifest, the page title, the header mark and the splash all carry it. Storage keys are unchanged (`rtl_*`), so the
+rename touches no saved data.
+
+**Season (`s.op.v` 3).** `ensureOp` now upgrades any older season it finds — before this, `opStart` returned as soon as
+*any* season existed, so the V25 change from OPERATION 79.9 to 80.0 never reached a phone that already had 79.9. On
+upgrade every day before today is frozen with the targets it was judged by, so no past tick, streak, XP or level moves;
+the new targets apply from today. Days from 13 Nov stay judged by the operation's checklist (`OP.judgeFrom`).
+
+- **Deficit bank from 0.** It restarts on the day of the upgrade, sized from the latest weigh-in to 80.0kg at 7,700 kcal
+  a kg (`s.op.bank`). Iceland is still credited at 500 a day.
+- **Bosses.** Every boss not yet beaten — escaped or still to come — goes back in the draw from today to 31 Dec, none
+  during Iceland. Each challenge drops to its *Ice* level (`DUEL_ICE`, about half the old easiest), and **no boss
+  escapes any more**: once its day comes it waits until 31 Dec. Home shows three at most, then "N more waiting". The
+  Bosses screen shows how many a day it takes to finish them all.
+
+**Screens.** Home now reads: tracker → focus line → the few alerts that matter (penalty quest, eating too little today,
+losing too fast) → today's numbers → checklist → bank → bosses → session → verse. Gone: the weekly boss, home abs &
+supplements, and the stack of nags (hero proximity, weigh-in, steps not logged, yesterday under the floor, lean mass,
+InBody due, photos due, fibre, strength drops, deload, fortnightly review). The **Stats tab is removed**; the title
+picker moved to the bottom of Bosses. The dock is Home · Bosses · Log · ✚ · Body · Aura · Settings.
+
+**Look and speed.** Cards no longer blur what scrolls behind them (that was the main scroll stutter on iPhone); they are
+painted glass with stacked shadows instead. Every hero, boss and weapon picture carries a holographic foil (`.art>.ho`),
+which sweeps once in an open sheet. The always-on shimmers, breaths and pulses on Home and Bosses are stopped. The
+roster draws only what is on screen. The old 8-second card opening (and its 15 MB of video) is replaced by a 3.6-second
+one built from transforms only: your latest freed hero between six of the bosses waiting for you, a frost line, then
+the logo builds itself. The Bosses screen's roster grid was also closed in the wrong place since V23, which put the
+trials inside the grid; fixed.
+
+**Storage.** When the phone's storage is full, the three local backups now give way (oldest first) so today's data is
+always saved.
+
+Tests: `node test/run-core.js` (126) and `node test/op-tests.js` (48), including upgrades from 79.9 and from 80.0 with
+XP, level, past ticks and every logged day checked unchanged.

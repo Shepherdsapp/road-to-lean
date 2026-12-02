@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#04080f">
+<meta name="theme-color" content="#050306">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ascend">
+<meta name="apple-mobile-web-app-title" content="KAIZEN">
 <meta name="description" content="Pavi's levelling fitness tracker: food logging, bosses, ranks, InBody scans and a new anime character with a blazing aura every day.">
-<title>Ascend</title>
+<title>KAIZEN</title>
 <script>document.documentElement.className += ' js';</script>
-<meta name="build" content="2535372222b1">
+<meta name="build" content="01969b1b2236">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1074,107 +1074,99 @@ html:not(.light) .btn.primary{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10
 #splash{animation-delay:20s}
 .sp-logo.rk{width:96px;height:96px;filter:drop-shadow(0 0 22px rgba(255,120,40,.85));animation:pop .9s var(--spring)}
 .sp-logo.rk path{stroke-dasharray:330;stroke-dashoffset:0}
-#splash.intro{background:radial-gradient(60% 40% at 50% 46%,#2a0a14,#0b0507 72%),#0b0507;overflow:hidden}
-#splash.intro>:not(.iz){position:relative;z-index:2}
-#splash.intro .sp-skip,#splash.intro .sp-ver{position:absolute}
-#splash.intro .sp-logo,#splash.intro .sp-t,#splash.intro .sp-s,#splash.intro .sp-v{opacity:0;animation:none}
-#splash.intro .sp-t{background:linear-gradient(90deg,#FFE08A,#fff 40%,#FF7A1A 70%,#E2261C);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,110,30,.7))}
-#splash.intro .sp-s{color:#FFB070}
-#splash.intro .sp-v cite{color:#FFD9B8}
-#splash.p-reveal .sp-logo{animation:rkPop .75s cubic-bezier(.2,1.6,.4,1) .05s forwards}
-#splash.p-reveal .sp-logo path{animation:rkDraw .55s ease-out both}
-#splash.p-reveal .sp-logo path:nth-child(1){animation-delay:.1s}#splash.p-reveal .sp-logo path:nth-child(2){animation-delay:.22s}#splash.p-reveal .sp-logo path:nth-child(3){animation-delay:.34s}
-#splash.p-reveal .sp-t{animation:rkTitle .8s cubic-bezier(.2,.9,.2,1) .3s forwards}
-#splash.p-reveal .sp-s{animation:rise .7s .55s var(--spring) forwards}
-#splash.p-reveal .sp-v{animation:rise .7s .8s var(--spring) forwards}
+
+
+
+
+
+
+
+
+
+
+
+
+
 @keyframes rkPop{0%{opacity:0;transform:scale(.2) translateY(30px)}60%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:none}}
 @keyframes rkDraw{from{stroke-dashoffset:330}to{stroke-dashoffset:0}}
 @keyframes rkTitle{0%{opacity:0;letter-spacing:.9em;transform:scale(1.25)}100%{opacity:1;letter-spacing:.22em;transform:none}}
 
-.iz{position:absolute;inset:0;z-index:0;pointer-events:none;--cw:min(60vw,280px,40vh);--cy:46%}
-.iz-neb,.iz-neb i,.iz-fx,.iz-stage,.iz-flash{position:absolute;inset:0}
-.iz-neb i{display:block;opacity:.0;transition:opacity 1s ease}
-.iz-neb i:nth-child(1){background:radial-gradient(55% 40% at 26% 30%,rgba(255,50,190,.55),transparent 70%)}
-.iz-neb i:nth-child(2){background:radial-gradient(60% 45% at 76% 70%,rgba(255,96,20,.55),transparent 70%)}
-.iz-neb i:nth-child(3){background:radial-gradient(45% 30% at 50% 46%,rgba(150,40,255,.35),transparent 70%);opacity:.7;animation:nebB 6s ease-in-out infinite alternate}
+
+
+
+
+
+
 @keyframes nebB{to{transform:scale(1.25)}}
-#splash.intro .iz-neb i:nth-child(1){opacity:.55}
-#splash.intro .iz-neb i:nth-child(2){opacity:.35}
-#splash.p-sae .iz-neb i:nth-child(1){opacity:1}
-#splash.p-natsu .iz-neb i:nth-child(1){opacity:.25}#splash.p-natsu .iz-neb i:nth-child(2){opacity:1}
-.iz-rays{position:absolute;left:50%;top:var(--cy);width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;opacity:0;
-  background:repeating-conic-gradient(from 0deg,rgba(var(--rc),0) 0deg 5deg,rgba(var(--rc),.42) 8deg,rgba(var(--rc),0) 12deg 19deg);
-  -webkit-mask-image:radial-gradient(circle,#000 6%,rgba(0,0,0,.6) 20%,transparent 46%);mask-image:radial-gradient(circle,#000 6%,rgba(0,0,0,.6) 20%,transparent 46%);
-  --rc:255,70,210;transition:opacity .5s ease}
-.iz-rays2{--rc:255,120,30}
-#splash.p-sae .iz-rays:not(.iz-rays2){opacity:1;animation:raySpin 9s linear infinite}
-#splash.p-swap .iz-rays:not(.iz-rays2){opacity:0}
-#splash.p-natsu .iz-rays2{opacity:1;animation:raySpin 7s linear infinite reverse}
-#splash.p-ignite .iz-rays2{animation-duration:2.4s}
-#splash.p-reveal .iz-rays2{--rc:255,200,90;opacity:.85;animation:raySpin 14s linear infinite,rayFade 2.6s ease .4s forwards}
-#splash.p-dual .iz-rays{opacity:1;animation:raySpin 6s linear infinite}#splash.p-dual .iz-rays2{animation-direction:reverse}
+
+
+
+
+
+
+
+
+
+
+
+
 @keyframes raySpin{to{transform:rotate(360deg)}}
 @keyframes rayFade{to{opacity:.25}}
-.iz-ring{position:absolute;left:50%;top:var(--cy);width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;opacity:0;border:3px solid rgba(255,140,230,.9);box-shadow:0 0 30px rgba(255,70,210,.7),inset 0 0 30px rgba(255,70,210,.5)}
-#splash.p-sae .iz-ring{animation:ringA .9s ease-out forwards}
-#splash.p-sae .iz-ring2{animation:ringA 1.1s ease-out .15s forwards}
-#splash.p-swap .iz-ring{animation:ringB .8s ease-out forwards}
-#splash.p-swap .iz-ring2{animation:none}
-#splash.p-natsu .iz-ring{border-color:rgba(255,170,70,.95);box-shadow:0 0 30px rgba(255,110,30,.8),inset 0 0 30px rgba(255,90,20,.6);animation:ringC .9s ease-out forwards}
-#splash.p-natsu .iz-ring2{border-color:rgba(255,90,30,.9);box-shadow:0 0 30px rgba(230,40,20,.7);animation:ringC 1.1s ease-out .15s forwards}
-#splash.p-reveal .iz-ring{border-color:rgba(255,226,140,1);box-shadow:0 0 40px rgba(255,200,90,.9),inset 0 0 40px rgba(255,140,40,.7);animation:ringD 1s ease-out forwards}
-#splash.p-reveal .iz-ring2{border-color:rgba(255,120,40,.9);animation:ringD 1.3s ease-out .12s forwards}
-#splash.p-dual .iz-ring{animation:ringA .9s ease-out forwards}
-#splash.p-dual .iz-ring2{border-color:rgba(255,150,50,.95);box-shadow:0 0 30px rgba(255,110,30,.8);animation:ringC 1s ease-out .1s forwards}
+
+
+
+
+
+
+
+
+
+
+
 @keyframes ringA{from{transform:scale(.15);opacity:1}to{transform:scale(2.2);opacity:0}}
 @keyframes ringB{from{transform:scale(.3);opacity:1}to{transform:scale(2.6);opacity:0}}
 @keyframes ringC{from{transform:scale(.15);opacity:1}to{transform:scale(2.3);opacity:0}}
 @keyframes ringD{from{transform:scale(.1);opacity:1}to{transform:scale(3);opacity:0}}
-.iz-flash{opacity:0;background:radial-gradient(circle at 50% 46%,#fff 0,rgba(255,180,240,.9) 18%,rgba(255,60,200,.5) 40%,transparent 75%)}
-#splash.p-swap .iz-flash{animation:flashA .7s ease-out forwards}
-#splash.p-ignite .iz-flash{background:radial-gradient(circle at 50% 46%,rgba(255,230,160,.9),rgba(255,110,30,.6) 30%,rgba(200,30,10,.35) 55%,transparent 80%);animation:flashGlow .5s ease-in forwards}
-#splash.p-reveal .iz-flash{background:radial-gradient(circle at 50% 46%,#fff 0,rgba(255,230,160,.95) 20%,rgba(255,110,30,.6) 42%,transparent 78%);animation:flashA 1s ease-out forwards}
-#splash.p-dual .iz-flash{background:radial-gradient(circle at 30% 46%,rgba(255,80,210,.6),transparent 45%),radial-gradient(circle at 70% 46%,rgba(255,120,30,.6),transparent 45%);animation:flashA .8s ease-out forwards}
+
+
+
+
+
 @keyframes flashA{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
 @keyframes flashGlow{to{opacity:.75}}
 
 /* the cards */
-.iz-stage{perspective:1100px}
-.ic{position:absolute;left:50%;top:var(--cy);width:var(--cw);height:calc(var(--cw)*1.4);margin:calc(var(--cw)*-.7) 0 0 calc(var(--cw)*-.5);transform-style:preserve-3d;opacity:0;
-  --c1:#ff4fd8;--c2:#ffc2f2;--g:255,64,200}
-.ic-natsu{--c1:#ff6a1a;--c2:#ffd27a;--g:255,110,30}
-.ic-in{position:absolute;inset:0;transform-style:preserve-3d}
-.ic-f{position:absolute;inset:0;border-radius:calc(var(--cw)*.065);overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:2px solid var(--c2);
-  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 50px rgba(0,0,0,.6),0 0 46px rgba(var(--g),.75)}
-.ic-back{transform:rotateY(180deg);background:radial-gradient(circle at 50% 50%,rgba(var(--g),.45),transparent 62%),linear-gradient(160deg,#2a0a0a,#0b0507)}
-.ic-pat{position:absolute;inset:8px;border-radius:calc(var(--cw)*.045);border:1.5px solid rgba(var(--g),.8);
-  background:repeating-linear-gradient(45deg,rgba(var(--g),.16) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(var(--g),.16) 0 2px,transparent 2px 14px)}
-.ic-emb{position:absolute;left:25%;top:30%;width:50%;height:40%;filter:drop-shadow(0 0 12px rgba(255,120,40,.9))}
-.ic-front{background:#000}
-.ic-front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ic-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 62%,rgba(0,0,0,.85)),radial-gradient(120% 80% at 50% 40%,transparent 55%,rgba(var(--g),.35))}
-.ic-frame{position:absolute;inset:7px;border-radius:calc(var(--cw)*.045);border:1.5px solid var(--c2);box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),inset 0 0 0 4.5px rgba(var(--g),.8),inset 0 0 22px rgba(var(--g),.6)}
-.ic-idx{position:absolute;left:13px;top:12px;display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--c2);text-shadow:0 0 10px rgba(var(--g),1),0 1px 2px #000}
-.ic-idx b{font-size:calc(var(--cw)*.12);font-weight:700}
-.ic-idx svg{width:calc(var(--cw)*.075);height:calc(var(--cw)*.075);margin-top:3px;color:var(--c1);filter:drop-shadow(0 0 6px rgba(var(--g),1))}
-.ic-idx2{left:auto;top:auto;right:13px;bottom:12px;transform:rotate(180deg)}
-.ic-plate{position:absolute;left:12%;right:12%;bottom:calc(var(--cw)*.075);text-align:center;padding:6px 4px 5px;border-radius:8px;
-  background:linear-gradient(90deg,transparent,rgba(var(--g),.55),transparent);border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
-.ic-plate span{display:block;font-weight:700;letter-spacing:.2em;font-size:calc(var(--cw)*.06);color:#fff;text-shadow:0 0 12px rgba(var(--g),1),0 1px 2px #000}
-.ic-plate small{display:block;font-family:var(--mono);font-size:calc(var(--cw)*.036);letter-spacing:.25em;color:var(--c2);margin-top:2px}
-.ic-foil{position:absolute;top:-10%;bottom:-10%;left:-60%;width:60%;transform:translateX(-100%) skewX(-18deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),rgba(var(--g),.35),transparent);mix-blend-mode:screen}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* full: Sae flips in, burns pink, is thrown aside; Natsu flips in, ignites, bursts */
-#splash.full .ic-sae{animation:icIn 1.1s cubic-bezier(.16,.84,.24,1) .1s forwards}
-#splash.full .ic-sae .ic-foil{animation:foil 1.6s ease-in-out 1.1s 2}
-#splash.p-sae .ic-sae .ic-in{animation:icFloat 2.2s ease-in-out infinite}
-#splash.p-swap .ic-sae{opacity:1;animation:icOutL .6s cubic-bezier(.5,0,.8,.4) forwards}
-#splash.p-swap .ic-natsu{animation:icIn2 .85s cubic-bezier(.16,.84,.24,1) .2s forwards}
-#splash.p-natsu .ic-natsu .ic-in{animation:icFloat 2s ease-in-out infinite}
-#splash.p-natsu .ic-natsu .ic-foil{animation:foil 1.4s ease-in-out .2s 2}
-#splash.p-ignite .ic-natsu .ic-in{animation:icShake .09s linear infinite}
-#splash.p-ignite .ic-natsu .ic-front{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 90px 20px rgba(255,110,30,.95)}
-#splash.p-reveal .ic-natsu{opacity:1;animation:icBurst .5s cubic-bezier(.4,0,1,1) forwards}
+
+
+
+
+
+
+
+
+
+
 @keyframes icIn{0%{opacity:0;transform:translateY(25%) translateZ(-1300px) rotateY(-540deg) rotateZ(-24deg)}25%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes icIn2{0%{opacity:0;transform:translateX(120%) translateZ(-700px) rotateY(540deg) rotateZ(22deg)}25%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes icFloat{0%,100%{transform:rotateX(4deg) rotateY(-9deg) translateY(0)}50%{transform:rotateX(-4deg) rotateY(9deg) translateY(-8px)}}
@@ -1192,10 +1184,10 @@ html:not(.light) .btn.primary{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10
 @keyframes icInS2{0%{opacity:0;transform:translateX(160%) translateZ(-600px) rotateY(360deg) rotateZ(30deg)}30%{opacity:1}100%{opacity:1;transform:translateX(46%) rotateZ(11deg) rotateY(-12deg)}}
 @keyframes icMergeL{to{opacity:0;transform:translateX(0) scale(1.6) rotateZ(0)}}
 @keyframes icMergeR{to{opacity:0;transform:translateX(0) scale(1.6) rotateZ(0)}}
-#splash.intro .sp-skip{color:#ffb98a;opacity:.75}
+
 .brand svg.rkb{filter:drop-shadow(0 0 7px rgba(255,110,30,.75))}
-.iz-fx{width:100%;height:100%;display:block}
-#splash.p-sae .ic-sae .ic-front{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 80px 14px rgba(255,64,200,.85)}
+
+
 
 /* ═════ Ascend: about 20% brighter (dark themes). Lifts the night sky, the glow behind it, the cards and the grey text;
    the colours that mean something stay exactly as they were ═════ */
@@ -1244,24 +1236,24 @@ html[data-theme="inferno"]{--night:#140705;--night-2:#22100a;--night-top:#1d0a06
 .node.next::after{box-shadow:0 0 14px var(--c);animation-duration:2s}
 
 /* ═════ VF smooth opening: the same look, drawn the cheap way ═════ */
-.iz-rays{width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;background:none;-webkit-mask-image:none;mask-image:none;will-change:transform,opacity}
-#splash.p-sae .iz-rays.iz-rays3{opacity:0;animation:none}
-#splash.p-reveal .iz-rays.iz-rays2{opacity:0;animation:raySpin 7s linear infinite reverse;transition:opacity .35s ease}
-#splash.p-reveal .iz-rays.iz-rays3{opacity:.85;animation:raySpin 14s linear infinite,rayFade 2.6s ease .4s forwards}
-#splash.p-dual .iz-rays.iz-rays3{opacity:0;animation:none}
-.ic,.iz-ring,.iz-flash{will-change:transform,opacity}
+
+
+
+
+
+
 /* the glow that brightens round a card is its own ready-drawn layer, faded in (no shadow redrawn mid-animation) */
-.ic-glow{position:absolute;inset:0;border-radius:calc(var(--cw)*.065);pointer-events:none;opacity:0;transform:translateZ(-1px);box-shadow:0 0 80px 14px rgba(var(--g),.85);transition:opacity .45s ease;will-change:opacity}
-.ic-natsu .ic-glow{box-shadow:0 0 90px 20px rgba(255,110,30,.95);transition-duration:.35s}
-#splash.p-sae .ic-sae .ic-glow{opacity:1}
-#splash.p-ignite .ic-natsu .ic-glow{opacity:1}
-#splash.p-sae .ic-sae .ic-front,#splash.p-ignite .ic-natsu .ic-front{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 50px rgba(0,0,0,.6),0 0 46px rgba(var(--g),.75)}
+
+
+
+
+
 /* the foil sweep: a plain bright band (no blending with what is under it) */
-.ic-foil{mix-blend-mode:normal;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),rgba(var(--g),.2),transparent);will-change:transform}
+
 /* ASCEND arrives by scaling and fading (the letters no longer re-space every frame) */
-#splash.intro .sp-t{letter-spacing:.22em;will-change:transform,opacity}
-#splash.intro .sp-logo{will-change:transform,opacity}
-#splash.p-reveal .sp-t{animation:rkTitle2 .8s cubic-bezier(.2,.9,.2,1) .3s forwards}
+
+
+
 @keyframes rkTitle2{0%{opacity:0;transform:scale(1.35)}100%{opacity:1;transform:none}}
 /* ═════ VF smooth tabs: the new screen slides in as one piece, quickly, and its cards follow with a short, light rise
    (the same motion as before, in about half the time, so the frosted cards spend less time moving) ═════ */
@@ -1272,40 +1264,39 @@ html[data-theme="inferno"]{--night:#140705;--night-2:#22100a;--night-top:#1d0a06
 @keyframes frostInVF{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* the nebula, the flashes and the shock rings: ready-drawn, each with its own fixed colour, so a new scene only fades
    or scales them */
-.iz-neb i{background:none!important}
-.iz-neb canvas,.iz-flash .fl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.iz-neb i{will-change:opacity}
-.iz-flash{background:none!important;animation:none!important;opacity:1!important;will-change:auto}
-.iz-flash .fl{opacity:0;will-change:opacity}
-#splash.p-swap .fl-a{animation:flashA .7s ease-out forwards}
-#splash.p-ignite .fl-i{animation:flashGlow .5s ease-in forwards}
-#splash.p-reveal .fl-i{animation:flashOff .35s ease-out forwards}
-#splash.p-reveal .fl-r{animation:flashA 1s ease-out forwards}
-#splash.p-dual .fl-d{animation:flashA .8s ease-out forwards}
+
+
+
+
+
+
+
+
+
+
 @keyframes flashOff{from{opacity:.75}to{opacity:0}}
-.zr{position:absolute;left:50%;top:var(--cy);width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;opacity:0;pointer-events:none;will-change:transform,opacity;
-  border:3px solid rgba(255,140,230,.9);box-shadow:0 0 30px rgba(255,70,210,.7),inset 0 0 30px rgba(255,70,210,.5)}
-.zr.ro1{border-color:rgba(255,170,70,.95);box-shadow:0 0 30px rgba(255,110,30,.8),inset 0 0 30px rgba(255,90,20,.6)}
-.zr.ro2{border-color:rgba(255,90,30,.9);box-shadow:0 0 30px rgba(230,40,20,.7)}
-.zr.rg1{border-color:rgba(255,226,140,1);box-shadow:0 0 40px rgba(255,200,90,.9),inset 0 0 40px rgba(255,140,40,.7)}
-.zr.rg2{border-color:rgba(255,120,40,.9);box-shadow:0 0 30px rgba(255,120,40,.6),inset 0 0 30px rgba(255,90,20,.4)}
-#splash.p-sae .zr.rp1{animation:ringA .9s ease-out forwards}
-#splash.p-sae .zr.rp2{animation:ringA 1.1s ease-out .15s forwards}
-#splash.p-swap .zr.rp1{animation:ringB .8s ease-out forwards}
-#splash.p-swap .zr.rp2{animation:none}
-#splash.p-natsu .zr.ro1{animation:ringC .9s ease-out forwards}
-#splash.p-natsu .zr.ro2{animation:ringC 1.1s ease-out .15s forwards}
-#splash.p-reveal .zr.rg1{animation:ringD 1s ease-out forwards}
-#splash.p-reveal .zr.rg2{animation:ringD 1.3s ease-out .12s forwards}
-#splash.p-dual .zr.rp1{animation:ringA .9s ease-out forwards}
-#splash.p-dual .zr.ro1{animation:ringC 1s ease-out .1s forwards}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* the end of the opening: no verse (it could not be read in time); the Rank-up icon is bigger and sits exactly in the
    middle of the screen, where the rays and rings burst from, with ASCEND and the dates just under it */
-#splash.intro{--lg:min(44vw,190px,26vh)}
-#splash.intro .sp-logo{position:absolute;left:50%;top:46%;width:var(--lg);height:var(--lg);margin:calc(var(--lg)*-.5) 0 0 calc(var(--lg)*-.5);filter:drop-shadow(0 0 30px rgba(255,120,40,.85))}
-#splash.intro .sp-t{position:absolute;left:0;right:0;top:calc(46% + var(--lg)*.5 + 10px);margin:0;font-size:38px}
-#splash.intro .sp-s{position:absolute;left:0;right:0;top:calc(46% + var(--lg)*.5 + 66px);margin:0}
+
+
+
+
 
 /* pictures shown whole: no black bars, a blurred and darkened copy of the same picture fills the space round it */
 .art.fit>img.bk{object-fit:cover;object-position:50% 50%;z-index:0;filter:blur(14px) brightness(.5) saturate(1.15);transform:scale(1.18)}
@@ -1322,7 +1313,7 @@ html[data-theme="inferno"]{--night:#140705;--night-2:#22100a;--night-top:#1d0a06
 
 /* V21: the opening as a video, full screen behind "tap to skip"; it fades in over its first frames */
 #splash .iz-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .18s ease;pointer-events:none;background:transparent}
-#splash.vplay .iz-vid{opacity:1}
+
 
 /* ───────────── V22 · OPERATION 79.9 ───────────── */
 .opcard{display:block;width:100%;text-align:left;color:inherit;font:inherit;margin-bottom:12px;cursor:pointer;
@@ -1396,18 +1387,139 @@ button,a,[data-act],.tab,.tile{touch-action:manipulation;-webkit-tap-highlight-c
 /* V25 · the daily line */
 .opmotive{cursor:default}
 .mline{margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--ink)}
+
+/* ═════════════ KAIZEN · Agent: Ice — the logo and the opening ═════════════ */
+.climb{animation:none!important}
+.sp-logo.climb{width:104px;height:104px;filter:drop-shadow(0 10px 28px rgba(255,59,92,.45))}
+.rkb.climb{width:28px;height:28px;filter:drop-shadow(0 2px 8px rgba(255,59,92,.55))}
+.brand span{background:linear-gradient(90deg,#fff 30%,#ff8da1);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.24em}
+
+#splash.kz{background:radial-gradient(70% 42% at 50% 36%,#3a0d18 0%,#16060a 55%,#050306 100%);overflow:hidden;animation:none}
+#splash.kz>:not(.kz-stage){position:relative;z-index:3}
+#splash.kz .sp-skip,#splash.kz .sp-ver{position:absolute}
+#splash.kz .sp-ver{letter-spacing:.3em;color:#9fdcff;opacity:0;font-size:10.5px}
+#splash.kz .sp-logo{opacity:1;animation:none;filter:drop-shadow(0 10px 30px rgba(255,59,92,.5))}
+#splash.kz .sp-t{opacity:1;transform:none;animation:none;background:none;-webkit-background-clip:border-box;color:#fff;filter:none;letter-spacing:.34em;font-weight:800;margin-top:20px;text-shadow:0 4px 24px rgba(255,59,92,.5)}
+#splash.kz .sp-t span{display:inline-block;opacity:0;transform:translateY(12px)}
+#splash.kz .sp-s{opacity:0;animation:none;color:#ff8da1;letter-spacing:.3em}
+/* the logo parts wait for their moment */
+#splash.kz .kz-line{transform-box:fill-box;transform-origin:center;transform:scaleX(0)}
+#splash.kz .kz-mtn{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(46%) scaleY(.4);opacity:0}
+#splash.kz .kz-sun{transform-box:fill-box;transform-origin:center;transform:translateY(70%);opacity:0}
+#splash.kz .kz-ring{transform-box:fill-box;transform-origin:center;transform:scale(.6);opacity:0}
+
+.kz-stage{position:absolute;inset:0;z-index:1;pointer-events:none;contain:strict}
+.kz-snow i{position:absolute;top:-4vh;left:var(--sx);width:var(--sw);height:var(--sw);border-radius:50%;background:#dff4ff;opacity:var(--so);will-change:transform;animation:kzSnow var(--sd) linear var(--sl) infinite}
+@keyframes kzSnow{to{transform:translate3d(-6vw,112vh,0)}}
+.kz-fan{position:absolute;left:50%;top:50%;width:0;height:0}
+.kz-card{position:absolute;left:0;top:0;width:min(23vw,112px);aspect-ratio:3/4.4;margin:calc(min(23vw,112px) * -0.73) 0 0 calc(min(23vw,112px) * -0.5);
+  opacity:0;transform:translate3d(0,62vh,0) rotate(0deg) scale(.82);will-change:transform,opacity}
+.kz-in{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#0b0507;box-shadow:0 0 0 1.5px rgba(255,59,92,.75),0 0 26px -6px rgba(255,59,92,.8),0 24px 40px -18px #000}
+.kz-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.55) brightness(.42) contrast(1.15)}
+.kz-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,59,92,.18),transparent 40%,rgba(5,3,6,.85))}
+.kz-foil{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 38%,rgba(160,230,255,.38) 47%,rgba(255,170,220,.32) 53%,transparent 62%);transform:translate3d(-70%,0,0);will-change:transform}
+.kz-hero{width:min(27vw,130px);margin:calc(min(27vw,130px) * -0.73) 0 0 calc(min(27vw,130px) * -0.5)}
+.kz-hero .kz-in{box-shadow:0 0 0 2px #ffd36b,0 0 38px -4px rgba(255,211,107,.95),0 28px 46px -16px #000}
+.kz-hero .kz-in img{filter:none}
+.kz-hero .kz-shade{background:linear-gradient(180deg,transparent 55%,rgba(5,3,6,.85))}
+.kz-name{position:absolute;left:0;right:0;bottom:7px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#ffe9b0;text-shadow:0 1px 6px #000}
+.kz-crack{position:absolute;left:-10%;right:-10%;top:52%;height:2px;background:linear-gradient(90deg,transparent,#e8f8ff 20%,#fff 50%,#e8f8ff 80%,transparent);box-shadow:0 0 18px 2px rgba(160,230,255,.9);transform:rotate(-8deg) scaleX(0);opacity:0}
+.kz-flash{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 52%,rgba(220,245,255,.9),rgba(160,220,255,.25) 60%,transparent);opacity:0}
+
+/* the timeline (it starts once the pictures are decoded) */
+#splash.kz-go .kz-card{animation:kzFan .8s cubic-bezier(.16,1,.3,1) var(--d) both,kzDrop .5s cubic-bezier(.55,0,.9,.4) 1.72s forwards}
+#splash.kz-go .kz-foil{animation:kzFoil 1s ease-in-out calc(var(--d) + .45s) both}
+#splash.kz-go .kz-crack{animation:kzCrack .5s cubic-bezier(.2,.9,.2,1) 1.5s both}
+#splash.kz-go .kz-flash{animation:kzFlash .6s ease-out 1.62s both}
+#splash.kz-go .kz-line{animation:kzLine .45s cubic-bezier(.2,.9,.2,1) 2.02s forwards}
+#splash.kz-go .kz-mtn{animation:kzMtn .6s cubic-bezier(.16,1,.3,1) 2.18s forwards}
+#splash.kz-go .kz-sun{animation:kzSun .75s cubic-bezier(.16,1,.3,1) 2.3s forwards}
+#splash.kz-go .kz-ring{animation:kzRing .7s ease-out 2.6s forwards}
+#splash.kz-go .sp-t span{animation:kzLetter .45s cubic-bezier(.16,1,.3,1) calc(2.55s + var(--j) * .055s) forwards}
+#splash.kz-go .sp-s{animation:kzFade .5s ease 3s forwards}
+#splash.kz-go .sp-ver{animation:kzFade .5s ease 3.1s forwards}
+@keyframes kzFan{0%{opacity:0;transform:translate3d(0,62vh,0) rotate(0deg) scale(.82)}25%{opacity:1}100%{opacity:1;transform:translate3d(var(--x),var(--y),0) rotate(var(--r)) scale(1)}}
+@keyframes kzDrop{to{opacity:0;transform:translate3d(var(--x),calc(var(--y) + 34vh),0) rotate(var(--r)) scale(.9)}}
+@keyframes kzFoil{to{transform:translate3d(70%,0,0)}}
+@keyframes kzCrack{0%{opacity:0;transform:rotate(-8deg) scaleX(0)}40%{opacity:1}100%{opacity:0;transform:rotate(-8deg) scaleX(1)}}
+@keyframes kzFlash{0%{opacity:0}30%{opacity:.85}100%{opacity:0}}
+@keyframes kzLine{to{transform:scaleX(1)}}
+@keyframes kzMtn{to{opacity:1;transform:none}}
+@keyframes kzSun{to{opacity:1;transform:none}}
+@keyframes kzRing{0%{opacity:0;transform:scale(.6)}60%{opacity:.6}100%{opacity:.35;transform:scale(1)}}
+@keyframes kzLetter{to{opacity:1;transform:none}}
+@keyframes kzFade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.kz-snow,.kz-fan,.kz-crack,.kz-flash{display:none}}
+
+/* ═════════════ KAIZEN · Agent: Ice — the visual pass ═════════════
+   1. Depth without live blur. Every card used to blur whatever scrolled behind it, every frame, which is the main
+      reason scrolling stuttered on iPhone. The cards are now painted glass: a fixed frosted gradient over a near-solid
+      base, a lit top edge, and three stacked shadows (contact, near, far) so they sit above the page. Only the dock
+      and the sheets, one each on screen, keep a real blur. */
+html:not(.light) .win{
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  background:
+    linear-gradient(158deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 24%,transparent 52%),
+    radial-gradient(130% 90% at 100% 0%,rgba(var(--tint),.30),transparent 62%),
+    linear-gradient(180deg,rgba(var(--deep),.90),rgba(var(--deep),.965));
+  border:1px solid rgba(255,255,255,.085);
+  box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 -1px 0 rgba(0,0,0,.45) inset,
+    0 1px 2px rgba(0,0,0,.55),0 10px 22px -12px rgba(0,0,0,.85),0 30px 60px -30px rgba(0,0,0,.95)}
+html:not(.light) .sheet.win{-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
+  background:linear-gradient(158deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 30%,rgba(var(--deep),.86) 70%)}
+html:not(.light) .iconbtn,html:not(.light) .daypill{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(var(--deep),.82)}
+html:not(.light) .toast{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(var(--tint),.95),rgba(var(--deep),.97))}
+.alert{box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 22px -14px rgba(0,0,0,.85)}
+.tile{box-shadow:0 1px 0 rgba(255,255,255,.10) inset,0 -1px 0 rgba(0,0,0,.4) inset,0 8px 18px -10px rgba(0,0,0,.85)}
+.win-t{text-shadow:0 2px 12px rgba(0,0,0,.6)}
+
+/* 2. More room. Cards breathe a little more, and sections are separated by space rather than lines. */
+.view{padding-top:6px}
+.win{margin-bottom:16px;padding:17px 17px 16px}
+.win-h{margin-bottom:12px}
+.alert{margin-bottom:12px}
+
+/* 3. The holographic foil on every hero, boss and weapon picture: a fixed rainbow film with one bright band. It is a
+      plain painted layer, so a screen of 83 bosses costs nothing extra to scroll. In an open sheet the band sweeps once. */
+.art{isolation:isolate}
+.art>.ho{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;overflow:hidden;
+  background:linear-gradient(125deg,rgba(255,70,200,.15) 0%,rgba(80,220,255,.13) 26%,rgba(255,245,150,.09) 48%,rgba(150,115,255,.15) 72%,rgba(80,255,205,.12) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 -40px 50px -30px rgba(0,0,0,.35)}
+.art>.ho::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:55%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.26) 45%,rgba(190,240,255,.18) 55%,transparent);transform:translate3d(60%,0,0) skewX(-12deg)}
+.rost.upcoming .art>.ho,.shero.locked .art>.ho,.rost.escaped .art>.ho{opacity:.35}
+#layer .art>.ho::after{will-change:transform;animation:hoSweep 1.5s cubic-bezier(.3,.7,.2,1) .25s both}
+@keyframes hoSweep{from{transform:translate3d(0,0,0) skewX(-12deg)}to{transform:translate3d(320%,0,0) skewX(-12deg)}}
+.rost,.slot,.shero,.duel-pic,.duel-hero,.bigart{box-shadow:0 1px 0 rgba(255,255,255,.10) inset,0 12px 26px -14px rgba(0,0,0,.95)}
+
+/* 4. Fewer things moving forever. Every always-on shimmer, breath and pulse on Home and Bosses is stopped; they cost
+      frames on every scroll and the screen reads calmer without them. The orb and the Aura screen keep theirs. */
+.tile::before,.bar>i::after,.btn.primary::after,.xpbar>i::after,.flame,.bossicon,.bossicon::after,.node.next,.node.next::after,
+.duel-pic,.duel-pic::before,.win.duel.last,.win.duel.last::after,.rost.active,.rost.active::before,.rost.active>.clip::after,
+.shero.locked,.shero.locked::before,.hpips i.current,.hpips i.current::after,.duel-hero .shine,.shine{animation:none!important}
+.rost.active::before,.duel-pic::before,.win.duel.last::after{opacity:.75}
+
+/* 5. Long screens draw only what is on screen (iPhone iOS 18 and later; older ones simply ignore it). */
+#v-bosses .roster{content-visibility:auto;contain-intrinsic-size:auto 4200px}
+
+/* 6. The daily line and the dock. */
+.opmotive{border-left:3px solid rgba(var(--acc),.7)}
+.opmotive .mline{font-size:15.5px;font-weight:500;letter-spacing:.005em}
+.dock .tab[data-act="settings"]{--c:var(--ink-2)}
+.pace-line{margin-top:10px;font-size:13px;color:var(--ink-2)}
+.pace-line b{color:#fff;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="splash" role="button" tabindex="0" aria-label="Tap to skip intro">
-  <svg class="sp-logo rk" viewBox="0 0 512 512" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="44"><path d="M146 392 256 312 366 392" stroke="#E2261C"/><path d="M146 296 256 216 366 296" stroke="#FF7A1A"/><path d="M146 200 256 120 366 200" stroke="#FFE08A"/></g></svg>
-  <div class="sp-t">ASCEND</div>
-  <div class="sp-s">8 OCT – 31 DEC</div>
+  <svg class="sp-logo climb" viewBox="0 0 512 512" aria-hidden="true"><circle class="kz-ring" cx="256" cy="206" r="128" fill="none" stroke="#ff3b5c" stroke-width="10" opacity=".35"/><circle class="kz-sun" cx="256" cy="206" r="88" fill="#ff3b5c"/><g class="kz-mtn"><path d="M40 410 L178 254 L234 312 L300 222 L472 410 Z" fill="#fff"/><path d="M300 222 L338 274 L310 268 L284 296 L268 276 Z" fill="#05070d" opacity=".3"/></g><rect class="kz-line" x="40" y="404" width="432" height="12" rx="6" fill="#ff3b5c"/></svg>
+  <div class="sp-t">KAIZEN</div>
+  <div class="sp-s">28 NOV – 31 DEC · 80.0</div>
   <div class="sp-skip">tap to skip</div>
-  <div class="sp-ver">V24</div>
+  <div class="sp-ver">AGENT: ICE</div>
 </div>
-<div id="nojs"><div class="nj-t">ASCEND</div><p><b>This is only a preview.</b> The app’s code is switched off in this window, so nothing here can be tapped.</p><p>That happens when the file is opened inside a chat or a file viewer. To use the app, upload <b>index.html</b> and <b>sw.js</b> to GitHub, then open your app’s web address in Safari or Chrome, or tap its Home Screen icon.</p><p class="nj-v">V21</p></div>
+<div id="nojs"><div class="nj-t">KAIZEN</div><p><b>This is only a preview.</b> The app’s code is switched off in this window, so nothing here can be tapped.</p><p>That happens when the file is opened inside a chat or a file viewer. To use the app, upload <b>index.html</b> and <b>sw.js</b> to GitHub, then open your app’s web address in Safari or Chrome, or tap its Home Screen icon.</p><p class="nj-v">V21</p></div>
 <script>
 /* Last line of defence. If the app's own code cannot start on this device, say so (with the reason) instead of leaving the
    opening screen up for ever; and if it did start but the opening screen never cleared, clear it. */
@@ -1419,7 +1531,7 @@ button,a,[data-act],.tab,.tile{touch-action:manipulation;-webkit-tap-highlight-c
     var sp = document.getElementById('splash'); if (!sp) { sp = document.createElement('div'); sp.id = 'splash'; document.body.appendChild(sp); }
     sp.removeAttribute('role'); sp.id = 'startfail';
     sp.style.cssText = 'position:fixed;inset:0;top:0;left:0;right:0;bottom:0;z-index:9999;background:#04080f;color:#dff4ff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;font:16px/1.5 system-ui,sans-serif';
-    sp.innerHTML = '<div style="font-size:22px;font-weight:700;letter-spacing:.2em">ASCEND</div><p style="margin:0;max-width:340px">The app could not start on this device. Nothing saved on this device has been changed.</p>' +
+    sp.innerHTML = '<div style="font-size:22px;font-weight:700;letter-spacing:.2em">KAIZEN</div><p style="margin:0;max-width:340px">The app could not start on this device. Nothing saved on this device has been changed.</p>' +
       '<p id="startfail-why" style="margin:0;max-width:340px;font-size:13px;color:#8fa3b8"></p><button id="startfail-retry" style="min-height:48px;padding:0 22px;border-radius:14px;border:0;background:#6fb4ff;color:#04080f;font:600 16px system-ui,sans-serif">Try again</button>';
     document.getElementById('startfail-why').textContent = errs.length ? 'Reason: ' + errs.join(' · ') : 'The page did not load completely. Most often that means index.html did not finish uploading: upload it again, then tap Try again.';
     document.getElementById('startfail-retry').onclick = function () { location.reload(); };
@@ -1432,14 +1544,13 @@ button,a,[data-act],.tab,.tile{touch-action:manipulation;-webkit-tap-highlight-c
 
 <main id="app">
   <header class="topbar">
-    <div class="brand"><svg class="rkb" viewBox="0 0 512 512" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="52"><path d="M146 392 256 312 366 392" stroke="#E2261C"/><path d="M146 296 256 216 366 296" stroke="#FF7A1A"/><path d="M146 200 256 120 366 200" stroke="#FFE08A"/></g></svg><span>ASCEND</span></div>
+    <div class="brand"><svg class="rkb climb" viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="206" r="128" fill="none" stroke="#ff3b5c" stroke-width="10" opacity=".35"/><circle cx="256" cy="206" r="88" fill="#ff3b5c"/><path d="M40 410 L178 254 L234 312 L300 222 L472 410 Z" fill="#fff"/><path d="M300 222 L338 274 L310 268 L284 296 L268 276 Z" fill="#05070d" opacity=".3"/><rect x="40" y="404" width="432" height="12" rx="6" fill="#ff3b5c"/></svg><span>KAIZEN</span></div>
     <div class="row"><button class="syncdot off" id="syncdot" aria-label="Sync status">○</button><span class="daypill" id="daypill"></span><button class="iconbtn" id="btn-settings" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button></div>
   </header>
   <section class="view" id="v-status" aria-label="Home"></section>
   <section class="view" id="v-bosses" aria-label="Bosses"></section>
   <section class="view" id="v-log" aria-label="Log"></section>
   <section class="view" id="v-body" aria-label="Body"></section>
-  <section class="view" id="v-stats" aria-label="Stats"></section>
   <section class="view" id="v-aura" aria-label="Aura"></section>
 </main>
 
@@ -1449,8 +1560,8 @@ button,a,[data-act],.tab,.tile{touch-action:manipulation;-webkit-tap-highlight-c
   <button class="tab" data-act="tab" data-tab="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Log</button>
   <button class="orb" id="orb" aria-label="Report to the System"><span><svg viewBox="0 0 24 24" fill="none" stroke="#0a1626" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
   <button class="tab" data-act="tab" data-tab="body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="4.5" r="2.5"/><path d="M7 9h10l-2 6v7M9 22v-7L7 9"/></svg>Body</button>
-  <button class="tab" data-act="tab" data-tab="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 21 8.5 17.5 20h-11L3 8.5Z"/><path d="M12 7l4.5 3.3-1.7 5.2H9.2l-1.7-5.2Z"/></svg>Stats</button>
   <button class="tab" data-act="tab" data-tab="aura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22c-4.4 0-7.5-3-7.5-7.2 0-3.6 2.6-5.6 3.6-8.8.9 1.9 2 3 3.4 3.4C11 6.7 12.4 4 15 2c-.3 3.4 4.5 6.5 4.5 12.6C19.5 19 16.4 22 12 22Z"/><path d="M12 22c-1.9 0-3.2-1.3-3.2-3.1 0-1.7 1.2-2.6 1.9-4 .6.8 1.3 1.2 2 1.3.1-1.3.7-2.4 1.8-3.4.1 1.6 1.7 2.8 1.7 5.6 0 2.2-1.6 3.6-4.2 3.6Z"/></svg>Aura</button>
+  <button class="tab" data-act="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Settings</button>
 </nav>
 
 <div id="toasts" aria-live="polite"></div>
@@ -1665,9 +1776,9 @@ function normalize(raw) {
   s.shape.back = clamp(num(s.shape.back, 0.8), 0, 1);
   // OPERATION 79.9: its switch, the boss days it drew and the hero weights it set (anything malformed is dropped, and ensureOp sets it again)
   if (s.op !== undefined && !(isObj(s.op) && num(s.op.v, 0) >= 1)) delete s.op;
-  if (isObj(s.op)) { s.op = { v: clamp(Math.round(num(s.op.v, 1)), 1, OP_V), at: isKey(s.op.at) ? s.op.at : OP.start, name: String(s.op.name || '').slice(0, 40) || undefined, final: isObj(s.op.final) && num(s.op.final.kg, 0) > 30 && isKey(s.op.final.day) ? { kg: num(s.op.final.kg), day: s.op.final.day } : undefined }; if (!s.op.final) delete s.op.final; }
+  if (isObj(s.op)) { s.op = { v: clamp(Math.round(num(s.op.v, 1)), 1, OP_V), at: isKey(s.op.at) ? s.op.at : OP.start, name: String(s.op.name || '').slice(0, 40) || undefined, bank: isObj(s.op.bank) && isKey(s.op.bank.from) && num(s.op.bank.need, -1) >= 0 ? { from: s.op.bank.from, kg: num(s.op.bank.kg, OP.startKg), need: Math.round(num(s.op.bank.need)) } : undefined, final: isObj(s.op.final) && num(s.op.final.kg, 0) > 30 && isKey(s.op.final.day) ? { kg: num(s.op.final.kg), day: s.op.final.day } : undefined }; if (!s.op.final) delete s.op.final; if (!s.op.bank) delete s.op.bank; if (!s.op.name) delete s.op.name; }
   if (s.duels.op !== undefined) { var dop = s.duels.op, sc = {}, hd = {};
-    if (isObj(dop) && isObj(dop.sched)) { Object.keys(dop.sched).forEach(function (i) { if (DUELS[+i] && isKey(dop.sched[i])) sc[+i] = dop.sched[i]; }); if (isObj(dop.hard)) Object.keys(dop.hard).forEach(function (i) { if (DUELS[+i] && dop.hard[i]) hd[+i] = 1; }); s.duels.op = { day: isKey(dop.day) ? dop.day : OP.start, sched: sc, hard: hd, easy: !!dop.easy }; }
+    if (isObj(dop) && isObj(dop.sched)) { Object.keys(dop.sched).forEach(function (i) { if (DUELS[+i] && isKey(dop.sched[i])) sc[+i] = dop.sched[i]; }); if (isObj(dop.hard)) Object.keys(dop.hard).forEach(function (i) { if (DUELS[+i] && dop.hard[i]) hd[+i] = 1; }); s.duels.op = { day: isKey(dop.day) ? dop.day : OP.start, sched: sc, hard: hd, easy: !!dop.easy, ice: !!dop.ice }; }
     else delete s.duels.op; }
   if (s.heroes.op !== undefined) { var hop = s.heroes.op;
     if (isObj(hop) && Array.isArray(hop.had) && Array.isArray(hop.needs) && hop.had.length + hop.needs.length === HEROES.length && hop.needs.every(function (v) { return num(v, 0) > 30; })) s.heroes.op = { day: isKey(hop.day) ? hop.day : OP.start, from: num(hop.from, OP.startKg), had: hop.had.map(function (d) { return isKey(d) ? d : OP.start; }), needs: hop.needs.map(function (v) { return r2(num(v)); }) };
@@ -3396,6 +3507,41 @@ var DUEL_LINES = [
 ];
 /* challenges that need gym kit (a pull-up bar). They are only set on a gym day; a boss that lands on a rest or football
    day gets the version you can do at home instead (same muscles, no bar) */
+/* Agent: Ice — every challenge at about half its old easiest level, so all of them can be beaten. Keyed by name. */
+var DUEL_ICE = {
+  'Abs circuit': '2 rounds: 8 bent-knee leg raises, 10 crunches, 20s plank',
+  'Dead hang': 'Hang from a bar for 45 seconds in total',
+  'Push-up count': '20 push-ups across the day (knees are fine)',
+  'Ball mastery': '50 toe taps and 50 sole rolls',
+  'Keepy-uppies': '5 minutes of keepy-uppies, any score',
+  'Plank bank': '90 seconds of plank in total',
+  'Night walk': 'A 10-minute walk after dinner',
+  'Cold finish': 'End your shower with 15 seconds of cold water',
+  'Hip and hamstring mobility': '5 minutes of hip and hamstring stretches',
+  'Shadow boxing': '2 rounds of 90 seconds',
+  'Glute bridges': '2 × 12, squeeze at the top',
+  'Push-up ladder': '1-2-3-4-3-2-1 (16 reps), knees are fine',
+  'Side planks': '2 × 20s each side',
+  'Dead bugs and hollow hold': '2 × 8 dead bugs each side',
+  'Kitchen closed': 'No unplanned snacks after dinner',
+  'Step raid': 'Hit today’s step target',
+  'Weak-foot only': '5 minutes of wall passes, weak foot only',
+  'Slow push-ups': '2 × 5 with a 3-second lowering, knees are fine',
+  'Knee raises': '2 × 8 lying knee raises',
+  'Stomach vacuums': '3 × 10 seconds',
+  'Posture reset': '2 × 10 wall angels',
+  'Fast mile': 'Walk one mile, any pace',
+  'Pike push-ups': '2 × 5',
+  'Back armour': '2 × 6 bird dogs each side',
+  'Early lights out': 'In bed by 11pm',
+  'Prep the win': 'Prep tomorrow’s yogurt bowl tonight',
+  'Lat activation': '2 × 15s active hangs',
+  'Diamond push-ups': '2 × 5, knees are fine',
+  '100-rep core': '50-rep core: 15 dead bugs, 15 heel taps, 10 bird dogs, 10 reverse crunches',
+  'First touch': '25 wall passes each foot',
+  'Farmer carry': '3 × 30 seconds carrying two heavy bags',
+  'Doorway rows': '2 × 8 doorway rows'
+};
 var DUEL_GYM_ONLY = {
   'Dead hang': ['Farmer carry', ['Carry two heavy shopping bags or water packs, standing tall: 4 × 45 seconds', '4 × 60 seconds, standing tall', '5 × 60 seconds, slow steps, shoulders back']],
   'Lat activation': ['Doorway rows', ['Hold a sturdy door frame and lean back: 3 × 10 slow rows', '3 × 12, squeeze 2 seconds at the top', '4 × 12, 2-second squeeze, feet closer to the door']]
@@ -3408,7 +3554,8 @@ function duelInfo(i, s) {
   if (gym && s) { var day = duelDay(s, i); if (day && dayType(s, day) !== 'gym') { task = DUEL_GYM_ONLY[task[0]]; gym = false; } }
   var art = DUEL_ART[i], nn = (art < 10 ? '0' : '') + art, text = task[1][tier], back = false;
   // a boss that escaped before OPERATION 79.9 is back, and harder: the next level up of its challenge, plus a finisher
-  if (s && duelOp(s) && duelOp(s).easy) text = task[1][0];   // OPERATION 80.0: every boss at its most achievable level
+  if (s && duelOp(s) && duelOp(s).ice) text = DUEL_ICE[task[0]] || task[1][0];   // Agent: Ice: about half the old easiest level
+  else if (s && duelOp(s) && duelOp(s).easy) text = task[1][0];   // OPERATION 80.0: every boss at its most achievable level
   else if (s && duelOp(s) && duelOp(s).hard && duelOp(s).hard[i] && !s.duels.won[i]) { back = true; text = task[1][Math.min(2, tier + 1)] + '. Then ' + DUEL_FINISHERS[i % DUEL_FINISHERS.length]; }
   return { art: 'art/b/' + nn + '.webp', wart: 'art/w/' + nn + '.webp', i: i, no: i + 1, name: b[0], anime: b[1], title: b[2], weapon: b[3], icon: b[4], tier: tier, task: task[0], taskText: text, gymTask: gym, returned: back, line: DUEL_LINES[(i * 11) % DUEL_LINES.length] };
 }
@@ -3431,12 +3578,14 @@ function duelDay(s, i) { var op = duelOp(s); if (op && isKey(op.sched[i]) && !s.
 function duelStatus(s, i, k) {
   if (s.duels.won[i]) return 'won';
   var d = duelDay(s, i); if (!d || k < d) return 'upcoming';
+  var o = duelOp(s); if (o && o.ice && o.sched[i] != null) return k <= OP.end ? 'active' : 'escaped';   // Agent: Ice: it waits until 31 Dec
   return k <= addDays(d, 1) && !seasonOver(s, k) ? 'active' : 'escaped';
 }
 /* the bosses you can fight today, oldest first: any from yesterday (last chance), then today's */
 function duelsToday(s, k) {
   var out = []; if (!duelStart(s)) return out;
-  for (var i = 0; i < DUELS.length; i++) if (duelStatus(s, i, k) === 'active') { var b = duelInfo(i, s); b.day = duelDay(s, i); b.lastChance = b.day < k || k >= s.profile.seasonEnd; out.push(b); }
+  var ice = !!(duelOp(s) && duelOp(s).ice);
+  for (var i = 0; i < DUELS.length; i++) if (duelStatus(s, i, k) === 'active') { var b = duelInfo(i, s); b.day = duelDay(s, i); b.waiting = ice && b.day < k; b.lastChance = ice ? k >= OP.end : b.day < k || k >= s.profile.seasonEnd; out.push(b); }
   return out;
 }
 function defeatDuel(s, i, k) { if (duelStatus(s, i, k) !== 'active') return null; s.duels.won[i] = k; return duelInfo(i, s); }
@@ -3687,6 +3836,7 @@ var OP = {
   /* OPERATION 80.0 — set 1 Dec 2026. 85.4kg on Sat 28 Nov to 80.0kg on Thu 31 Dec. */
   name: 'OPERATION 80.0',
   start: '2026-11-28', end: '2026-12-31', startKg: 85.4, target: 80, need: 41580, // 5.4kg of fat at 7,700 kcal
+  judgeFrom: '2026-11-13',   // days from 13 Nov (when OPERATION 79.9 began) keep being judged by the operation's checklist
   cal: 1450, low: 1300, protein: 170, proteinGoal: 170, fat: 50, fibre: 25, treatMax: 150, walkMin: 25,
   treatDays: ['football'],                                   // one treat, football days only
   iceland: ['2026-12-08', '2026-12-13'], icelandCap: 2300, icelandSteps: 12000, icelandDeficit: 500, noWeigh: ['2026-12-09', '2026-12-13'],
@@ -3807,7 +3957,7 @@ var OP_VERSES = [
   ['2 Timothy 4:7', 'Fight well, finish the race, keep the faith.']
 ];
 function hasOp(s) { return isObj(s.op) && s.op.v >= 1; }
-function inOp(s, k) { return hasOp(s) && k >= OP.start && k <= OP.end; }
+function inOp(s, k) { return hasOp(s) && k >= OP.judgeFrom && k <= OP.end; }
 function isIceland(k) { return k >= OP.iceland[0] && k <= OP.iceland[1]; }
 /* '' outside the operation · 'diet' · 'iceland' (maintenance, 9–13 Dec) · 'off' (21 Dec at 1,700, Christmas Day at 2,100) */
 function opMode(s, k) { if (!inOp(s, k)) return ''; return isIceland(k) ? 'iceland' : OP.caps[k] ? 'off' : 'diet'; }
@@ -3904,18 +4054,19 @@ function opTracker(s, k) {
    nothing); a day in surplus takes out of the bank, whatever kind of day it was. */
 function opBank(s, k) {
   if (!hasOp(s)) return null;
+  var B = isObj(s.op.bank) && isKey(s.op.bank.from) ? s.op.bank : { from: OP.start, kg: OP.startKg, need: OP.need }, NEED = B.need, FROM = B.from;
   var banked = 0, missing = [], days = [], kk = k > OP.end ? addDays(OP.end, 1) : k;
-  rangeKeys(OP.start, addDays(kk, -1)).forEach(function (dk) {
+  rangeKeys(FROM, addDays(kk, -1)).forEach(function (dk) {
     var d = s.days[dk];
     if (d && d.foods.length) { var v = deficit(s, d); banked += v; days.push({ day: dk, deficit: v, mode: opMode(s, dk) }); }
     else { days.push({ day: dk, deficit: 0, mode: opMode(s, dk), missing: true }); if (opMode(s, dk) === 'diet') missing.push(dk); }
   });
   var td = k <= OP.end ? s.days[k] : null, today = td && td.foods.length ? deficit(s, td) : null, dietLeft = 0, dietTotal = 0, dietDone = 0;
-  rangeKeys(OP.start, OP.end).forEach(function (dk) { if (opMode(s, dk) !== 'diet') return; dietTotal++; if (dk >= kk) dietLeft++; else dietDone++; });
-  var iceLeft = 0; rangeKeys(OP.start, OP.end).forEach(function (dk) { if (dk >= kk && isIceland(dk)) iceLeft++; });
-  var left = Math.max(0, OP.need - banked), fromIce = iceLeft * OP.icelandDeficit;   // the holiday is planned at about 500 a day, so the diet days do not have to cover it
-  var perDay = dietLeft ? Math.ceil(Math.max(0, left - fromIce) / dietLeft / 10) * 10 : null, should = Math.round(OP.need * dietDone / Math.max(1, dietTotal));
-  return { need: OP.need, banked: Math.round(banked), left: Math.round(left), iceLeft: iceLeft, fromIce: fromIce, pct: clamp(banked / OP.need, 0, 1), dietLeft: dietLeft, dietTotal: dietTotal, perDay: perDay, planPerDay: Math.round(OP.need / dietTotal), today: today,
+  rangeKeys(FROM, OP.end).forEach(function (dk) { if (opMode(s, dk) !== 'diet') return; dietTotal++; if (dk >= kk) dietLeft++; else dietDone++; });
+  var iceLeft = 0, iceTotal = 0; rangeKeys(FROM, OP.end).forEach(function (dk) { if (!isIceland(dk)) return; iceTotal++; if (dk >= kk) iceLeft++; });
+  var left = Math.max(0, NEED - banked), fromIce = iceLeft * OP.icelandDeficit;   // the holiday is planned at about 500 a day, so the diet days do not have to cover it
+  var perDay = dietLeft ? Math.ceil(Math.max(0, left - fromIce) / dietLeft / 10) * 10 : null, should = Math.round(NEED * dietDone / Math.max(1, dietTotal));
+  return { need: NEED, from: FROM, fromKg: B.kg, banked: Math.round(banked), left: Math.round(left), iceLeft: iceLeft, fromIce: fromIce, pct: NEED ? clamp(banked / NEED, 0, 1) : 1, dietLeft: dietLeft, dietTotal: dietTotal, perDay: perDay, planPerDay: Math.round(Math.max(0, NEED - iceTotal * OP.icelandDeficit) / Math.max(1, dietTotal)), today: today,
     should: should, behind: Math.round(should - banked), missing: missing, days: days, kgFat: r2(banked / 7700) };
 }
 /* over the calorie cap today: the steps that cover it (35 kcal per 1,000 steps) */
@@ -3985,15 +4136,18 @@ function confirmOpFinish(s, k) { var f = opFinish(s, k); if (!f || !f.weighed) r
    were judged by. Bosses already beaten stay beaten; every other boss is drawn onto a new day between now and 30 Dec
    (no bosses in Iceland), some days two, and a boss that had escaped comes back with a harder challenge. Heroes already
    freed stay freed; the rest are spread evenly from 86.5kg so the last one breaks free at 80.0kg. */
-var OP_V = 2;   // 1 was OPERATION 79.9; 2 is OPERATION 80.0, which replaces it in place
+var OP_V = 3;   // 1 OPERATION 79.9 · 2 OPERATION 80.0 · 3 Agent: Ice (bank from 0, easiest bosses that wait for you)
 function ensureOp(s, todayK) {
   if (hasOp(s) && (s.op.v || 1) >= OP_V) return false;
   var again = hasOp(s);   // an earlier operation is being replaced: its won bosses and freed heroes stay won and freed
   var k = isKey(todayK) ? todayK : dayKey(); if (k < OP.start) k = OP.start; if (k > OP.end) k = OP.end;
   var hs = heroStatus(s, k), had = hs.milestones.filter(function (x) { return x.hit; }).map(function (x) { return x.hitDay || OP.start; });
   var rest = []; for (var i = 0; i < DUELS.length; i++) if (!s.duels.won[i]) rest.push(i);   // everything still standing, missed ones included, goes back in the draw
-  freezeDays(s, OP.start, false);
-  Object.keys(s.days).forEach(function (dk) { if (dk >= OP.start && s.days[dk].tg) delete s.days[dk].tg; }); // from 13 Nov the new checklist judges the day
+  // replacing a running season: every day before today keeps the targets it was judged by, so no past tick, streak or
+  // XP changes; the new targets apply from today. Starting fresh: from 13 Nov the operation's checklist judges the day.
+  var cut = again ? k : OP.judgeFrom;
+  freezeDays(s, cut, false);
+  Object.keys(s.days).forEach(function (dk) { if (dk >= cut && s.days[dk].tg) delete s.days[dk].tg; }); // from the cut the new checklist judges the day
   var T = s.targets;
   T.calDay = [OP.cal, OP.cal, OP.cal, OP.cal, OP.cal, OP.cal, OP.cal]; T.cal = { gym: OP.cal, football: OP.cal, rest: OP.cal }; T.floor = FLOOR_MIN;
   T.protein = OP.protein; T.fat = OP.fat; T.fibre = OP.fibre; T.fibreQuest = OP.fibre; T.carbsMin = 70; T.carbsMax = 110; T.waterMl = 3000; T.lightsOut = '23:00';
@@ -4009,16 +4163,18 @@ function ensureOp(s, todayK) {
   s.heroes.op = { day: OP.start, from: OP.startKg, had: had, needs: needs };   // the rest spread evenly, the last at 80.1kg
   // bosses
   if (duelStart(s) && rest.length) {
-    var first = again && k > OP.start ? addDays(k, 1) : k, last = OP.end;   // replacing a season: the new draw starts tomorrow
+    var first = k, last = OP.end;   // the new draw starts today: bosses wait now, so an early update costs nothing
     var days = rangeKeys(first > last ? last : first, last).filter(function (dk) { return !isIceland(dk); }); if (!days.length) days = [OP.end];
     var rnd = seededRandom(hash((Array.isArray(s.heroes.order) ? s.heroes.order.join(',') : '') + '|' + duelStart(s) + '|' + k));
     var sh = function (a) { for (var x = a.length - 1; x > 0; x--) { var y = Math.floor(rnd() * (x + 1)), t = a[x]; a[x] = a[y]; a[y] = t; } return a; };
     sh(rest); var per = Math.floor(rest.length / days.length), extra = rest.length - per * days.length, bonus = {}; sh(days.slice()).slice(0, extra).forEach(function (dk) { bonus[dk] = 1; });
     var sched = {}, at = 0; days.forEach(function (dk) { for (var c = per + (bonus[dk] ? 1 : 0); c > 0 && at < rest.length; c--) sched[rest[at++]] = dk; });
     while (at < rest.length) sched[rest[at++]] = days[days.length - 1];
-    s.duels.op = { day: k, sched: sched, hard: {}, easy: true };   // nothing comes back harder, and every challenge drops to its easiest level
+    s.duels.op = { day: k, sched: sched, hard: {}, easy: true, ice: true };   // nothing comes back harder; every challenge is at its Ice level and waits for you
   }
-  s.op = { v: OP_V, at: k, name: OP.name };
+  // the bank restarts at 0 today and asks only for what gets the latest weight to 80.0 by 31 Dec
+  var ws = weightSeries(s).filter(function (x) { return x.key >= OP.start && x.key <= k; }), lw = ws.length ? ws[ws.length - 1].kg : null, fromKg = lw && lw > OP.target ? lw : OP.startKg;
+  s.op = { v: OP_V, at: k, name: OP.name, bank: { from: k, kg: r1(fromKg), need: Math.max(0, Math.round((fromKg - OP.target) * 7700)) } };
   return true;
 }
 
@@ -4048,7 +4204,7 @@ var API = {
   planAdvice: planAdvice, reviewDue: reviewDue, reviewDate: reviewDate, nextReview: nextReview, applyAdjustment: applyAdjustment, checkpoints: checkpoints, planWeightOn: planWeightOn, planLine: planLine, planStatus: planStatus, avgWindow: avgWindow, underFloorNow: underFloorNow, floorBreach: floorBreach, leanMassAlert: leanMassAlert, weeklyBudget: weeklyBudget,
   syncDecision: syncDecision, dayHasData: dayHasData, loggedDays: loggedDays, stateSummary: stateSummary, HEROES: HEROES, HERO_KG: HERO_KG, heroMilestones: heroMilestones, THEMES: THEMES, LIGHT_THEMES: LIGHT_THEMES, cleanPhoto: cleanPhoto, AURA: AURA, auraInfo: auraInfo, auraOrder: auraOrder, auraToday: auraToday, auraDiscovered: auraDiscovered, auraPalette: auraPalette, seededRandom: seededRandom, HERO_DROP: HERO_DROP, HERO_WEEKS: HERO_WEEKS, validHeroOrder: validHeroOrder, shuffledHeroes: shuffledHeroes, heroInfo: heroInfo, lockHeroWeeks: lockHeroWeeks, recheckHeroWeek: recheckHeroWeek, heroStatus: heroStatus, DUELS: DUELS, DUEL_ART: DUEL_ART, DUEL_CUT: DUEL_CUT, DUEL_TASKS: DUEL_TASKS, DUEL_GYM_ONLY: DUEL_GYM_ONLY, DUEL_LINES: DUEL_LINES, duelStart: duelStart, duelPlan: duelPlan, duelInfo: duelInfo, duelDay: duelDay, duelStatus: duelStatus, duelsToday: duelsToday, defeatDuel: defeatDuel, undoDuel: undoDuel, duelSummary: duelSummary, duelTitles: duelTitles,
   createStore: createStore, STORE_KEY: STORE_KEY, exportState: exportState, importState: importState, noticeLines: noticeLines,
-  OP: OP, GYM_LEVELS: GYM_LEVELS, FOOT_INT: FOOT_INT, OP_QUESTS: OP_QUESTS, OP_PROGRAM: OP_PROGRAM, OP_VERSES: OP_VERSES, OP_MOTIVE: OP_MOTIVE, opMotive: opMotive, hasOp: hasOp, inOp: inOp, isIceland: isIceland, opMode: opMode, opCap: opCap, opNoWeigh: opNoWeigh, opVerse: opVerse,
+  OP: OP, OP_V: OP_V, GYM_LEVELS: GYM_LEVELS, FOOT_INT: FOOT_INT, OP_QUESTS: OP_QUESTS, OP_PROGRAM: OP_PROGRAM, OP_VERSES: OP_VERSES, OP_MOTIVE: OP_MOTIVE, opMotive: opMotive, hasOp: hasOp, inOp: inOp, isIceland: isIceland, opMode: opMode, opCap: opCap, opNoWeigh: opNoWeigh, opVerse: opVerse,
   isBannedFood: isBannedFood, opTreats: opTreats, bowlDone: bowlDone, inclineMinutes: inclineMinutes, gymKcal: gymKcal, footballKcal: footballKcal, inclineKcal: inclineKcal, weighNear: weighNear, opBoost: opBoost, opWalkNeed: opWalkNeed,
   opQuests: opQuests, opLine: opLine, opTracker: opTracker, opBank: opBank, opOver: opOver, opMissing: opMissing, opWeek: opWeek, opMuscle: opMuscle, opFinish: opFinish, confirmOpFinish: confirmOpFinish, ensureOp: ensureOp, duelOp: duelOp, heroOp: heroOp
 };
@@ -5710,243 +5866,63 @@ root.Puzzle = P;
 
 </script>
 <script>/* src/intro.js */
-/* Ascend opening: two playing cards. Sae Itoshi (pink aura) flips in first, then Natsu (fire), then Natsu's flames burst
-   into the Rank-up icon and ASCEND. VF: the full version plays every time the app opens; a tap skips it.
-   Smooth on a phone: everything that moves is a transform or opacity (the graphics chip does it); the light rays are drawn
-   once and only turned; every glow that brightens is a ready-drawn layer that fades in; the sparks are stamped from
-   ready-made sprites; the scenes change on the screen's own frame clock; both pictures are decoded before they show. */
+/* KAIZEN opening — Agent: Ice.
+   Seven cards rise into a fan: your latest freed hero in the middle, lit gold, and the six bosses waiting for you on
+   either side, in shadow with a red rim. A frost line cuts across, the fan drops away, and the logo builds itself: the
+   horizon draws out, the mountain rises, the sun comes up behind it, and KAIZEN spells itself in. About 3.6 seconds;
+   a tap skips it.
+   Smooth on a phone: every moving thing is a transform or opacity on its own layer, there is no canvas and no video,
+   and the seven pictures are small tiles decoded before the first frame. */
 (function () {
   'use strict';
-  var KEY = 'ascend-intro-opens';
-  var SUIT = {
-    sae: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 20 12l-8 10.5L4 12Z" fill="currentColor"/><path d="M12 6.5 16 12l-4 5.5L8 12Z" fill="#fff" opacity=".55"/></svg>',
-    natsu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 23c-4.6 0-7.8-3.1-7.8-7.4 0-3.8 2.7-5.8 3.8-9.2.9 2 2.1 3.1 3.5 3.5.1-3.2 1.6-6 4.3-8.1-.3 3.6 4.7 6.8 4.7 13.2C20.5 19.6 16.9 23 12 23Z" fill="currentColor"/><path d="M12 23c-2 0-3.4-1.4-3.4-3.3 0-1.8 1.3-2.7 2-4.2.6.8 1.4 1.3 2.1 1.4.1-1.4.7-2.5 1.9-3.6.1 1.7 1.8 2.9 1.8 5.9 0 2.3-1.7 3.8-4.4 3.8Z" fill="#fff" opacity=".6"/></svg>'
-  };
-  var CARDS = {
-    sae: { rank: '10', name: 'SAE ITOSHI', sub: 'THE PRODIGY' },
-    natsu: { rank: 'A', name: 'NATSU', sub: 'FIRE DRAGON SLAYER' }
-  };
-  var BACK = '<svg class="ic-emb" viewBox="0 0 512 512" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="40"><path d="M146 392 256 312 366 392" stroke="#E2261C"/><path d="M146 296 256 216 366 296" stroke="#FF7A1A"/><path d="M146 200 256 120 366 200" stroke="#FFE08A"/></g></svg>';
-
-  function card(id, src) {
-    var c = CARDS[id], corner = '<div class="ic-idx"><b>' + c.rank + '</b>' + SUIT[id] + '</div>';
-    return '<div class="ic ic-' + id + '"><div class="ic-in"><div class="ic-glow"></div>' +
-      '<div class="ic-f ic-back"><div class="ic-pat"></div>' + BACK + '</div>' +
-      '<div class="ic-f ic-front"><img alt="" decoding="async" src="' + src + '"><div class="ic-tint"></div><div class="ic-frame"></div>' +
-      corner + corner.replace('ic-idx', 'ic-idx ic-idx2') +
-      '<div class="ic-plate"><span>' + c.name + '</span><small>' + c.sub + '</small></div><div class="ic-foil"></div></div>' +
-      '</div></div>';
-  }
-  /* the light rays, drawn once onto a canvas (19 soft rays fading out from the middle); the page only turns it */
-  function rays(cv, rgb) {
-    if (!cv) return; var g = cv.getContext('2d'), S = cv.width, c = S / 2, n = 19, step = Math.PI * 2 / n;
-    g.clearRect(0, 0, S, S);
-    for (var i = 0; i < n; i++) {
-      var a0 = i * step + step * 5 / 19, a1 = i * step + step * 12 / 19, am = i * step + step * 8 / 19;
-      for (var k = 0; k < 6; k++) { // a ray: brightest along its middle, soft at both edges
-        var f = k / 6, w0 = am - (am - a0) * (1 - f), w1 = am + (a1 - am) * (1 - f);
-        g.fillStyle = 'rgba(' + rgb + ',.085)'; g.beginPath(); g.moveTo(c, c); g.arc(c, c, c, w0, w1); g.closePath(); g.fill();
-      }
-    }
-    g.globalCompositeOperation = 'destination-in'; var fade = g.createRadialGradient(c, c, 0, c, c, c);
-    fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(0.12, 'rgba(0,0,0,1)'); fade.addColorStop(0.40, 'rgba(0,0,0,.6)'); fade.addColorStop(0.92, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
-    g.fillStyle = fade; g.fillRect(0, 0, S, S); g.globalCompositeOperation = 'source-over';
-  }
-  /* a soft glow drawn onto a small canvas the size of the screen × scale. Each spot: centre (x, y) and, for an oval, its
-     radii (rx, ry) as parts of the width and height; a round spot reaches the farthest corner, like CSS radial-gradient */
-  function glow(el, scale, spots) {
-    if (!el) return; var cv = el.tagName === 'CANVAS' ? el : el.appendChild(document.createElement('canvas'));
-    var W = Math.max(1, window.innerWidth), H = Math.max(1, window.innerHeight), w = Math.round(W * scale), h = Math.round(H * scale);
-    cv.width = w; cv.height = h; var g = cv.getContext('2d');
-    spots.forEach(function (sp) {
-      var cx = sp.x * w, cy = sp.y * h, rx, ry;
-      if (sp.rx) { rx = sp.rx * w; ry = sp.ry * h; } else { var dx = Math.max(cx, w - cx), dy = Math.max(cy, h - cy); rx = ry = Math.sqrt(dx * dx + dy * dy); }
-      g.save(); g.setTransform(rx, 0, 0, ry, cx, cy); var gr = g.createRadialGradient(0, 0, 0, 0, 0, 1);
-      sp.st.forEach(function (x) { gr.addColorStop(x[0], 'rgba(' + x[1] + ')'); });
-      g.fillStyle = gr; g.fillRect(-cx / rx, -cy / ry, w / rx, h / ry); g.restore();
-    });
-  }
+  var KEY = 'kaizen-intro-opens';
   function opens() { try { return +localStorage.getItem(KEY) || 0; } catch (e) { return 0; } }
   function count() { try { localStorage.setItem(KEY, String(opens() + 1)); } catch (e) {} }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  /* ─── sparks, embers and bursts: one canvas, drawn additively ─── */
-  function Fx(cv) {
-    var ctx = cv.getContext('2d'), P = [], dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, raf = 0, emit = [], last = 0, on = true;
-    function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    size();
-    var PAL = { sae: ['255,64,200', '255,120,230', '255,200,250', '200,60,255'], fire: ['255,90,20', '255,150,40', '255,220,120', '230,40,20'], gold: ['255,226,140', '255,170,60', '255,255,230'] };
-    // one soft glowing dot per colour, drawn once; every spark after that is a quick stamp of it
-    var SPR = {};
-    function sprite(c) {
-      if (SPR[c]) return SPR[c];
-      var s = document.createElement('canvas'); s.width = s.height = 64; var g = s.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-      gr.addColorStop(0, 'rgba(' + c + ',1)'); gr.addColorStop(1, 'rgba(' + c + ',0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
-      return (SPR[c] = s);
-    }
-    Object.keys(PAL).forEach(function (k) { PAL[k].forEach(sprite); });
-    function add(x, y, vx, vy, life, r, col, kind) { if (P.length > 420) return; P.push({ x: x, y: y, vx: vx, vy: vy, life: life, max: life, r: r, c: col, k: kind || 0, w: Math.random() * 6.28 }); }
-    function pick(p) { var a = PAL[p]; return a[(Math.random() * a.length) | 0]; }
-    var ticks = [];
-    function frame(t) {
-      if (!on) return; raf = requestAnimationFrame(frame);
-      for (var q = 0; q < ticks.length; q++) ticks[q](t);
-      var dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016); last = t;
-      if (Math.abs(cv.clientWidth - W) > 1) size();
-      emit.forEach(function (e) {
-        var n = e.rate * dt; e.acc = (e.acc || 0) + n;
-        while (e.acc >= 1) {
-          e.acc--; var cx = W / 2, cy = H * 0.46, hw = e.w / 2, hh = e.h / 2, side = Math.random();
-          var x = cx + (side < 0.5 ? (Math.random() * 2 - 1) * hw : (side < 0.75 ? -hw : hw) + (Math.random() - 0.5) * 16), y = side < 0.5 ? cy + hh * (0.2 + Math.random() * 0.8) : cy + (Math.random() * 2 - 1) * hh;
-          if (e.kind === 'fire') add(x, y, (Math.random() - 0.5) * 40, -120 - Math.random() * 200, 0.7 + Math.random() * 0.8, 3 + Math.random() * 9, pick('fire'), 1);
-          else if (Math.random() < 0.4) add(x, y, (Math.random() - 0.5) * 50, -100 - Math.random() * 170, 0.6 + Math.random() * 0.7, 3 + Math.random() * 7, pick('sae'), 1);
-          else add(x, y, (Math.random() - 0.5) * 60, -70 - Math.random() * 150, 0.8 + Math.random() * 0.9, 1.5 + Math.random() * 4, pick('sae'), 2);
-        }
-      });
-      ctx.clearRect(0, 0, W, H); ctx.globalCompositeOperation = 'lighter';
-      for (var i = P.length - 1; i >= 0; i--) {
-        var p = P[i]; p.life -= dt; if (p.life <= 0) { P.splice(i, 1); continue; }
-        var k = p.life / p.max; p.w += dt * 6;
-        p.x += (p.vx + Math.sin(p.w) * (p.k === 1 ? 26 : 14)) * dt; p.y += p.vy * dt; p.vx *= 0.985; p.vy *= p.k === 3 ? 0.94 : 0.995;
-        var r = p.r * (p.k === 1 ? (0.4 + k * 0.9) : (0.5 + k * 0.5));
-        ctx.globalAlpha = Math.min(1, k * 1.6);
-        if (p.k === 1 || p.k === 3) { var R2 = r * 2.4; ctx.drawImage(sprite(p.c), p.x - R2, p.y - R2, R2 * 2, R2 * 2); }
-        else { ctx.fillStyle = 'rgba(' + p.c + ',1)'; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.283); ctx.fill(); if (p.k === 2 && k > 0.5) { ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(p.x, p.y, r * 0.45, 0, 6.283); ctx.fill(); } }
-      }
-      ctx.globalAlpha = 1;
-    }
-    raf = requestAnimationFrame(frame);
-    return {
-      aura: function (kind, w, h, rate) { emit = [{ kind: kind, w: w, h: h, rate: rate }]; },
-      stop: function () { emit = []; },
-      burst: function (pal, n, speed) {
-        var cx = W / 2, cy = H * 0.46;
-        for (var i = 0; i < n; i++) { var a = Math.random() * 6.283, s = speed * (0.35 + Math.random() * 0.9); add(cx, cy, Math.cos(a) * s, Math.sin(a) * s, 0.45 + Math.random() * 0.7, pal === 'fire' ? 1.5 + Math.random() * 3.5 : 1.5 + Math.random() * 3.5, pick(pal), pal === 'fire' && i % 3 === 0 ? 3 : 2); }
-      },
-      onFrame: function (f) { ticks.push(f); },
-      end: function () { on = false; cancelAnimationFrame(raf); P = []; }
-    };
+  // the fan, from left to right: three bosses, the hero, three bosses (the outer cards lower and turned further)
+  var FAN = [[-3, -21], [-2, -14], [-1, -7], [0, 0], [1, 7], [2, 14], [3, 21]];
+
+  function cardHTML(c, slot) {
+    var i = slot[0], hero = i === 0, a = Math.abs(i);
+    var x = (i * 10.6).toFixed(1) + 'vw', y = (a * a * 0.95 - 9 + (hero ? -2.2 : 0)).toFixed(2) + 'vh', r = slot[1] + 'deg';
+    return '<div class="kz-card' + (hero ? ' kz-hero' : '') + '" style="--x:' + x + ';--y:' + y + ';--r:' + r + ';--d:' + (0.12 + (3 - a) * 0.07 + (hero ? 0.12 : 0)).toFixed(2) + 's;z-index:' + (10 - a) + '">' +
+      '<div class="kz-in">' + (c && c.src ? '<img alt="" decoding="async" src="' + esc(c.src) + '">' : '') + '<i class="kz-shade"></i><i class="kz-foil"></i>' +
+      (hero && c && c.name ? '<b class="kz-name">' + esc(c.name) + '</b>' : '') + '</div></div>';
   }
 
-  /* play(splash, { art: {sae, natsu}, onDone, short }) → { skip(), end() } */
-  function live(sp, o, counted) {
-    o = o || {};
-    var full = o.short !== true; if (!counted) count(); // VF: the full intro every time (the short one only if asked for)
-    var art = o.art || {};
-    // the stage: a nebula of both colours, the canvas, two cards, aura rays, shock rings and a flash
-    var z = document.createElement('div'); z.className = 'iz'; z.setAttribute('aria-hidden', 'true');
-    z.innerHTML = '<div class="iz-neb"><i></i><i></i><i></i></div><canvas class="iz-rays" width="1024" height="1024"></canvas><canvas class="iz-rays iz-rays2" width="1024" height="1024"></canvas><canvas class="iz-rays iz-rays3" width="1024" height="1024"></canvas>' +
-      '<canvas class="iz-fx"></canvas><div class="iz-stage">' + card('sae', art.sae || '') + card('natsu', art.natsu || '') + '</div>' +
-      '<div class="zr rp1"></div><div class="zr rp2"></div><div class="zr ro1"></div><div class="zr ro2"></div><div class="zr rg1"></div><div class="zr rg2"></div>' +
-      '<div class="iz-flash"><canvas class="fl fl-a"></canvas><canvas class="fl fl-i"></canvas><canvas class="fl fl-r"></canvas><canvas class="fl fl-d"></canvas></div>';
-    sp.insertBefore(z, sp.firstChild);
-    [['', '255,70,210'], ['2', '255,120,30'], ['3', '255,200,90']].forEach(function (r) { try { rays(z.querySelector('.iz-rays' + (r[0] ? '.iz-rays' + r[0] : ':not(.iz-rays2):not(.iz-rays3)')), r[1]); } catch (e) {} });
-    // the soft glows (the nebula behind, and the four flashes) are drawn once at the start onto small canvases, which the
-    // page only fades: a smooth gradient looks exactly the same drawn small and stretched, and nothing is redrawn mid-scene
-    try {
-      var nb = z.querySelectorAll('.iz-neb i');
-      glow(nb[0], 0.5, [{ x: .26, y: .30, rx: .55, ry: .40, st: [[0, '255,50,190,.55'], [.7, '255,50,190,0']] }]);
-      glow(nb[1], 0.5, [{ x: .76, y: .70, rx: .60, ry: .45, st: [[0, '255,96,20,.55'], [.7, '255,96,20,0']] }]);
-      glow(nb[2], 0.5, [{ x: .50, y: .46, rx: .45, ry: .30, st: [[0, '150,40,255,.35'], [.7, '150,40,255,0']] }]);
-      glow(z.querySelector('.fl-a'), 0.6, [{ x: .5, y: .46, st: [[0, '255,255,255,1'], [.18, '255,180,240,.9'], [.40, '255,60,200,.5'], [.75, '255,60,200,0']] }]);
-      glow(z.querySelector('.fl-i'), 0.6, [{ x: .5, y: .46, st: [[0, '255,230,160,.9'], [.30, '255,110,30,.6'], [.55, '200,30,10,.35'], [.80, '200,30,10,0']] }]);
-      glow(z.querySelector('.fl-r'), 0.6, [{ x: .5, y: .46, st: [[0, '255,255,255,1'], [.20, '255,230,160,.95'], [.42, '255,110,30,.6'], [.78, '255,110,30,0']] }]);
-      glow(z.querySelector('.fl-d'), 0.6, [{ x: .3, y: .46, st: [[0, '255,80,210,.6'], [.45, '255,80,210,0']] }, { x: .7, y: .46, st: [[0, '255,120,30,.6'], [.45, '255,120,30,0']] }]);
-    } catch (e) {}
-    // decode both pictures now, so a card never stalls the moment it turns face up
-    var decoded = false, tStart = performance.now();
-    [].forEach.call(z.querySelectorAll('.ic-front img'), function (im, i) {
-      var d = im.decode ? im.decode() : Promise.resolve(); if (i === 0) d.then(function () { decoded = true; }, function () { decoded = true; });
-    });
-    // the dark stage shows at once; the first card only flies in once its picture is ready and the app has finished
-    // starting up behind it (three calm frames in a row), so its very first frames are not lost to that work
-    sp.classList.add('intro');
-    var fx = null, timers = [], done = false, started = false, t0 = 0, due = [];
-    function at(ms, f) { due.push({ ms: ms, f: f, ran: false }); }
-    function run(job) { if (job.ran || done) return; job.ran = true; try { job.f(); } catch (e) {} }
-    function start() {
-      if (started || done) return; started = true; sp.classList.add(full ? 'full' : 'short'); t0 = performance.now();
-      try { fx = Fx(z.querySelector('.iz-fx')); } catch (e) {}
-      // the scenes change on the screen's frame clock (a timer can fire mid-frame); a timer backs it up if frames stop
-      if (fx) fx.onFrame(function (t) { var el = t - t0; for (var i = 0; i < due.length; i++) if (!due[i].ran && el >= due[i].ms) run(due[i]); });
-      due.forEach(function (job) { timers.push(setTimeout(function () { run(job); }, job.ms + 120)); });
-      timers.push(setTimeout(finish, total));
-    }
-    var lastF = 0, calmF = 0;
-    function gate(t) {
-      if (started || done) return;
-      if (lastF) calmF = t - lastF < 24 ? calmF + 1 : 0; lastF = t;
-      if ((decoded && calmF >= 3) || performance.now() - tStart > 900) start(); else requestAnimationFrame(gate);
-    }
-    requestAnimationFrame(gate);
-    timers.push(setTimeout(start, 1000)); // never wait longer, even if frames are not running
-    function ph(c) { sp.classList.add(c); }
-    function cw() { var c = z.querySelector('.ic'); return c ? c.getBoundingClientRect() : { width: 260, height: 364 }; }
-    var total;
-    if (full) {
-      at(1150, function () { ph('p-sae'); var r = cw(); if (fx) { fx.burst('sae', 70, 420); fx.aura('sae', r.width, r.height, 120); } });
-      at(2650, function () { ph('p-swap'); if (fx) { fx.burst('sae', 120, 700); fx.stop(); } });
-      at(3650, function () { ph('p-natsu'); var r = cw(); if (fx) { fx.burst('fire', 60, 480); fx.aura('fire', r.width, r.height, 70); } });
-      at(5000, function () { ph('p-ignite'); if (fx) fx.aura('fire', cw().width * 1.3, cw().height * 1.3, 160); });
-      at(5450, function () { ph('p-reveal'); if (fx) { fx.stop(); fx.burst('fire', 150, 820); fx.burst('gold', 60, 520); } });
-      total = 8100;
-    } else {
-      at(650, function () { ph('p-dual'); if (fx) { fx.burst('sae', 45, 420); fx.burst('fire', 45, 420); } });
-      at(1450, function () { ph('p-reveal'); if (fx) { fx.burst('fire', 90, 700); fx.burst('gold', 30, 420); } });
-      total = 3400;
-    }
-    function finish() { if (done) return; done = true; timers.forEach(clearTimeout); if (fx) fx.end(); if (o.onDone) o.onDone(); }
-    return { full: full, total: total, skip: finish, end: function () { done = true; timers.forEach(clearTimeout); if (fx) fx.end(); } };
-  }
-  // fetch both pictures now, so the cards have them by the time they flip face up
-  function preload(art) { ['sae', 'natsu'].forEach(function (k) { if (art && art[k]) { var i = new Image(); i.decoding = 'async'; i.src = art[k]; } }); }
-  /* V21: the opening as a video. It is the live opening recorded frame by frame at the iPhone's full resolution, so it
-     looks the same, and the phone's video chip plays it, so it is smooth every time. If the video cannot play (Low Power
-     Mode stops videos playing by themselves, or it has not downloaded yet on the first open after an update) the live
-     opening runs instead, and the video is kept for next time. */
-  function pickVideo(v) {
-    if (!v || window.__noVideo || typeof fetch !== 'function' || !window.URL || !URL.createObjectURL) return '';
-    var t = document.createElement('video'); if (!t.canPlayType) return '';
-    if (v.hevc && t.canPlayType('video/mp4; codecs="hvc1"')) return v.hevc;
-    if (v.h264 && t.canPlayType('video/mp4; codecs="avc1.640033"')) return v.h264;
-    return '';
-  }
+  /* play(splash, { cards: [{src, name}] × 7 (the hero 4th), onDone }) → { skip(), end() } */
   function play(sp, o) {
-    o = o || {};
-    var src = o.short === true ? '' : pickVideo(o.video);
-    if (!src) return live(sp, o);
-    count(); sp.classList.add('intro', 'full', 'vid');
-    var v = document.createElement('video'), done = false, lv = null, url = '', started = false;
-    v.className = 'iz iz-vid'; v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto'; v.disablePictureInPicture = true;
-    ['muted', 'playsinline', 'webkit-playsinline', 'aria-hidden'].forEach(function (a) { v.setAttribute(a, a === 'aria-hidden' ? 'true' : ''); });
-    sp.insertBefore(v, sp.firstChild);
-    function clear() { try { v.pause(); } catch (e) {} if (v.parentNode) v.parentNode.removeChild(v); if (url) { try { URL.revokeObjectURL(url); } catch (e) {} url = ''; } }
-    function fallback() { if (done || lv || started) return; clearTimeout(giveUp); clear(); sp.classList.remove('vid', 'full'); lv = live(sp, o, true); }
-    function finish() { if (done) return; done = true; clearTimeout(giveUp); if (o.onDone) o.onDone(); }
-    var giveUp = setTimeout(fallback, 1500); // not playing within 1.5s: the live opening this time
-    v.addEventListener('playing', function () { if (done || lv) { clear(); return; } if (!started) setTimeout(finish, 10000); started = true; clearTimeout(giveUp); sp.classList.add('vplay'); });
-    v.addEventListener('ended', finish);
-    // first from the copy kept on the phone (works offline); if the phone will not play that, straight from its address
-    var direct = false;
-    function go(u) { v.src = u; var p = v.play(); if (p && p.catch) p.catch(function (e) { if (e && e.name === 'NotAllowedError') fallback(); else retry(); }); }
-    function retry() { if (started || done || lv) return; if (!direct) { direct = true; go(src); } else fallback(); }
-    v.addEventListener('error', function () { if (started) finish(); else retry(); });
-    fetch(src).then(function (r) { if (!r.ok) throw new Error('video ' + r.status); return r.blob(); }).then(function (b) {
-      if (done || lv) return; url = URL.createObjectURL(b); go(url);
-      setTimeout(function () { if (!started && !(v.currentTime > 0)) retry(); }, 700); // the stored copy is not starting: try the address
-    }).catch(retry);
-    return {
-      full: true, total: 8100, video: true, skip: function () { if (lv) lv.skip(); else finish(); },
-      end: function () { done = true; clearTimeout(giveUp); if (lv) lv.end(); try { v.pause(); } catch (e) {} },
-      get live() { return !!lv; }
-    };
+    o = o || {}; count();
+    var cards = (o.cards || []).slice(0, 7), done = false, timers = [];
+    while (cards.length < 7) cards.push(null);
+    sp.classList.add('kz');
+    var z = document.createElement('div'); z.className = 'kz-stage'; z.setAttribute('aria-hidden', 'true');
+    var snow = ''; for (var s = 0; s < 14; s++) snow += '<i style="--sx:' + ((s * 37) % 100) + 'vw;--sd:' + (2.2 + (s % 5) * 0.5).toFixed(1) + 's;--sw:' + (s % 3 + 1) + 'px;--so:' + (0.25 + (s % 4) * 0.12).toFixed(2) + ';--sl:-' + ((s * 0.43) % 2.4).toFixed(2) + 's"></i>';
+    z.innerHTML = '<div class="kz-snow">' + snow + '</div><div class="kz-fan">' + FAN.map(function (slot, n) { return cardHTML(cards[n], slot); }).join('') + '</div>' +
+      '<div class="kz-crack"></div><div class="kz-flash"></div>';
+    sp.insertBefore(z, sp.firstChild);
+    // KAIZEN spelled out a letter at a time
+    var t = sp.querySelector('.sp-t'); if (t && !t.querySelector('span')) t.innerHTML = t.textContent.split('').map(function (ch, j) { return '<span style="--j:' + j + '">' + esc(ch) + '</span>'; }).join('');
+    // the stage starts only once the pictures are decoded, so no card ever pops in half-drawn (never later than 0.6s)
+    var imgs = Array.prototype.slice.call(z.querySelectorAll('img')), started = false;
+    function start() { if (started || done) return; started = true; sp.classList.add('kz-go'); timers.push(setTimeout(finish, 3650)); }
+    if (!imgs.length) start();
+    else {
+      Promise.all(imgs.map(function (im) { return im.decode ? im.decode().catch(function () {}) : Promise.resolve(); })).then(start);
+      timers.push(setTimeout(start, 600));
+    }
+    function finish() { if (done) return; done = true; timers.forEach(clearTimeout); if (o.onDone) o.onDone(); }
+    return { full: true, total: 3650, skip: finish, end: function () { done = true; timers.forEach(clearTimeout); } };
   }
-  window.AscendIntro = { play: play, live: live, preload: preload, opens: opens, KEY: KEY };
+  function preload(list) { (list || []).forEach(function (c) { if (c && c.src) { var i = new Image(); i.decoding = 'async'; i.src = c.src; } }); }
+  window.AscendIntro = { play: play, preload: preload, opens: opens, KEY: KEY };
 })();
 
 </script>
 <script>/* src/app.js */
 /* ═══════════════════════════════════════════════════════════════════════════
-   ASCEND · app.js (UI)
+   KAIZEN · app.js (UI)
    All maths lives in core.js (window.RTL). Today's character and their aura are drawn by aura.js.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
@@ -5967,8 +5943,8 @@ var openLadders = {};
 var lastQuestDone = null, lastPRCount = R.strengthLog(S).prs.length;
 var evQueue = [], evShowing = false, cloudTimer = null, cloudState = '';
 var inboxQueue = [];
-var TAB_ORDER = ['status', 'bosses', 'log', 'body', 'stats', 'aura'];
-var TABCOL = { status: 'var(--holo)', log: 'var(--kcal)', body: 'var(--holo)', stats: 'var(--train)', aura: 'var(--xp3)', bosses: 'var(--bad)' };
+var TAB_ORDER = ['status', 'bosses', 'log', 'body', 'aura'];
+var TABCOL = { status: 'var(--holo)', log: 'var(--kcal)', body: 'var(--holo)', aura: 'var(--xp3)', bosses: 'var(--bad)' };
 var QCOL = { protein: 'var(--protein)', calories: 'var(--kcal)', water: 'var(--water)', steps: 'var(--steps)', training: 'var(--train)', lights: 'var(--sleep)', fibre: 'var(--fibre)' };
 var STATCOL_DARK = { STR: '#9C8CFF', AGI: '#4FE3D0', END: '#38B6F5', VIT: '#7CF0C0', DISC: '#DFF4FF', FOCUS: '#6FB4FF' }, STATCOL = STATCOL_DARK;
 var STATCOL_LIGHT = { STR: '#5B48D6', AGI: '#087A6E', END: '#0A6699', VIT: '#087A52', DISC: '#2E4A6B', FOCUS: '#2B5CC0' };
@@ -6087,7 +6063,10 @@ function confirmBox(title, msg, okLabel, onOk, danger) {
 function persist(quiet) {
   try { var nt = opNudgeText(); S.meta.nudge = { day: today(), text: nt || '' }; } catch (e0) {}
   if (quiet !== true) S.meta.changedAt = Math.max(Date.now(), (S.meta.changedAt || 0) + 1); // when this copy last really changed
-  if (!store.save(S)) { if (!storageBlocked) toast('Couldn’t save on this device. Export a backup in Settings.', { bad: true, ms: 5000 }); else if (quiet !== true && !saveWarned) { saveWarned = true; toast('Not saved: this window cannot store anything. Open Winter Arc from its web address or your Home Screen icon.', { bad: true, ms: 8000 }); } }
+  var saved = store.save(S);
+  // the device is full: the backups make room for today's data, oldest first, before anything is lost
+  if (!saved && !storageBlocked) { var bl = backups(); while (!saved && bl.length) { bl.pop(); lsSet(BACKUP_KEY, bl.length ? JSON.stringify(bl) : null); saved = store.save(S); } }
+  if (!saved) { if (!storageBlocked) toast('Couldn’t save on this device. Export a backup in Settings.', { bad: true, ms: 5000 }); else if (quiet !== true && !saveWarned) { saveWarned = true; toast('Not saved: this window cannot store anything. Open Winter Arc from its web address or your Home Screen icon.', { bad: true, ms: 8000 }); } }
   if (quiet === true) return;
   changeSeq++; setDirty(true);
   scheduleCloud();
@@ -6353,7 +6332,7 @@ function render(dir) {
   var k = today(), type = R.dayType(S, k), dp = $('#daypill');
   dp.innerHTML = esc(R.fmtDate(k)) + ' · <b>' + (R.seasonOver(S, k) ? 'Arc complete' : R.notStarted(S, k) ? 'Starts ' + startsWhen(k) : ({ gym: 'Gym', football: 'Football', rest: 'Rest' })[type]) + '</b>';
   dp.style.setProperty('--c', type === 'gym' ? 'var(--train)' : type === 'football' ? 'var(--steps)' : 'var(--sleep)');
-  $$('.tab').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'); b.style.setProperty('--c', TABCOL[b.dataset.tab]); });
+  $$('.tab').forEach(function (b) { if (!b.dataset.tab) return; b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'); b.style.setProperty('--c', TABCOL[b.dataset.tab]); }); // the Settings button is in the dock but is not a screen
   // only the view being switched to changes class, so a re-render after a tap never makes the browser lay out twice
   $$('.view').forEach(function (v) {
     var on = v.id === 'v-' + tab;
@@ -6363,7 +6342,7 @@ function render(dir) {
   document.body.classList.toggle('calm', S.settings.motion === 'reduced'); applyTheme();
   if (window.Aura) window.Aura.calm = calm();
   snowCtl();
-  RENDERERS = RENDERERS || { status: renderStatus, log: renderLog, body: renderBody, stats: renderStats, aura: renderAura, bosses: renderBosses };
+  RENDERERS = RENDERERS || { status: renderStatus, log: renderLog, body: renderBody, aura: renderAura, bosses: renderBosses };
   try { RENDERERS[tab](); } catch (e) { reportErr(e, 'screen ' + tab); var v = $('#v-' + tab); if (v) { v.innerHTML = failCard('THIS SCREEN'); v._html = null; } }
   // VF: on a tab switch the new screen shows first; the character moves into it on the next frame (measuring the screen
   // straight away would hold up that first frame)
@@ -6419,9 +6398,11 @@ function renderStatus() {
   });
   var over = R.seasonOver(S, k), pre = R.notStarted(S, k);
   var op = opOn(k);
+  /* Agent: Ice — Home reads top to bottom as the day does: where you stand, what is urgent, today's numbers, the
+     checklist, the bank, the bosses waiting, the session, then the verse. Nothing else stacks up here. */
   html += safe('WINTER ARC', function () { return over ? finishCardHTML(k) : pre ? startCardHTML(k) : op ? (k >= OPK.end ? opFinishCardHTML(k) : '') + trackerCardHTML(k) : planCardHTML(k); });
-  if (op) html += safe('TODAY', function () { return motiveHTML(k); }) + safe('TONIGHT', function () { return nudgeHTML(k); });
-  html += safe('TODAY’S BOSS', function () { return over && !R.duelsToday(S, k).length ? '' : duelCardsHTML(k, true); });
+  if (op && !over) html += safe('TODAY', function () { return motiveHTML(k); });
+  if (op && !over && !pre) html += safe('OPERATION', function () { return opAlertsHTML(k); }) + homeAlertsHTML(k);
   html += safe('TODAY', function () {
     var d = R.getDay(S, k), tot = R.dayTotals(d), ct = R.calTarget(S, k), eb = R.energyBreakdown(S, d), DR = R.dayRules(S, k);
     var rings = [
@@ -6440,12 +6421,14 @@ function renderStatus() {
   else if (pre) html += '<div class="alert cyan" id="arc-soon"><span>❄️</span><div>The arc starts ' + startsWhen(k) + ', ' + esc(R.fmtDate(S.profile.startDate)) + '. You can log food, weight and training now and it is all kept, but nothing counts towards XP, streaks, bosses or heroes until then. Weigh in on the first morning: everything is measured from your ' + n1(S.profile.startKg) + 'kg start.</div></div>' +
     alertList([function () { return !connected() ? '<div class="alert cyan"><span>🔌</span><div class="grow">Connect the System in Settings for cloud backup and the online food databases. The built-in UK menus and foods work without it.</div><button class="btn small" data-act="settings">Connect</button></div>' : ''; }]);
   else {
-    if (op) html += safe('DEFICIT BANK', function () { return bankCardHTML(k); }) + safe('OPERATION', function () { return opAlertsHTML(k); });
-    html += planAlertsHTML(k) + alertsHTML(k);
     html += safe('DAILY QUESTS', function () { var q = R.questStatus(S, k), doneN = q.filter(function (x) { return x.done; }).length; return '<div class="sec-h"><h2>' + (op ? 'Today’s checklist' : 'Daily quests') + '</h2><span class="num">' + doneN + '/7 · +' + R.CLEAR_XP + ' XP for all</span></div><div class="tiles">' + q.map(tileHTML).join('') + '</div>'; });
+    if (op) html += safe('TONIGHT', function () { return nudgeHTML(k); }) + safe('DEFICIT BANK', function () { return bankCardHTML(k); });
+    else html += homeAlertsHTML(k);
+  }
+  html += safe('TODAY’S BOSS', function () { return over && !R.duelsToday(S, k).length ? '' : duelCardsHTML(k, true); });
+  if (!over && !pre) {
     html += safe('TODAY’S SESSION', function () { return sessionCardHTML(k); });
     if (op) html += '<div style="height:14px"></div>' + safe('REVIEW', function () { return reviewCardHTML(k); }) + safe('VERSE', function () { return verseCardHTML(k); });
-    html += '<div style="height:14px"></div>' + safe('WEEKLY BOSS', function () { return bossHTML(R.bossFor(S, R.mondayOf(k), k), true); });
   }
   $('#v-status').innerHTML = html;
   if (gold != null) countUp($('#st-gold'), gold);
@@ -6830,21 +6813,12 @@ function radarSVG(cur, ghost) {
   var dots = ids.map(function (id, i) { var e = pt(i, Math.max(3, cur[id])); return '<circle cx="' + e[0].toFixed(1) + '" cy="' + e[1].toFixed(1) + '" r="4.5" fill="' + STATCOL[id] + '" style="filter:drop-shadow(0 0 6px ' + STATCOL[id] + ')"/>'; }).join('');
   return '<svg class="radar" viewBox="0 0 320 300" role="img" aria-label="Stats radar">' + defs + grid + g + wedges + outline + dots + labels + '</svg>';
 }
-function renderStats() {
-  var k = today(), lg = R.strengthLog(S), p = R.player(S, k);
-  var html = safe('STATUS WINDOW', function () { var cur = R.statsFor(S, k), ghost = R.statsFor(S, R.addDays(k, -28)); return win('STATUS WINDOW', radarSVG(cur, ghost) + '<div class="row" style="gap:14px;font-size:12px;justify-content:center"><span style="color:' + tc('#ffffff') + '">◆ last 28 days</span>' + (ghost.n ? '<span style="color:' + tc('#cfe8ff') + '">┅ the 28 days before</span>' : '') + '</div>' +
-    '<div class="statgrid">' + R.STATS.map(function (s) { var d = cur[s.id] - (ghost.n ? ghost[s.id] : 0); return '<button class="statc lift" style="--c:' + STATCOL[s.id] + '" data-act="stat" data-id="' + esc(s.id) + '"><span class="sid">' + s.id + '</span><b>' + cur[s.id] + (ghost.n && d ? '<em class="' + (d > 0 ? 'good' : 'blood') + '">' + (d > 0 ? '+' : '−') + Math.abs(d) + '</em>' : '') + '</b><span>' + s.name + '</span></button>'; }).join('') + '</div>', '', 'Tap a stat'); });
-  var bests = Object.keys(lg.best).map(function (key) { return lg.best[key]; });
-  html += win('STRENGTH', (bests.length ? '<table class="tbl"><thead><tr><th>Exercise</th><th>Best</th><th>Set</th></tr></thead><tbody>' + bests.map(function (b) { return '<tr><td>' + esc(b.name) + '</td><td>' + n1(b.v) + ' ' + (b.unit === 'reps' ? 'reps' : 'kg') + '</td><td>' + R.fmtDate(b.day).slice(4) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="muted" style="margin:0">Log a session like “lat pulldown 60kg 3x10” and your bests appear here. Beat them for PRs.</p>') +
-    (lg.prs.length ? '<div class="qname" style="margin-top:12px">Recent PRs</div>' + lg.prs.slice(-5).reverse().map(function (pr) { return '<div class="kv"><span>💥 ' + esc(pr.name) + '</span><b>' + n1(pr.from) + ' → ' + n1(pr.to) + '</b></div>'; }).join('') : ''), 'violet', 'Estimated 1RM (Epley)');
-  var L = p.lines;
-  html += win('XP SOURCES', [['Daily quests', L.quests], ['Daily Clears', L.clears], ['Streak bonus', L.streak], ['Penalty Quests', L.penalties], ['Bosses', L.bosses], ['Trials', L.trials], ['Achievements', L.achievements], ['PRs', L.prs], ['InBody scans', L.inbody || 0], ['Kg milestones', L.milestones]].filter(function (r) { return r[0] !== 'Penalty Quests' || r[1] > 0; }).map(function (r) { return '<div class="kv"><span>' + r[0] + '</span><b>' + n0(r[1]) + '</b></div>'; }).join('') +
-    '<div class="kv" style="border-top:1px solid var(--line);padding-top:6px;margin-top:4px"><span>Total XP</span><b class="holo">' + n0(p.xp) + '</b></div>' + (p.floored ? '<p class="dim" style="font-size:12px;margin:6px 0 0">Your level is protected: XP never drops below the level you reached.</p>' : ''));
-  html += safe('AWARDS', awardsHTML);
-  $('#v-stats').innerHTML = html; bindAwards();
-}
 
 /* ───────────── AWARDS (shown at the foot of Stats since v16) ───────────── */
+function titleHTML() {
+  var titles = R.titles(S, today());
+  return win('TITLE', '<label class="field">Equipped title<select class="inp" id="title-sel"><option value="">None</option>' + titles.map(function (t) { return '<option' + (t === S.player.title ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></label><p class="dim" style="font-size:12px;margin:8px 0 0">' + titles.length + ' titles unlocked. Every boss you beat gives one.</p>', 'violet');
+}
 function awardsHTML() {
   var k = today(), lp = R.ladderProgress(S, k).filter(function (l) { return l.metric !== 'penalties' || l.got > 0; }), titles = R.titles(S, k), got = Object.keys(S.player.ach).length, total = lp.reduce(function (n, l) { return n + l.total; }, 0);
   var html = win('TITLE', '<label class="field">Equipped title<select class="inp" id="title-sel"><option value="">None</option>' + titles.map(function (t) { return '<option' + (t === S.player.title ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></label><p class="dim" style="font-size:12px;margin:8px 0 0">' + titles.length + ' titles unlocked. Every achievement, boss and rank gives one.</p>', 'violet');
@@ -7274,9 +7248,9 @@ function pushProblem() {
   if (!connected()) return 'Connect the System above first: the reminders come from your Worker.';
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
     var ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-    return ios && !standalone ? 'On iPhone, notifications only work when Ascend is opened from its Home Screen icon (iOS 16.4 or later). In Safari: Share → Add to Home Screen, then open it from there.' : 'This browser can’t receive notifications.';
+    return ios && !standalone ? 'On iPhone, notifications only work when KAIZEN is opened from its Home Screen icon (iOS 16.4 or later). In Safari: Share → Add to Home Screen, then open it from there.' : 'This browser can’t receive notifications.';
   }
-  if (Notification.permission === 'denied') return 'Notifications are blocked for Ascend. On iPhone: Settings → Notifications → Ascend → Allow Notifications.';
+  if (Notification.permission === 'denied') return 'Notifications are blocked for KAIZEN. On iPhone: Settings → Notifications → KAIZEN → Allow Notifications.';
   return '';
 }
 function remindHTML() {
@@ -7296,7 +7270,7 @@ function pushOn() {
   var why = pushProblem(); if (why) { pushNote(why, true); return; }
   pushNote('Asking the phone…');
   Notification.requestPermission().then(function (p) {
-    if (p !== 'granted') throw new Error('Notifications weren’t allowed. You can allow them in iPhone Settings → Notifications → Ascend.');
+    if (p !== 'granted') throw new Error('Notifications weren’t allowed. You can allow them in iPhone Settings → Notifications → KAIZEN.');
     return Promise.all([navigator.serviceWorker.ready, pushCall('/push/key')]);
   }).then(function (a) {
     var reg = a[0], k = a[1]; if (!k || !k.ok) throw new Error((k && k.error) || 'The Worker didn’t answer. Paste the new worker.js into Cloudflare first.');
@@ -7447,6 +7421,15 @@ function maybeFinish() {
   beep('level'); vib([120, 60, 120, 60, 200]); confetti(110);
   ceremony('WINTER ARC COMPLETE', (f.lostKg >= 0 ? '−' : '+') + n1(Math.abs(f.lostKg)) + 'kg', n1(f.startKg) + 'kg to ' + n1(f.endKg) + 'kg in ' + f.days + ' days.\n' + f.clears + ' Daily Clears · ' + f.bossesWon + ' bosses · ' + f.heroes + ' heroes · level ' + f.level + '.\nWell done, ' + S.profile.name + '.', 'rank', function () { finishSheet(); });
 }
+/* Home keeps three alerts only: the penalty quest (it has a button and a deadline), eating too little today, and
+   losing weight dangerously fast. Everything else that used to stack here was removed in Agent: Ice. */
+function homeAlertsHTML(k) {
+  return alertList([
+    function () { var pen = R.penaltyFor(S, k); return pen && !pen.done ? '<div class="alert red"><span>⛓️</span><div><b>Penalty Quest</b><br>' + esc(pen.text) + '<br><span class="dim">You missed a Daily Clear on ' + R.fmtDate(pen.missed) + '.</span></div></div>' : ''; },
+    function () { var u = R.underFloorNow(S, k, R.londonTime()); return u ? '<div class="alert red" id="under-floor"><span>⛔</span><div>You’ve eaten ' + n0(u.cal) + ' kcal today, under ' + n0(u.floor) + '. Have about ' + n0(u.short) + ' kcal more before bed — a protein shake does it.</div></div>' : ''; },
+    function () { var tr = R.trend(S, k); return tr && tr.tooFast ? '<div class="alert red"><span>⚠️</span><div>You’re losing ' + n1(-tr.perWeek) + 'kg a week, faster than is safe for muscle. Eat to target, not under it.</div></div>' : ''; }
+  ]);
+}
 function planAlertsHTML(k) {
   var d = R.getDay(S, k);
   return alertList([
@@ -7477,10 +7460,6 @@ function sessionCardHTML(k) {
   } else {
     html += win('TODAY: REST', '<p class="muted" style="margin:0">No lifting. Steps are the job today: ' + n0(R.stepsTarget(S, k)) + '.' + (R.weekday(k) === 0 ? ' Sunday is your higher day at ' + n0(R.calTarget(S, k)) + ' kcal.' : '') + '</p>', 'violet');
   }
-  var abs = R.absThisWeek(S, k), absT = S.plan.absPerWeek, absToday = d.activities.some(function (a) { return a.type === 'abs'; });
-  html += win('HOME ABS & SUPPLEMENTS', '<div class="quest ' + (abs >= 2 ? 'done' : '') + '" style="--c:var(--fibre)"><div class="qicon">🧱</div><div><div class="qname">Home abs <span class="num dim">' + abs + ' / 2–' + absT + ' this week</span></div><div class="qsub">' + R.ABS_MOVES.join(' · ') + '</div></div><button class="btn small ' + (absToday ? 'done' : 'tint') + '" style="--c:var(--fibre)" data-act="abs-done"' + (absToday ? ' disabled' : '') + '>' + (absToday ? 'Done today' : 'Abs done') + '</button></div>' +
-    R.SUPPS.map(function (x) { var on = !!d.supps[x.id]; return '<div class="toggle" style="--c:var(--steps)"><span>' + esc(x.name) + (x.id === 'vitd' ? ' <span class="dim" style="font-size:12px">Oct–Mar</span>' : '') + '</span><button class="sw" role="switch" aria-checked="' + on + '" data-act="supp" data-id="' + esc(x.id) + '" aria-label="' + esc(x.name) + '"></button></div>'; }).join('') +
-    '<p class="dim" style="font-size:12px;margin:4px 0 0">Whey isolate is in your yogurt bowl. Caffeine before 2pm.</p>', 'mint');
   return html;
 }
 function logExercise(key) {
@@ -7579,11 +7558,30 @@ var PLAN_ACTIONS = {
 var ART = window.RTL_ART || {};
 var NB = R.DUELS.length; // how many daily bosses there are
 function artSrc(k) { return ART[k] || k; }
+/* the opening's seven cards: three bosses, your latest freed hero, three bosses. The bosses are the ones waiting for
+   you now, then the next ones due, so the fan changes as you go. Small tile pictures, so it starts instantly. */
+function introCards() {
+  var k = today(), hero = null, bosses = [], seen = {};
+  try {
+    var got = R.heroStatus(S, k).slots.filter(function (x) { return x.unlocked; });
+    if (got.length) { var h = got[got.length - 1], nn = (h.h < 9 ? '0' : '') + (h.h + 1); hero = { src: artSrc('art/t/h/' + nn + '.webp'), name: h.name }; }
+  } catch (e) {}
+  if (!hero) hero = { src: artSrc('art/x/sae.webp'), name: '' };
+  try {
+    R.duelsToday(S, k).forEach(function (b) { if (!seen[b.i]) { seen[b.i] = 1; bosses.push(b); } });
+    var rest = []; for (var i = 0; R.duelInfo(i, S); i++) if (!S.duels.won[i] && !seen[i]) rest.push({ i: i, d: R.duelDay(S, i) || '9' });
+    rest.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.i - b.i; });
+    rest.forEach(function (x) { if (bosses.length < 6) { seen[x.i] = 1; bosses.push(R.duelInfo(x.i, S)); } });
+    for (i = 0; bosses.length < 6 && R.duelInfo(i, S); i++) if (!seen[i]) { seen[i] = 1; bosses.push(R.duelInfo(i, S)); }   // all beaten: show the ones you beat
+  } catch (e) {}
+  var tile = function (b) { return b && b.art ? { src: artSrc(b.art.replace('art/b/', 'art/t/b/')) } : null; };
+  return [tile(bosses[4]), tile(bosses[2]), tile(bosses[0]), hero, tile(bosses[1]), tile(bosses[3]), tile(bosses[5])];
+}
 function artHTML(src, icon, cls, eager, tile) {
   // a picture shown whole ("fit") sits on a blurred, darkened copy of itself instead of black bars (the small tile copy,
   // already loaded for the grid, so it costs nothing extra)
   var bk = /\bfit\b/.test(cls || '') ? '<img class="bk" src="' + tileSrc(src) + '" alt="" aria-hidden="true" decoding="async"' + (eager ? '' : ' loading="lazy"') + ' onerror="this.remove()">' : '';
-  return '<span class="art ' + (cls || '') + '" data-k="' + src + '" data-ic="' + icon + '"><img src="' + (tile ? tileSrc(src) : artSrc(src)) + '" alt="" decoding="async"' + (eager ? '' : ' loading="lazy"') + ' onerror="this.remove()">' + bk + '</span>';
+  return '<span class="art ' + (cls || '') + '" data-k="' + src + '" data-ic="' + icon + '"><img src="' + (tile ? tileSrc(src) : artSrc(src)) + '" alt="" decoding="async"' + (eager ? '' : ' loading="lazy"') + ' onerror="this.remove()">' + bk + '<i class="ho" aria-hidden="true"></i></span>'; // Agent: Ice: a holographic foil over every hero, boss and weapon
 }
 /* the grid tiles use a copy sized for the tile (sharp on a 3x iPhone), so a tab of 80 pictures opens without decoding 80 full-size ones */
 function tileSrc(k) { return ART['art/t/' + k.slice(4)] || artSrc(k); }
@@ -7592,7 +7590,7 @@ function tileSrc(k) { return ART['art/t/' + k.slice(4)] || artSrc(k); }
 function setView(id, html) { var v = $(id); if (!v) return; if (v._html === html) return; v.innerHTML = html; v._html = html; }
 window.addEventListener('online', function () { $$('#v-bosses').forEach(function (v) { v._html = null; }); });
 function duelCardHTML(b, k) {
-  return '<div class="win duel' + (b.lastChance ? ' last' : '') + '"><div class="win-h"><div class="win-t">' + (b.lastChance ? 'LAST CHANCE' : b.returned ? 'RETURNED · HARDER' : 'TODAY’S BOSS') + '</div><div class="win-s">' + b.no + ' / ' + NB + ' · ' + (b.lastChance ? 'gone at midnight' : 'gone tomorrow night') + '</div></div>' +
+  return '<div class="win duel' + (b.lastChance ? ' last' : '') + '"><div class="win-h"><div class="win-t">' + (b.lastChance ? 'LAST CHANCE' : b.waiting ? 'WAITING FOR YOU' : b.returned ? 'RETURNED · HARDER' : 'TODAY’S BOSS') + '</div><div class="win-s">' + b.no + ' / ' + NB + ' · ' + (b.lastChance ? 'gone at midnight' : R.duelOp(S) && R.duelOp(S).ice ? 'waits until 31 Dec' : 'gone tomorrow night') + '</div></div>' +
     '<div class="duel-top"><button class="duel-pic" data-act="duel-info" data-i="' + b.i + '" aria-label="' + esc(b.name) + ' details"><span class="clip">' + artHTML(b.art, b.icon, '', true) + '<i class="shine"></i></span></button><div class="grow"><div class="duel-n">' + esc(b.name) + '</div><div class="qsub">' + esc(b.anime) + '</div><div class="duel-tt">“' + esc(b.title) + '”</div></div></div>' +
     '<div class="duel-task"><b>' + esc(b.task) + (b.gymTask ? ' · at the gym' : '') + '</b><span>' + esc(b.taskText) + '</span></div>' +
     '<div class="duel-rw"><span>🏷️ Title: <b>' + esc(b.title) + '</b></span><span>' + b.icon + ' Weapon: <b>' + esc(b.weapon) + '</b></span></div>' +
@@ -7605,6 +7603,10 @@ function duelCardsHTML(k, compact) {
     var sum = R.duelSummary(S, k);
     return compact ? '<button class="alert cyan" style="width:100%;text-align:left;color:var(--ink);font:inherit" data-act="tab" data-tab="bosses"><span>⚔️</span><div class="grow">' + (bossesNotBegun(k) ? 'The first boss arrives on ' + R.fmtDate(R.duelDay(S, 0)) + '.' : sum.upcoming ? (countArriving(k) > 1 ? 'Today’s bosses are beaten.' : 'Today’s boss is beaten.') + ' The next one arrives at midnight.' : R.seasonOver(S, k) ? 'The arc is over. ' + sum.won + ' of ' + NB + ' bosses defeated.' : 'Every boss has arrived. ' + sum.won + ' of ' + NB + ' defeated.') + '</div><span class="holo">' + sum.won + ' / ' + NB + ' ›</span></button>' : '';
   }
+  if (R.duelOp(S) && R.duelOp(S).ice) {   // Agent: Ice: bosses wait for you until 31 Dec
+    var shown = compact ? list.slice(0, 3) : list, more = list.length - shown.length;
+    return shown.map(function (b) { return duelCardHTML(b, k); }).join('') + (more > 0 ? '<button class="alert cyan" style="width:100%;text-align:left;color:var(--ink);font:inherit" data-act="tab" data-tab="bosses"><span>⚔️</span><div class="grow"><b>' + more + ' more waiting</b><br>They stay until you beat them. Open Bosses to see them all.</div><span>›</span></button>' : '');
+  }
   var words = ['', '', 'Two', 'Three', 'Four', 'Five', 'Six'], n = list.length, lastN = list.filter(function (b) { return b.lastChance; }).length, note = '';
   if (n > 1) note = '<div class="alert red" id="boss-count"><span>⚔️</span><div>' + (words[n] || n) + ' bosses today. ' + (lastN === n ? (k >= S.profile.seasonEnd ? 'It is the last day of the arc: every one of them is gone at midnight.' : 'All of them escape at midnight.') : lastN === 0 ? (n === 2 ? 'Both' : 'All of them') + ' arrived today and stay until tomorrow night.' : lastN === 1 ? 'The one marked Last chance escapes at midnight, so take it first.' : 'The ' + (words[lastN] || lastN).toLowerCase() + ' marked Last chance escape at midnight, so take those first.') + '</div></div>';
   return note + list.map(function (b) { return duelCardHTML(b, k); }).join('');
@@ -7613,7 +7615,8 @@ function duelCardsHTML(k, compact) {
 function bossRuleText() {
   var p = R.duelPlan(S), end = S.profile.seasonEnd, last = R.fmtDate(end).slice(4);
   var base = 'You get the day a boss arrives and the day after to beat its challenge. Win and you take their nickname as a title and their weapon, which you open from the boss itself. Miss both days and the boss escapes for good.';
-  if (R.duelOp(S)) { var back = Object.keys(R.duelOp(S).hard || {}).length; return R.OP.name + ' put every boss you had not beaten back in the draw, spread at random over the days to 31 Dec, none while you are in Iceland. Each one is set at its most achievable level, and nothing comes back harder. Bosses you beat stay beaten. ' + base; }
+  if (R.duelOp(S) && R.duelOp(S).ice) return 'Agent: Ice put every boss you had not beaten — escaped or still to come — back in the draw, spread over the days to 31 Dec, none while you are in Iceland. Every challenge is at its easiest level yet, and no boss escapes now: once its day comes it waits for you until 31 Dec. Beat one and you take its nickname as a title and its weapon, which you open from the boss itself. Bosses you beat stay beaten.';
+  if (R.duelOp(S)) { var back = Object.keys(R.duelOp(S).hard || {}).length; return (R.duelOp(S).ice ? 'Agent: Ice put every boss you had not beaten — escaped or still to come — back in the draw, spread over the days to 31 Dec with none while you are in Iceland. Every challenge is at its easiest level yet, and no boss escapes any more: once its day comes it waits for you until 31 Dec. Bosses you beat stay beaten. ' : R.OP.name + ' put every boss you had not beaten back in the draw, spread at random over the days to 31 Dec, none while you are in Iceland. Each one is set at its most achievable level, and nothing comes back harder. Bosses you beat stay beaten. ') + base; }
   if (!p) return 'One boss a day. ' + base;
   if (!p.doubled) return 'One boss a day for ' + NB + ' days, ' + R.fmtDate(p.start).slice(4) + ' to ' + R.fmtDate(R.duelDay(S, NB - 1)).slice(4) + '. ' + base;
   var close = ' Nothing can be fought after ' + last + ', the last day of the arc.';
@@ -7625,6 +7628,8 @@ function renderBosses() {
   var k = today(), sum = R.duelSummary(S, k), html = '';
   html += win('BOSS RUSH', '<div class="plan3"><div><span>Defeated</span><b style="color:var(--good)">' + sum.won + '</b></div><div><span>Escaped</span><b style="color:var(--bad)">' + sum.escaped + '</b></div><div><span>Still to come</span><b>' + (sum.upcoming + sum.active) + '</b></div></div>' +
     '<div class="bar" style="--c:var(--good);margin-top:10px"><i style="width:' + Math.round(sum.won / sum.total * 100) + '%"></i></div>' +
+    (function () { if (!(R.duelOp(S) && R.duelOp(S).ice)) return ''; var left = sum.total - sum.won, days = R.rangeKeys(k, R.OP.end).filter(function (d) { return !R.isIceland(d); }).length;
+      return left > 0 && days > 0 ? '<div class="pace-line"><b>' + left + '</b> left · <b>' + days + '</b> fighting days to 31 Dec · about <b>' + Math.ceil(left / days) + '</b> a day</div>' : left <= 0 ? '<div class="pace-line">Every boss beaten.</div>' : ''; })() +
     '<p class="dim" id="boss-rule" style="font-size:12px;margin:8px 0 0">' + esc(bossRuleText()) + '</p>', 'danger', sum.won + ' / ' + NB);
   html += safe('TODAY’S BOSS', function () { return duelCardsHTML(k, false) || '<div class="alert cyan" id="boss-none"><span>✓</span><div>' + (bossesNotBegun(k) ? 'The first boss arrives on ' + R.fmtDate(R.duelDay(S, 0)) + '.' : sum.upcoming ? 'No boss waiting. The next one arrives at midnight.' : R.seasonOver(S, k) ? 'The arc is over, so no more bosses can be fought. ' + sum.won + ' of ' + NB + ' defeated.' : 'No boss waiting. All ' + NB + ' have arrived.') + '</div></div>'; });
   html += safe('SECRET HEROES', function () { return heroesHTML(k); });
@@ -7634,8 +7639,10 @@ function renderBosses() {
     html += st === 'upcoming' ? '<button class="rost upcoming" data-act="duel-info" data-i="' + i + '" aria-label="Boss ' + b.no + ', locked until ' + R.fmtDate(R.duelDay(S, i)).slice(4) + '"><span class="chains"></span><span class="rn num">' + b.no + '</span><span class="lockic lk"></span><span class="rt"><b>Locked</b><small>' + R.fmtDate(R.duelDay(S, i)).slice(4) + '</small></span></button>' :
       '<button class="rost ' + st + '" data-act="duel-info" data-i="' + i + '">' + (st === 'active' ? '<span class="clip">' : '') + artHTML(b.art, b.icon, '', false, true) + '<span class="rn num">' + b.no + '</span><span class="rb">' + ({ won: '✓', escaped: '🔒', active: '⚔️' })[st] + '</span><span class="rt"><b>' + esc(b.name) + '</b><small>' + ({ won: 'defeated', escaped: 'escaped', active: 'fight now', upcoming: R.fmtDate(R.duelDay(S, i)).slice(4) })[st] + '</small></span>' + (st === 'active' ? '</span>' : '') + '</button>';
   }
-  html += '<div style="height:14px"></div>' + safe('TRIALS', function () { return trialsHTML(); });
-  setView('#v-bosses', html + '</div>');
+  html += '</div><div style="height:14px"></div>' + safe('TRIALS', function () { return trialsHTML(); });
+  html += safe('TITLE', titleHTML);
+  setView('#v-bosses', html);
+  bindAwards();
 }
 /* the weapon or power picture, opened from inside the boss or hero sheet (this replaces the Armoury screen) */
 function dropHTML(label, name, art, icon, note) {
@@ -7908,7 +7915,7 @@ function settingsSheet() {
     '<div class="qname" style="margin:18px 0 8px">Your data</div><div class="row"><button class="btn small" data-act="shop">Reward shop</button><button class="btn small" data-act="export">Export backup</button><label class="btn small ghost">Import backup<input type="file" accept="application/json,.json" id="imp" class="sr"></label></div>' +
     '<div class="row" style="margin-top:8px"><button class="btn small ghost" data-act="diag">Diagnostics</button><button class="btn small danger" data-act="reset">Reset everything</button></div>' +
     '<div class="qname" style="margin:18px 0 8px">App version</div><div class="row"><button class="btn small" data-act="app-update">Update the app</button><span class="dim" style="font-size:11.5px;align-self:center">Gets the newest version and reloads</span></div>' +
-    '<p class="dim" id="app-ver" style="font-size:11px;margin-top:16px">Ascend V25 · data v' + S.version + ' · stored on this device' + (connected() ? ' + your cloud copy' : '') + '.</p>';
+    '<p class="dim" id="app-ver" style="font-size:11px;margin-top:16px">KAIZEN · Agent: Ice · data v' + S.version + ' · stored on this device' + (connected() ? ' + your cloud copy' : '') + '.</p>';
   openLayer(html);
   $$('[data-set]').forEach(function (inp) { inp.addEventListener('change', function () { setPath(inp.dataset.set, inp.dataset.text ? inp.value.trim().slice(0, 30) || 'Pavi' : inp.value, !!inp.dataset.text, inp); }); });
   $$('[data-week]').forEach(function (sel) { sel.addEventListener('change', function () { R.freezeDays(S, today()); S.week.pattern[+sel.dataset.week] = sel.value; persist(); render(); toast('Weekly pattern updated from today.'); }); });
@@ -8098,8 +8105,8 @@ function dShort(k) { return esc(R.fmtDate(k).slice(4)); }
 /* starts the operation on this save the first time the update opens. A copy of the save as it was is kept first
    (Settings → Restore an earlier version), and nothing logged is changed. */
 function opStart() {
-  if (R.hasOp(S)) return;
-  try { backupLocal('Before ' + R.OP.name); } catch (e) { reportErr(e, 'operation backup'); }
+  if (R.hasOp(S) && (+S.op.v || 1) >= R.OP_V) return;
+  try { backupLocal(R.hasOp(S) ? 'Before Agent: Ice' : 'Before ' + R.OP.name); } catch (e) { reportErr(e, 'operation backup'); }
   if (R.ensureOp(S, today())) { opIntroDue = true; try { persist(); } catch (e2) { reportErr(e2, 'operation save'); } }
 }
 function opNudgeText() { try { var k = today(), m = R.opMissing(S, k); return m.length ? m.join(' · ') : ''; } catch (e) { return ''; } }
@@ -8147,7 +8154,7 @@ function bankSheet() {
   var k = today(), b = R.opBank(S, k);
   var rows = b.days.slice().reverse().map(function (x) { return '<tr><td>' + dShort(x.day) + (x.mode === 'iceland' ? ' <span class="dim">Iceland</span>' : x.mode === 'off' ? ' <span class="dim">day off</span>' : '') + '</td><td style="text-align:right">' + (x.missing ? '<span class="dim">not logged</span>' : '<b style="color:' + (x.deficit < 0 ? 'var(--bad)' : 'var(--good)') + '">' + sgn(x.deficit) + '</b>') + '</td></tr>'; }).join('');
   openLayer('<div class="grab"></div><div class="win-h"><div class="win-t" style="color:var(--good)">DEFICIT BANK</div><div class="win-s">' + n0(b.banked) + ' of ' + n0(b.need) + '</div></div>' +
-    '<p class="muted" style="margin:-4px 0 10px;font-size:13.5px">About ' + n1(R.OP.startKg - R.OP.target) + 'kg of fat is ' + n0(R.OP.need) + ' kcal. Every day you log food, its deficit (burn minus food) goes in. A surplus comes out, holiday or not. A day with no food logged banks nothing. Iceland is counted at about ' + n0(R.OP.icelandDeficit) + ' a day, so the diet days do not carry it.</p>' +
+    '<p class="muted" style="margin:-4px 0 10px;font-size:13.5px">The bank restarted at 0 on ' + R.fmtDate(b.from).slice(4) + ' from ' + n1(b.fromKg) + 'kg. Getting to ' + R.OP.target.toFixed(1) + 'kg is about ' + n1(Math.max(0, b.fromKg - R.OP.target)) + 'kg of fat, ' + n0(b.need) + ' kcal. Every day you log food, its deficit (burn minus food) goes in. A surplus comes out, holiday or not. A day with no food logged banks nothing. Iceland is counted at about ' + n0(R.OP.icelandDeficit) + ' a day, so the diet days do not carry it.</p>' +
     '<div class="kv"><span>Banked</span><b>' + n0(b.banked) + ' kcal · about ' + n1(b.kgFat) + 'kg of fat</b></div><div class="kv"><span>Left</span><b>' + n0(b.left) + ' kcal</b></div><div class="kv"><span>Diet days left</span><b>' + b.dietLeft + ' of ' + b.dietTotal + '</b></div><div class="kv"><span>Needed on each of them</span><b>' + (b.perDay != null ? n0(b.perDay) + ' kcal' : '—') + '</b></div><div class="kv"><span>Where the plan says you should be</span><b>' + n0(b.should) + ' kcal</b></div>' +
     (b.missing.length ? '<div class="alert" style="margin-top:10px"><span>📝</span><div>' + b.missing.length + ' diet day' + (b.missing.length === 1 ? ' has' : 's have') + ' no food logged (' + b.missing.slice(-4).map(dShort).join(', ') + '). Log them from the Log tab and they count.</div></div>' : '') +
     '<p class="dim" style="font-size:12px;margin:10px 0 6px">Burn = 1,900 + 35 per 1,000 steps + gym (light 175, moderate 275, high 325) + football (11.2 a minute; low ×0.75, high ×1.2) + incline walk (7 a minute). These are estimates: the scale has the final word.</p>' +
@@ -8179,7 +8186,7 @@ function reviewSheet() {
 /* one line a day, written for this operation */
 function motiveHTML(k) {
   var m = R.opMotive(k); if (!m) return '';
-  return '<div class="win opcard opmotive" style="--c:var(--holo)"><div class="win-h"><div class="win-t">TODAY</div><div class="win-s">' + dShort(k) + '</div></div><p class="mline">' + esc(m) + '</p></div>';
+  return '<div class="win opcard opmotive" style="--c:var(--holo)"><div class="win-h"><div class="win-t">FOCUS</div><div class="win-s">' + dShort(k) + '</div></div><p class="mline">' + esc(m) + '</p></div>';
 }
 function verseCardHTML(k) {
   var v = R.opVerse(k); if (!v) return '';
@@ -8263,7 +8270,8 @@ function opIntro() {
   if (!opIntroDue) return; if ($('.ceremony') || $('#splash') || $('#layer').innerHTML || $('.notice') || evShowing || evQueue.length) { setTimeout(opIntro, 800); return; }
   opIntroDue = false; var k = today(), ds = R.duelSummary(S, k), hs = R.heroStatus(S, k), back = R.duelOp(S) ? Object.keys(R.duelOp(S).hard).length : 0;
   beep('level'); vib([80, 40, 120]);
-  ceremony('A NEW SEASON', R.OP.target.toFixed(1), n1(R.OP.startKg) + 'kg to ' + R.OP.target.toFixed(1) + 'kg by 31 Dec.\n' + n0(R.OP.cal) + ' kcal a day · protein ' + R.OP.protein + 'g · ' + n0(R.OP.need) + ' kcal to bank.\n' + (ds.total - ds.won) + ' bosses are back in the draw, every one at its easiest level. ' + (hs.total - hs.unlocked) + ' heroes break free by ' + R.OP.heroAt.toFixed(1) + 'kg.\nEverything you logged is kept.' + (ds.total - ds.won) + ' bosses are back in the draw' + (back ? ', ' + back + ' of them harder' : '') + '. ' + (hs.total - hs.unlocked) + ' heroes break free by 80.0kg.\nEverything you logged is kept.', 'rank', function () { try { trackerSheet(); } catch (e) { reportErr(e, 'tracker'); } });
+  var bk = S.op && S.op.bank;
+  ceremony('AGENT: ICE', R.OP.target.toFixed(1), 'KAIZEN · ' + R.OP.name + '\n' + (bk ? n1(bk.kg) : n1(R.OP.startKg)) + 'kg to ' + R.OP.target.toFixed(1) + 'kg by 31 Dec. The bank starts again at 0: ' + n0(bk ? bk.need : R.OP.need) + ' kcal to go.\n' + n0(R.OP.cal) + ' kcal a day · protein ' + R.OP.protein + 'g.\n' + (ds.total - ds.won) + ' bosses are back, every one easier, and none escapes now: each waits for you until 31 Dec. ' + (hs.total - hs.unlocked) + ' heroes left to free by ' + R.OP.heroAt.toFixed(1) + 'kg.\nEverything you logged is kept.', 'rank', function () { try { trackerSheet(); } catch (e) { reportErr(e, 'tracker'); } });
 }
 
 /* ───────────── system notice ───────────── */
@@ -8527,22 +8535,22 @@ function boot() {
   afterSplash(function () { syncCheck(false); }, 900);
   afterSplash(function () { try { updateNow(false); } catch (e) {} }, 4000); // a quiet look for a newer version, well after the opening // VF: once the opening is over, so it has the phone to itself
   var sp = $('#splash'), gone = false;
-  try { var spd = sp && $('.sp-s', sp); if (spd) spd.textContent = (R.fmtDate(S.profile.startDate).slice(4) + ' – ' + R.fmtDate(S.profile.seasonEnd).slice(4)).toUpperCase(); } catch (e) {} // the dates on the opening screen are the arc's real ones
+  try { var spd = sp && $('.sp-s', sp); if (spd) spd.textContent = (R.hasOp(S) ? R.fmtDate(R.OP.start).slice(4) + ' – ' + R.fmtDate(R.OP.end).slice(4) + ' · ' + R.OP.target.toFixed(1) : R.fmtDate(S.profile.startDate).slice(4) + ' – ' + R.fmtDate(S.profile.seasonEnd).slice(4)).toUpperCase(); } catch (e) {} // the dates on the opening screen are the arc's real ones
   var imp = null; try { imp = R.parseImportQuery(location.search); } catch (e) {}
   if (imp || /[?&]nosplash/.test(location.search)) { try { history.replaceState(null, '', location.pathname + (/[?&]nosplash/.test(location.search) && !imp ? '?nosplash' : '')); } catch (e) {} }
   var doParam = (/[?&]do=(water|log)/.exec(location.search) || [])[0] || '';
   if (doParam) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
-  function afterIntro() { if (doParam) setTimeout(function () { notifyOpen(doParam); }, 500); try { showNotice(); } catch (e) { reportErr(e, 'daily notice'); } try { restartNote(); } catch (e) { reportErr(e, 'restart note'); } if (opIntroDue) { opIntroDue = false; setTimeout(opIntro, 700); } else { setTimeout(maybeBossIntro, 900); setTimeout(maybeHeroReveal, 1600); } if (imp) { if (!imp.date) imp.date = today(); setTimeout(function () { scanForm(imp, { banner: 'Body data from your iPhone Shortcut. Check it, then save.' }); }, 300); } setTimeout(function () { checkInbox(); }, 1200); }
+  function afterIntro() { if (doParam) setTimeout(function () { notifyOpen(doParam); }, 500); try { showNotice(); } catch (e) { reportErr(e, 'daily notice'); } try { restartNote(); } catch (e) { reportErr(e, 'restart note'); } if (opIntroDue) { setTimeout(opIntro, 700); /* opIntro clears the flag once shown */ } else { setTimeout(maybeBossIntro, 900); setTimeout(maybeHeroReveal, 1600); } if (imp) { if (!imp.date) imp.date = today(); setTimeout(function () { scanForm(imp, { banner: 'Body data from your iPhone Shortcut. Check it, then save.' }); }, 300); } setTimeout(function () { checkInbox(); }, 1200); }
   // VF: the character's aura and the puzzle pieces start again only once the opening has faded away, so the fade is smooth
   function hideSplash() { if (gone) return; gone = true; sp.classList.add('out'); setTimeout(function () { sp.remove(); if (window.Aura) window.Aura.pause(false); if (window.Puzzle) window.Puzzle.hold(false); splashDone(); afterIntro(); }, 650); }
   setTimeout(function () { if (window.Aura) window.Aura.pause(false); splashDone(); }, 15000); // a safety net: never wait longer than this
   if (!sp) { gone = true; splashDone(); setTimeout(afterIntro, 200); }
   else if (!S.settings.splash || calm() || /[?&]nosplash/.test(location.search) || imp || doParam) { sp.remove(); gone = true; splashDone(); setTimeout(afterIntro, 200); }
   else {
-    // Ascend: the card intro (full on the first three opens on this device, short after that); a tap skips it
+    // KAIZEN · Agent: Ice: the fan of characters, then the logo builds itself; a tap skips it
     var intro = null;
     if (window.Aura) window.Aura.pause(true); if (window.Puzzle) window.Puzzle.hold(true); // they wait for the opening to finish
-    try { if (window.AscendIntro) intro = window.AscendIntro.play(sp, { art: { sae: artSrc('art/x/sae.webp'), natsu: artSrc('art/x/natsu.webp') }, video: ART['art/intro/hevc.mp4'] ? { hevc: ART['art/intro/hevc.mp4'], h264: ART['art/intro/h264.mp4'] } : null, onDone: hideSplash }); } catch (e) { reportErr(e, 'opening'); }
+    try { if (window.AscendIntro) intro = window.AscendIntro.play(sp, { cards: introCards(), onDone: hideSplash }); } catch (e) { reportErr(e, 'opening'); }
     var skip = function () { if (intro) intro.end(); hideSplash(); };
     sp.addEventListener('click', skip); sp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') skip(); });
     if (!intro) setTimeout(hideSplash, 3200);

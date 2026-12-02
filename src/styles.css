@@ -1051,107 +1051,99 @@ html:not(.light) .btn.primary{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10
 #splash{animation-delay:20s}
 .sp-logo.rk{width:96px;height:96px;filter:drop-shadow(0 0 22px rgba(255,120,40,.85));animation:pop .9s var(--spring)}
 .sp-logo.rk path{stroke-dasharray:330;stroke-dashoffset:0}
-#splash.intro{background:radial-gradient(60% 40% at 50% 46%,#2a0a14,#0b0507 72%),#0b0507;overflow:hidden}
-#splash.intro>:not(.iz){position:relative;z-index:2}
-#splash.intro .sp-skip,#splash.intro .sp-ver{position:absolute}
-#splash.intro .sp-logo,#splash.intro .sp-t,#splash.intro .sp-s,#splash.intro .sp-v{opacity:0;animation:none}
-#splash.intro .sp-t{background:linear-gradient(90deg,#FFE08A,#fff 40%,#FF7A1A 70%,#E2261C);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,110,30,.7))}
-#splash.intro .sp-s{color:#FFB070}
-#splash.intro .sp-v cite{color:#FFD9B8}
-#splash.p-reveal .sp-logo{animation:rkPop .75s cubic-bezier(.2,1.6,.4,1) .05s forwards}
-#splash.p-reveal .sp-logo path{animation:rkDraw .55s ease-out both}
-#splash.p-reveal .sp-logo path:nth-child(1){animation-delay:.1s}#splash.p-reveal .sp-logo path:nth-child(2){animation-delay:.22s}#splash.p-reveal .sp-logo path:nth-child(3){animation-delay:.34s}
-#splash.p-reveal .sp-t{animation:rkTitle .8s cubic-bezier(.2,.9,.2,1) .3s forwards}
-#splash.p-reveal .sp-s{animation:rise .7s .55s var(--spring) forwards}
-#splash.p-reveal .sp-v{animation:rise .7s .8s var(--spring) forwards}
+
+
+
+
+
+
+
+
+
+
+
+
+
 @keyframes rkPop{0%{opacity:0;transform:scale(.2) translateY(30px)}60%{opacity:1;transform:scale(1.18)}100%{opacity:1;transform:none}}
 @keyframes rkDraw{from{stroke-dashoffset:330}to{stroke-dashoffset:0}}
 @keyframes rkTitle{0%{opacity:0;letter-spacing:.9em;transform:scale(1.25)}100%{opacity:1;letter-spacing:.22em;transform:none}}
 
-.iz{position:absolute;inset:0;z-index:0;pointer-events:none;--cw:min(60vw,280px,40vh);--cy:46%}
-.iz-neb,.iz-neb i,.iz-fx,.iz-stage,.iz-flash{position:absolute;inset:0}
-.iz-neb i{display:block;opacity:.0;transition:opacity 1s ease}
-.iz-neb i:nth-child(1){background:radial-gradient(55% 40% at 26% 30%,rgba(255,50,190,.55),transparent 70%)}
-.iz-neb i:nth-child(2){background:radial-gradient(60% 45% at 76% 70%,rgba(255,96,20,.55),transparent 70%)}
-.iz-neb i:nth-child(3){background:radial-gradient(45% 30% at 50% 46%,rgba(150,40,255,.35),transparent 70%);opacity:.7;animation:nebB 6s ease-in-out infinite alternate}
+
+
+
+
+
+
 @keyframes nebB{to{transform:scale(1.25)}}
-#splash.intro .iz-neb i:nth-child(1){opacity:.55}
-#splash.intro .iz-neb i:nth-child(2){opacity:.35}
-#splash.p-sae .iz-neb i:nth-child(1){opacity:1}
-#splash.p-natsu .iz-neb i:nth-child(1){opacity:.25}#splash.p-natsu .iz-neb i:nth-child(2){opacity:1}
-.iz-rays{position:absolute;left:50%;top:var(--cy);width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;opacity:0;
-  background:repeating-conic-gradient(from 0deg,rgba(var(--rc),0) 0deg 5deg,rgba(var(--rc),.42) 8deg,rgba(var(--rc),0) 12deg 19deg);
-  -webkit-mask-image:radial-gradient(circle,#000 6%,rgba(0,0,0,.6) 20%,transparent 46%);mask-image:radial-gradient(circle,#000 6%,rgba(0,0,0,.6) 20%,transparent 46%);
-  --rc:255,70,210;transition:opacity .5s ease}
-.iz-rays2{--rc:255,120,30}
-#splash.p-sae .iz-rays:not(.iz-rays2){opacity:1;animation:raySpin 9s linear infinite}
-#splash.p-swap .iz-rays:not(.iz-rays2){opacity:0}
-#splash.p-natsu .iz-rays2{opacity:1;animation:raySpin 7s linear infinite reverse}
-#splash.p-ignite .iz-rays2{animation-duration:2.4s}
-#splash.p-reveal .iz-rays2{--rc:255,200,90;opacity:.85;animation:raySpin 14s linear infinite,rayFade 2.6s ease .4s forwards}
-#splash.p-dual .iz-rays{opacity:1;animation:raySpin 6s linear infinite}#splash.p-dual .iz-rays2{animation-direction:reverse}
+
+
+
+
+
+
+
+
+
+
+
+
 @keyframes raySpin{to{transform:rotate(360deg)}}
 @keyframes rayFade{to{opacity:.25}}
-.iz-ring{position:absolute;left:50%;top:var(--cy);width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;opacity:0;border:3px solid rgba(255,140,230,.9);box-shadow:0 0 30px rgba(255,70,210,.7),inset 0 0 30px rgba(255,70,210,.5)}
-#splash.p-sae .iz-ring{animation:ringA .9s ease-out forwards}
-#splash.p-sae .iz-ring2{animation:ringA 1.1s ease-out .15s forwards}
-#splash.p-swap .iz-ring{animation:ringB .8s ease-out forwards}
-#splash.p-swap .iz-ring2{animation:none}
-#splash.p-natsu .iz-ring{border-color:rgba(255,170,70,.95);box-shadow:0 0 30px rgba(255,110,30,.8),inset 0 0 30px rgba(255,90,20,.6);animation:ringC .9s ease-out forwards}
-#splash.p-natsu .iz-ring2{border-color:rgba(255,90,30,.9);box-shadow:0 0 30px rgba(230,40,20,.7);animation:ringC 1.1s ease-out .15s forwards}
-#splash.p-reveal .iz-ring{border-color:rgba(255,226,140,1);box-shadow:0 0 40px rgba(255,200,90,.9),inset 0 0 40px rgba(255,140,40,.7);animation:ringD 1s ease-out forwards}
-#splash.p-reveal .iz-ring2{border-color:rgba(255,120,40,.9);animation:ringD 1.3s ease-out .12s forwards}
-#splash.p-dual .iz-ring{animation:ringA .9s ease-out forwards}
-#splash.p-dual .iz-ring2{border-color:rgba(255,150,50,.95);box-shadow:0 0 30px rgba(255,110,30,.8);animation:ringC 1s ease-out .1s forwards}
+
+
+
+
+
+
+
+
+
+
+
 @keyframes ringA{from{transform:scale(.15);opacity:1}to{transform:scale(2.2);opacity:0}}
 @keyframes ringB{from{transform:scale(.3);opacity:1}to{transform:scale(2.6);opacity:0}}
 @keyframes ringC{from{transform:scale(.15);opacity:1}to{transform:scale(2.3);opacity:0}}
 @keyframes ringD{from{transform:scale(.1);opacity:1}to{transform:scale(3);opacity:0}}
-.iz-flash{opacity:0;background:radial-gradient(circle at 50% 46%,#fff 0,rgba(255,180,240,.9) 18%,rgba(255,60,200,.5) 40%,transparent 75%)}
-#splash.p-swap .iz-flash{animation:flashA .7s ease-out forwards}
-#splash.p-ignite .iz-flash{background:radial-gradient(circle at 50% 46%,rgba(255,230,160,.9),rgba(255,110,30,.6) 30%,rgba(200,30,10,.35) 55%,transparent 80%);animation:flashGlow .5s ease-in forwards}
-#splash.p-reveal .iz-flash{background:radial-gradient(circle at 50% 46%,#fff 0,rgba(255,230,160,.95) 20%,rgba(255,110,30,.6) 42%,transparent 78%);animation:flashA 1s ease-out forwards}
-#splash.p-dual .iz-flash{background:radial-gradient(circle at 30% 46%,rgba(255,80,210,.6),transparent 45%),radial-gradient(circle at 70% 46%,rgba(255,120,30,.6),transparent 45%);animation:flashA .8s ease-out forwards}
+
+
+
+
+
 @keyframes flashA{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
 @keyframes flashGlow{to{opacity:.75}}
 
 /* the cards */
-.iz-stage{perspective:1100px}
-.ic{position:absolute;left:50%;top:var(--cy);width:var(--cw);height:calc(var(--cw)*1.4);margin:calc(var(--cw)*-.7) 0 0 calc(var(--cw)*-.5);transform-style:preserve-3d;opacity:0;
-  --c1:#ff4fd8;--c2:#ffc2f2;--g:255,64,200}
-.ic-natsu{--c1:#ff6a1a;--c2:#ffd27a;--g:255,110,30}
-.ic-in{position:absolute;inset:0;transform-style:preserve-3d}
-.ic-f{position:absolute;inset:0;border-radius:calc(var(--cw)*.065);overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:2px solid var(--c2);
-  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 50px rgba(0,0,0,.6),0 0 46px rgba(var(--g),.75)}
-.ic-back{transform:rotateY(180deg);background:radial-gradient(circle at 50% 50%,rgba(var(--g),.45),transparent 62%),linear-gradient(160deg,#2a0a0a,#0b0507)}
-.ic-pat{position:absolute;inset:8px;border-radius:calc(var(--cw)*.045);border:1.5px solid rgba(var(--g),.8);
-  background:repeating-linear-gradient(45deg,rgba(var(--g),.16) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(var(--g),.16) 0 2px,transparent 2px 14px)}
-.ic-emb{position:absolute;left:25%;top:30%;width:50%;height:40%;filter:drop-shadow(0 0 12px rgba(255,120,40,.9))}
-.ic-front{background:#000}
-.ic-front img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ic-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 22%,transparent 62%,rgba(0,0,0,.85)),radial-gradient(120% 80% at 50% 40%,transparent 55%,rgba(var(--g),.35))}
-.ic-frame{position:absolute;inset:7px;border-radius:calc(var(--cw)*.045);border:1.5px solid var(--c2);box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),inset 0 0 0 4.5px rgba(var(--g),.8),inset 0 0 22px rgba(var(--g),.6)}
-.ic-idx{position:absolute;left:13px;top:12px;display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--c2);text-shadow:0 0 10px rgba(var(--g),1),0 1px 2px #000}
-.ic-idx b{font-size:calc(var(--cw)*.12);font-weight:700}
-.ic-idx svg{width:calc(var(--cw)*.075);height:calc(var(--cw)*.075);margin-top:3px;color:var(--c1);filter:drop-shadow(0 0 6px rgba(var(--g),1))}
-.ic-idx2{left:auto;top:auto;right:13px;bottom:12px;transform:rotate(180deg)}
-.ic-plate{position:absolute;left:12%;right:12%;bottom:calc(var(--cw)*.075);text-align:center;padding:6px 4px 5px;border-radius:8px;
-  background:linear-gradient(90deg,transparent,rgba(var(--g),.55),transparent);border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
-.ic-plate span{display:block;font-weight:700;letter-spacing:.2em;font-size:calc(var(--cw)*.06);color:#fff;text-shadow:0 0 12px rgba(var(--g),1),0 1px 2px #000}
-.ic-plate small{display:block;font-family:var(--mono);font-size:calc(var(--cw)*.036);letter-spacing:.25em;color:var(--c2);margin-top:2px}
-.ic-foil{position:absolute;top:-10%;bottom:-10%;left:-60%;width:60%;transform:translateX(-100%) skewX(-18deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),rgba(var(--g),.35),transparent);mix-blend-mode:screen}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* full: Sae flips in, burns pink, is thrown aside; Natsu flips in, ignites, bursts */
-#splash.full .ic-sae{animation:icIn 1.1s cubic-bezier(.16,.84,.24,1) .1s forwards}
-#splash.full .ic-sae .ic-foil{animation:foil 1.6s ease-in-out 1.1s 2}
-#splash.p-sae .ic-sae .ic-in{animation:icFloat 2.2s ease-in-out infinite}
-#splash.p-swap .ic-sae{opacity:1;animation:icOutL .6s cubic-bezier(.5,0,.8,.4) forwards}
-#splash.p-swap .ic-natsu{animation:icIn2 .85s cubic-bezier(.16,.84,.24,1) .2s forwards}
-#splash.p-natsu .ic-natsu .ic-in{animation:icFloat 2s ease-in-out infinite}
-#splash.p-natsu .ic-natsu .ic-foil{animation:foil 1.4s ease-in-out .2s 2}
-#splash.p-ignite .ic-natsu .ic-in{animation:icShake .09s linear infinite}
-#splash.p-ignite .ic-natsu .ic-front{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 90px 20px rgba(255,110,30,.95)}
-#splash.p-reveal .ic-natsu{opacity:1;animation:icBurst .5s cubic-bezier(.4,0,1,1) forwards}
+
+
+
+
+
+
+
+
+
+
 @keyframes icIn{0%{opacity:0;transform:translateY(25%) translateZ(-1300px) rotateY(-540deg) rotateZ(-24deg)}25%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes icIn2{0%{opacity:0;transform:translateX(120%) translateZ(-700px) rotateY(540deg) rotateZ(22deg)}25%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes icFloat{0%,100%{transform:rotateX(4deg) rotateY(-9deg) translateY(0)}50%{transform:rotateX(-4deg) rotateY(9deg) translateY(-8px)}}
@@ -1169,10 +1161,10 @@ html:not(.light) .btn.primary{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10
 @keyframes icInS2{0%{opacity:0;transform:translateX(160%) translateZ(-600px) rotateY(360deg) rotateZ(30deg)}30%{opacity:1}100%{opacity:1;transform:translateX(46%) rotateZ(11deg) rotateY(-12deg)}}
 @keyframes icMergeL{to{opacity:0;transform:translateX(0) scale(1.6) rotateZ(0)}}
 @keyframes icMergeR{to{opacity:0;transform:translateX(0) scale(1.6) rotateZ(0)}}
-#splash.intro .sp-skip{color:#ffb98a;opacity:.75}
+
 .brand svg.rkb{filter:drop-shadow(0 0 7px rgba(255,110,30,.75))}
-.iz-fx{width:100%;height:100%;display:block}
-#splash.p-sae .ic-sae .ic-front{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 80px 14px rgba(255,64,200,.85)}
+
+
 
 /* ═════ Ascend: about 20% brighter (dark themes). Lifts the night sky, the glow behind it, the cards and the grey text;
    the colours that mean something stay exactly as they were ═════ */
@@ -1221,24 +1213,24 @@ html[data-theme="inferno"]{--night:#140705;--night-2:#22100a;--night-top:#1d0a06
 .node.next::after{box-shadow:0 0 14px var(--c);animation-duration:2s}
 
 /* ═════ VF smooth opening: the same look, drawn the cheap way ═════ */
-.iz-rays{width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;background:none;-webkit-mask-image:none;mask-image:none;will-change:transform,opacity}
-#splash.p-sae .iz-rays.iz-rays3{opacity:0;animation:none}
-#splash.p-reveal .iz-rays.iz-rays2{opacity:0;animation:raySpin 7s linear infinite reverse;transition:opacity .35s ease}
-#splash.p-reveal .iz-rays.iz-rays3{opacity:.85;animation:raySpin 14s linear infinite,rayFade 2.6s ease .4s forwards}
-#splash.p-dual .iz-rays.iz-rays3{opacity:0;animation:none}
-.ic,.iz-ring,.iz-flash{will-change:transform,opacity}
+
+
+
+
+
+
 /* the glow that brightens round a card is its own ready-drawn layer, faded in (no shadow redrawn mid-animation) */
-.ic-glow{position:absolute;inset:0;border-radius:calc(var(--cw)*.065);pointer-events:none;opacity:0;transform:translateZ(-1px);box-shadow:0 0 80px 14px rgba(var(--g),.85);transition:opacity .45s ease;will-change:opacity}
-.ic-natsu .ic-glow{box-shadow:0 0 90px 20px rgba(255,110,30,.95);transition-duration:.35s}
-#splash.p-sae .ic-sae .ic-glow{opacity:1}
-#splash.p-ignite .ic-natsu .ic-glow{opacity:1}
-#splash.p-sae .ic-sae .ic-front,#splash.p-ignite .ic-natsu .ic-front{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 18px 50px rgba(0,0,0,.6),0 0 46px rgba(var(--g),.75)}
+
+
+
+
+
 /* the foil sweep: a plain bright band (no blending with what is under it) */
-.ic-foil{mix-blend-mode:normal;background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),rgba(var(--g),.2),transparent);will-change:transform}
+
 /* ASCEND arrives by scaling and fading (the letters no longer re-space every frame) */
-#splash.intro .sp-t{letter-spacing:.22em;will-change:transform,opacity}
-#splash.intro .sp-logo{will-change:transform,opacity}
-#splash.p-reveal .sp-t{animation:rkTitle2 .8s cubic-bezier(.2,.9,.2,1) .3s forwards}
+
+
+
 @keyframes rkTitle2{0%{opacity:0;transform:scale(1.35)}100%{opacity:1;transform:none}}
 /* ═════ VF smooth tabs: the new screen slides in as one piece, quickly, and its cards follow with a short, light rise
    (the same motion as before, in about half the time, so the frosted cards spend less time moving) ═════ */
@@ -1249,40 +1241,39 @@ html[data-theme="inferno"]{--night:#140705;--night-2:#22100a;--night-top:#1d0a06
 @keyframes frostInVF{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* the nebula, the flashes and the shock rings: ready-drawn, each with its own fixed colour, so a new scene only fades
    or scales them */
-.iz-neb i{background:none!important}
-.iz-neb canvas,.iz-flash .fl{position:absolute;inset:0;width:100%;height:100%;display:block}
-.iz-neb i{will-change:opacity}
-.iz-flash{background:none!important;animation:none!important;opacity:1!important;will-change:auto}
-.iz-flash .fl{opacity:0;will-change:opacity}
-#splash.p-swap .fl-a{animation:flashA .7s ease-out forwards}
-#splash.p-ignite .fl-i{animation:flashGlow .5s ease-in forwards}
-#splash.p-reveal .fl-i{animation:flashOff .35s ease-out forwards}
-#splash.p-reveal .fl-r{animation:flashA 1s ease-out forwards}
-#splash.p-dual .fl-d{animation:flashA .8s ease-out forwards}
+
+
+
+
+
+
+
+
+
+
 @keyframes flashOff{from{opacity:.75}to{opacity:0}}
-.zr{position:absolute;left:50%;top:var(--cy);width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;opacity:0;pointer-events:none;will-change:transform,opacity;
-  border:3px solid rgba(255,140,230,.9);box-shadow:0 0 30px rgba(255,70,210,.7),inset 0 0 30px rgba(255,70,210,.5)}
-.zr.ro1{border-color:rgba(255,170,70,.95);box-shadow:0 0 30px rgba(255,110,30,.8),inset 0 0 30px rgba(255,90,20,.6)}
-.zr.ro2{border-color:rgba(255,90,30,.9);box-shadow:0 0 30px rgba(230,40,20,.7)}
-.zr.rg1{border-color:rgba(255,226,140,1);box-shadow:0 0 40px rgba(255,200,90,.9),inset 0 0 40px rgba(255,140,40,.7)}
-.zr.rg2{border-color:rgba(255,120,40,.9);box-shadow:0 0 30px rgba(255,120,40,.6),inset 0 0 30px rgba(255,90,20,.4)}
-#splash.p-sae .zr.rp1{animation:ringA .9s ease-out forwards}
-#splash.p-sae .zr.rp2{animation:ringA 1.1s ease-out .15s forwards}
-#splash.p-swap .zr.rp1{animation:ringB .8s ease-out forwards}
-#splash.p-swap .zr.rp2{animation:none}
-#splash.p-natsu .zr.ro1{animation:ringC .9s ease-out forwards}
-#splash.p-natsu .zr.ro2{animation:ringC 1.1s ease-out .15s forwards}
-#splash.p-reveal .zr.rg1{animation:ringD 1s ease-out forwards}
-#splash.p-reveal .zr.rg2{animation:ringD 1.3s ease-out .12s forwards}
-#splash.p-dual .zr.rp1{animation:ringA .9s ease-out forwards}
-#splash.p-dual .zr.ro1{animation:ringC 1s ease-out .1s forwards}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* the end of the opening: no verse (it could not be read in time); the Rank-up icon is bigger and sits exactly in the
    middle of the screen, where the rays and rings burst from, with ASCEND and the dates just under it */
-#splash.intro{--lg:min(44vw,190px,26vh)}
-#splash.intro .sp-logo{position:absolute;left:50%;top:46%;width:var(--lg);height:var(--lg);margin:calc(var(--lg)*-.5) 0 0 calc(var(--lg)*-.5);filter:drop-shadow(0 0 30px rgba(255,120,40,.85))}
-#splash.intro .sp-t{position:absolute;left:0;right:0;top:calc(46% + var(--lg)*.5 + 10px);margin:0;font-size:38px}
-#splash.intro .sp-s{position:absolute;left:0;right:0;top:calc(46% + var(--lg)*.5 + 66px);margin:0}
+
+
+
+
 
 /* pictures shown whole: no black bars, a blurred and darkened copy of the same picture fills the space round it */
 .art.fit>img.bk{object-fit:cover;object-position:50% 50%;z-index:0;filter:blur(14px) brightness(.5) saturate(1.15);transform:scale(1.18)}
@@ -1299,7 +1290,7 @@ html[data-theme="inferno"]{--night:#140705;--night-2:#22100a;--night-top:#1d0a06
 
 /* V21: the opening as a video, full screen behind "tap to skip"; it fades in over its first frames */
 #splash .iz-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;opacity:0;transition:opacity .18s ease;pointer-events:none;background:transparent}
-#splash.vplay .iz-vid{opacity:1}
+
 
 /* ───────────── V22 · OPERATION 79.9 ───────────── */
 .opcard{display:block;width:100%;text-align:left;color:inherit;font:inherit;margin-bottom:12px;cursor:pointer;
@@ -1373,3 +1364,124 @@ button,a,[data-act],.tab,.tile{touch-action:manipulation;-webkit-tap-highlight-c
 /* V25 · the daily line */
 .opmotive{cursor:default}
 .mline{margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--ink)}
+
+/* ═════════════ KAIZEN · Agent: Ice — the logo and the opening ═════════════ */
+.climb{animation:none!important}
+.sp-logo.climb{width:104px;height:104px;filter:drop-shadow(0 10px 28px rgba(255,59,92,.45))}
+.rkb.climb{width:28px;height:28px;filter:drop-shadow(0 2px 8px rgba(255,59,92,.55))}
+.brand span{background:linear-gradient(90deg,#fff 30%,#ff8da1);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.24em}
+
+#splash.kz{background:radial-gradient(70% 42% at 50% 36%,#3a0d18 0%,#16060a 55%,#050306 100%);overflow:hidden;animation:none}
+#splash.kz>:not(.kz-stage){position:relative;z-index:3}
+#splash.kz .sp-skip,#splash.kz .sp-ver{position:absolute}
+#splash.kz .sp-ver{letter-spacing:.3em;color:#9fdcff;opacity:0;font-size:10.5px}
+#splash.kz .sp-logo{opacity:1;animation:none;filter:drop-shadow(0 10px 30px rgba(255,59,92,.5))}
+#splash.kz .sp-t{opacity:1;transform:none;animation:none;background:none;-webkit-background-clip:border-box;color:#fff;filter:none;letter-spacing:.34em;font-weight:800;margin-top:20px;text-shadow:0 4px 24px rgba(255,59,92,.5)}
+#splash.kz .sp-t span{display:inline-block;opacity:0;transform:translateY(12px)}
+#splash.kz .sp-s{opacity:0;animation:none;color:#ff8da1;letter-spacing:.3em}
+/* the logo parts wait for their moment */
+#splash.kz .kz-line{transform-box:fill-box;transform-origin:center;transform:scaleX(0)}
+#splash.kz .kz-mtn{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(46%) scaleY(.4);opacity:0}
+#splash.kz .kz-sun{transform-box:fill-box;transform-origin:center;transform:translateY(70%);opacity:0}
+#splash.kz .kz-ring{transform-box:fill-box;transform-origin:center;transform:scale(.6);opacity:0}
+
+.kz-stage{position:absolute;inset:0;z-index:1;pointer-events:none;contain:strict}
+.kz-snow i{position:absolute;top:-4vh;left:var(--sx);width:var(--sw);height:var(--sw);border-radius:50%;background:#dff4ff;opacity:var(--so);will-change:transform;animation:kzSnow var(--sd) linear var(--sl) infinite}
+@keyframes kzSnow{to{transform:translate3d(-6vw,112vh,0)}}
+.kz-fan{position:absolute;left:50%;top:50%;width:0;height:0}
+.kz-card{position:absolute;left:0;top:0;width:min(23vw,112px);aspect-ratio:3/4.4;margin:calc(min(23vw,112px) * -0.73) 0 0 calc(min(23vw,112px) * -0.5);
+  opacity:0;transform:translate3d(0,62vh,0) rotate(0deg) scale(.82);will-change:transform,opacity}
+.kz-in{position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#0b0507;box-shadow:0 0 0 1.5px rgba(255,59,92,.75),0 0 26px -6px rgba(255,59,92,.8),0 24px 40px -18px #000}
+.kz-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.55) brightness(.42) contrast(1.15)}
+.kz-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,59,92,.18),transparent 40%,rgba(5,3,6,.85))}
+.kz-foil{position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 38%,rgba(160,230,255,.38) 47%,rgba(255,170,220,.32) 53%,transparent 62%);transform:translate3d(-70%,0,0);will-change:transform}
+.kz-hero{width:min(27vw,130px);margin:calc(min(27vw,130px) * -0.73) 0 0 calc(min(27vw,130px) * -0.5)}
+.kz-hero .kz-in{box-shadow:0 0 0 2px #ffd36b,0 0 38px -4px rgba(255,211,107,.95),0 28px 46px -16px #000}
+.kz-hero .kz-in img{filter:none}
+.kz-hero .kz-shade{background:linear-gradient(180deg,transparent 55%,rgba(5,3,6,.85))}
+.kz-name{position:absolute;left:0;right:0;bottom:7px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#ffe9b0;text-shadow:0 1px 6px #000}
+.kz-crack{position:absolute;left:-10%;right:-10%;top:52%;height:2px;background:linear-gradient(90deg,transparent,#e8f8ff 20%,#fff 50%,#e8f8ff 80%,transparent);box-shadow:0 0 18px 2px rgba(160,230,255,.9);transform:rotate(-8deg) scaleX(0);opacity:0}
+.kz-flash{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 52%,rgba(220,245,255,.9),rgba(160,220,255,.25) 60%,transparent);opacity:0}
+
+/* the timeline (it starts once the pictures are decoded) */
+#splash.kz-go .kz-card{animation:kzFan .8s cubic-bezier(.16,1,.3,1) var(--d) both,kzDrop .5s cubic-bezier(.55,0,.9,.4) 1.72s forwards}
+#splash.kz-go .kz-foil{animation:kzFoil 1s ease-in-out calc(var(--d) + .45s) both}
+#splash.kz-go .kz-crack{animation:kzCrack .5s cubic-bezier(.2,.9,.2,1) 1.5s both}
+#splash.kz-go .kz-flash{animation:kzFlash .6s ease-out 1.62s both}
+#splash.kz-go .kz-line{animation:kzLine .45s cubic-bezier(.2,.9,.2,1) 2.02s forwards}
+#splash.kz-go .kz-mtn{animation:kzMtn .6s cubic-bezier(.16,1,.3,1) 2.18s forwards}
+#splash.kz-go .kz-sun{animation:kzSun .75s cubic-bezier(.16,1,.3,1) 2.3s forwards}
+#splash.kz-go .kz-ring{animation:kzRing .7s ease-out 2.6s forwards}
+#splash.kz-go .sp-t span{animation:kzLetter .45s cubic-bezier(.16,1,.3,1) calc(2.55s + var(--j) * .055s) forwards}
+#splash.kz-go .sp-s{animation:kzFade .5s ease 3s forwards}
+#splash.kz-go .sp-ver{animation:kzFade .5s ease 3.1s forwards}
+@keyframes kzFan{0%{opacity:0;transform:translate3d(0,62vh,0) rotate(0deg) scale(.82)}25%{opacity:1}100%{opacity:1;transform:translate3d(var(--x),var(--y),0) rotate(var(--r)) scale(1)}}
+@keyframes kzDrop{to{opacity:0;transform:translate3d(var(--x),calc(var(--y) + 34vh),0) rotate(var(--r)) scale(.9)}}
+@keyframes kzFoil{to{transform:translate3d(70%,0,0)}}
+@keyframes kzCrack{0%{opacity:0;transform:rotate(-8deg) scaleX(0)}40%{opacity:1}100%{opacity:0;transform:rotate(-8deg) scaleX(1)}}
+@keyframes kzFlash{0%{opacity:0}30%{opacity:.85}100%{opacity:0}}
+@keyframes kzLine{to{transform:scaleX(1)}}
+@keyframes kzMtn{to{opacity:1;transform:none}}
+@keyframes kzSun{to{opacity:1;transform:none}}
+@keyframes kzRing{0%{opacity:0;transform:scale(.6)}60%{opacity:.6}100%{opacity:.35;transform:scale(1)}}
+@keyframes kzLetter{to{opacity:1;transform:none}}
+@keyframes kzFade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.kz-snow,.kz-fan,.kz-crack,.kz-flash{display:none}}
+
+/* ═════════════ KAIZEN · Agent: Ice — the visual pass ═════════════
+   1. Depth without live blur. Every card used to blur whatever scrolled behind it, every frame, which is the main
+      reason scrolling stuttered on iPhone. The cards are now painted glass: a fixed frosted gradient over a near-solid
+      base, a lit top edge, and three stacked shadows (contact, near, far) so they sit above the page. Only the dock
+      and the sheets, one each on screen, keep a real blur. */
+html:not(.light) .win{
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  background:
+    linear-gradient(158deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 24%,transparent 52%),
+    radial-gradient(130% 90% at 100% 0%,rgba(var(--tint),.30),transparent 62%),
+    linear-gradient(180deg,rgba(var(--deep),.90),rgba(var(--deep),.965));
+  border:1px solid rgba(255,255,255,.085);
+  box-shadow:0 1px 0 rgba(255,255,255,.16) inset,0 -1px 0 rgba(0,0,0,.45) inset,
+    0 1px 2px rgba(0,0,0,.55),0 10px 22px -12px rgba(0,0,0,.85),0 30px 60px -30px rgba(0,0,0,.95)}
+html:not(.light) .sheet.win{-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);
+  background:linear-gradient(158deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 30%,rgba(var(--deep),.86) 70%)}
+html:not(.light) .iconbtn,html:not(.light) .daypill{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(var(--deep),.82)}
+html:not(.light) .toast{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,rgba(var(--tint),.95),rgba(var(--deep),.97))}
+.alert{box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 10px 22px -14px rgba(0,0,0,.85)}
+.tile{box-shadow:0 1px 0 rgba(255,255,255,.10) inset,0 -1px 0 rgba(0,0,0,.4) inset,0 8px 18px -10px rgba(0,0,0,.85)}
+.win-t{text-shadow:0 2px 12px rgba(0,0,0,.6)}
+
+/* 2. More room. Cards breathe a little more, and sections are separated by space rather than lines. */
+.view{padding-top:6px}
+.win{margin-bottom:16px;padding:17px 17px 16px}
+.win-h{margin-bottom:12px}
+.alert{margin-bottom:12px}
+
+/* 3. The holographic foil on every hero, boss and weapon picture: a fixed rainbow film with one bright band. It is a
+      plain painted layer, so a screen of 83 bosses costs nothing extra to scroll. In an open sheet the band sweeps once. */
+.art{isolation:isolate}
+.art>.ho{position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;overflow:hidden;
+  background:linear-gradient(125deg,rgba(255,70,200,.15) 0%,rgba(80,220,255,.13) 26%,rgba(255,245,150,.09) 48%,rgba(150,115,255,.15) 72%,rgba(80,255,205,.12) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.10),inset 0 -40px 50px -30px rgba(0,0,0,.35)}
+.art>.ho::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:55%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.26) 45%,rgba(190,240,255,.18) 55%,transparent);transform:translate3d(60%,0,0) skewX(-12deg)}
+.rost.upcoming .art>.ho,.shero.locked .art>.ho,.rost.escaped .art>.ho{opacity:.35}
+#layer .art>.ho::after{will-change:transform;animation:hoSweep 1.5s cubic-bezier(.3,.7,.2,1) .25s both}
+@keyframes hoSweep{from{transform:translate3d(0,0,0) skewX(-12deg)}to{transform:translate3d(320%,0,0) skewX(-12deg)}}
+.rost,.slot,.shero,.duel-pic,.duel-hero,.bigart{box-shadow:0 1px 0 rgba(255,255,255,.10) inset,0 12px 26px -14px rgba(0,0,0,.95)}
+
+/* 4. Fewer things moving forever. Every always-on shimmer, breath and pulse on Home and Bosses is stopped; they cost
+      frames on every scroll and the screen reads calmer without them. The orb and the Aura screen keep theirs. */
+.tile::before,.bar>i::after,.btn.primary::after,.xpbar>i::after,.flame,.bossicon,.bossicon::after,.node.next,.node.next::after,
+.duel-pic,.duel-pic::before,.win.duel.last,.win.duel.last::after,.rost.active,.rost.active::before,.rost.active>.clip::after,
+.shero.locked,.shero.locked::before,.hpips i.current,.hpips i.current::after,.duel-hero .shine,.shine{animation:none!important}
+.rost.active::before,.duel-pic::before,.win.duel.last::after{opacity:.75}
+
+/* 5. Long screens draw only what is on screen (iPhone iOS 18 and later; older ones simply ignore it). */
+#v-bosses .roster{content-visibility:auto;contain-intrinsic-size:auto 4200px}
+
+/* 6. The daily line and the dock. */
+.opmotive{border-left:3px solid rgba(var(--acc),.7)}
+.opmotive .mline{font-size:15.5px;font-weight:500;letter-spacing:.005em}
+.dock .tab[data-act="settings"]{--c:var(--ink-2)}
+.pace-line{margin-top:10px;font-size:13px;color:var(--ink-2)}
+.pace-line b{color:#fff;font-variant-numeric:tabular-nums}

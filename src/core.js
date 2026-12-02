@@ -205,9 +205,9 @@ function normalize(raw) {
   s.shape.back = clamp(num(s.shape.back, 0.8), 0, 1);
   // OPERATION 79.9: its switch, the boss days it drew and the hero weights it set (anything malformed is dropped, and ensureOp sets it again)
   if (s.op !== undefined && !(isObj(s.op) && num(s.op.v, 0) >= 1)) delete s.op;
-  if (isObj(s.op)) { s.op = { v: clamp(Math.round(num(s.op.v, 1)), 1, OP_V), at: isKey(s.op.at) ? s.op.at : OP.start, name: String(s.op.name || '').slice(0, 40) || undefined, final: isObj(s.op.final) && num(s.op.final.kg, 0) > 30 && isKey(s.op.final.day) ? { kg: num(s.op.final.kg), day: s.op.final.day } : undefined }; if (!s.op.final) delete s.op.final; }
+  if (isObj(s.op)) { s.op = { v: clamp(Math.round(num(s.op.v, 1)), 1, OP_V), at: isKey(s.op.at) ? s.op.at : OP.start, name: String(s.op.name || '').slice(0, 40) || undefined, bank: isObj(s.op.bank) && isKey(s.op.bank.from) && num(s.op.bank.need, -1) >= 0 ? { from: s.op.bank.from, kg: num(s.op.bank.kg, OP.startKg), need: Math.round(num(s.op.bank.need)) } : undefined, final: isObj(s.op.final) && num(s.op.final.kg, 0) > 30 && isKey(s.op.final.day) ? { kg: num(s.op.final.kg), day: s.op.final.day } : undefined }; if (!s.op.final) delete s.op.final; if (!s.op.bank) delete s.op.bank; if (!s.op.name) delete s.op.name; }
   if (s.duels.op !== undefined) { var dop = s.duels.op, sc = {}, hd = {};
-    if (isObj(dop) && isObj(dop.sched)) { Object.keys(dop.sched).forEach(function (i) { if (DUELS[+i] && isKey(dop.sched[i])) sc[+i] = dop.sched[i]; }); if (isObj(dop.hard)) Object.keys(dop.hard).forEach(function (i) { if (DUELS[+i] && dop.hard[i]) hd[+i] = 1; }); s.duels.op = { day: isKey(dop.day) ? dop.day : OP.start, sched: sc, hard: hd, easy: !!dop.easy }; }
+    if (isObj(dop) && isObj(dop.sched)) { Object.keys(dop.sched).forEach(function (i) { if (DUELS[+i] && isKey(dop.sched[i])) sc[+i] = dop.sched[i]; }); if (isObj(dop.hard)) Object.keys(dop.hard).forEach(function (i) { if (DUELS[+i] && dop.hard[i]) hd[+i] = 1; }); s.duels.op = { day: isKey(dop.day) ? dop.day : OP.start, sched: sc, hard: hd, easy: !!dop.easy, ice: !!dop.ice }; }
     else delete s.duels.op; }
   if (s.heroes.op !== undefined) { var hop = s.heroes.op;
     if (isObj(hop) && Array.isArray(hop.had) && Array.isArray(hop.needs) && hop.had.length + hop.needs.length === HEROES.length && hop.needs.every(function (v) { return num(v, 0) > 30; })) s.heroes.op = { day: isKey(hop.day) ? hop.day : OP.start, from: num(hop.from, OP.startKg), had: hop.had.map(function (d) { return isKey(d) ? d : OP.start; }), needs: hop.needs.map(function (v) { return r2(num(v)); }) };
@@ -1936,6 +1936,41 @@ var DUEL_LINES = [
 ];
 /* challenges that need gym kit (a pull-up bar). They are only set on a gym day; a boss that lands on a rest or football
    day gets the version you can do at home instead (same muscles, no bar) */
+/* Agent: Ice — every challenge at about half its old easiest level, so all of them can be beaten. Keyed by name. */
+var DUEL_ICE = {
+  'Abs circuit': '2 rounds: 8 bent-knee leg raises, 10 crunches, 20s plank',
+  'Dead hang': 'Hang from a bar for 45 seconds in total',
+  'Push-up count': '20 push-ups across the day (knees are fine)',
+  'Ball mastery': '50 toe taps and 50 sole rolls',
+  'Keepy-uppies': '5 minutes of keepy-uppies, any score',
+  'Plank bank': '90 seconds of plank in total',
+  'Night walk': 'A 10-minute walk after dinner',
+  'Cold finish': 'End your shower with 15 seconds of cold water',
+  'Hip and hamstring mobility': '5 minutes of hip and hamstring stretches',
+  'Shadow boxing': '2 rounds of 90 seconds',
+  'Glute bridges': '2 × 12, squeeze at the top',
+  'Push-up ladder': '1-2-3-4-3-2-1 (16 reps), knees are fine',
+  'Side planks': '2 × 20s each side',
+  'Dead bugs and hollow hold': '2 × 8 dead bugs each side',
+  'Kitchen closed': 'No unplanned snacks after dinner',
+  'Step raid': 'Hit today’s step target',
+  'Weak-foot only': '5 minutes of wall passes, weak foot only',
+  'Slow push-ups': '2 × 5 with a 3-second lowering, knees are fine',
+  'Knee raises': '2 × 8 lying knee raises',
+  'Stomach vacuums': '3 × 10 seconds',
+  'Posture reset': '2 × 10 wall angels',
+  'Fast mile': 'Walk one mile, any pace',
+  'Pike push-ups': '2 × 5',
+  'Back armour': '2 × 6 bird dogs each side',
+  'Early lights out': 'In bed by 11pm',
+  'Prep the win': 'Prep tomorrow’s yogurt bowl tonight',
+  'Lat activation': '2 × 15s active hangs',
+  'Diamond push-ups': '2 × 5, knees are fine',
+  '100-rep core': '50-rep core: 15 dead bugs, 15 heel taps, 10 bird dogs, 10 reverse crunches',
+  'First touch': '25 wall passes each foot',
+  'Farmer carry': '3 × 30 seconds carrying two heavy bags',
+  'Doorway rows': '2 × 8 doorway rows'
+};
 var DUEL_GYM_ONLY = {
   'Dead hang': ['Farmer carry', ['Carry two heavy shopping bags or water packs, standing tall: 4 × 45 seconds', '4 × 60 seconds, standing tall', '5 × 60 seconds, slow steps, shoulders back']],
   'Lat activation': ['Doorway rows', ['Hold a sturdy door frame and lean back: 3 × 10 slow rows', '3 × 12, squeeze 2 seconds at the top', '4 × 12, 2-second squeeze, feet closer to the door']]
@@ -1948,7 +1983,8 @@ function duelInfo(i, s) {
   if (gym && s) { var day = duelDay(s, i); if (day && dayType(s, day) !== 'gym') { task = DUEL_GYM_ONLY[task[0]]; gym = false; } }
   var art = DUEL_ART[i], nn = (art < 10 ? '0' : '') + art, text = task[1][tier], back = false;
   // a boss that escaped before OPERATION 79.9 is back, and harder: the next level up of its challenge, plus a finisher
-  if (s && duelOp(s) && duelOp(s).easy) text = task[1][0];   // OPERATION 80.0: every boss at its most achievable level
+  if (s && duelOp(s) && duelOp(s).ice) text = DUEL_ICE[task[0]] || task[1][0];   // Agent: Ice: about half the old easiest level
+  else if (s && duelOp(s) && duelOp(s).easy) text = task[1][0];   // OPERATION 80.0: every boss at its most achievable level
   else if (s && duelOp(s) && duelOp(s).hard && duelOp(s).hard[i] && !s.duels.won[i]) { back = true; text = task[1][Math.min(2, tier + 1)] + '. Then ' + DUEL_FINISHERS[i % DUEL_FINISHERS.length]; }
   return { art: 'art/b/' + nn + '.webp', wart: 'art/w/' + nn + '.webp', i: i, no: i + 1, name: b[0], anime: b[1], title: b[2], weapon: b[3], icon: b[4], tier: tier, task: task[0], taskText: text, gymTask: gym, returned: back, line: DUEL_LINES[(i * 11) % DUEL_LINES.length] };
 }
@@ -1971,12 +2007,14 @@ function duelDay(s, i) { var op = duelOp(s); if (op && isKey(op.sched[i]) && !s.
 function duelStatus(s, i, k) {
   if (s.duels.won[i]) return 'won';
   var d = duelDay(s, i); if (!d || k < d) return 'upcoming';
+  var o = duelOp(s); if (o && o.ice && o.sched[i] != null) return k <= OP.end ? 'active' : 'escaped';   // Agent: Ice: it waits until 31 Dec
   return k <= addDays(d, 1) && !seasonOver(s, k) ? 'active' : 'escaped';
 }
 /* the bosses you can fight today, oldest first: any from yesterday (last chance), then today's */
 function duelsToday(s, k) {
   var out = []; if (!duelStart(s)) return out;
-  for (var i = 0; i < DUELS.length; i++) if (duelStatus(s, i, k) === 'active') { var b = duelInfo(i, s); b.day = duelDay(s, i); b.lastChance = b.day < k || k >= s.profile.seasonEnd; out.push(b); }
+  var ice = !!(duelOp(s) && duelOp(s).ice);
+  for (var i = 0; i < DUELS.length; i++) if (duelStatus(s, i, k) === 'active') { var b = duelInfo(i, s); b.day = duelDay(s, i); b.waiting = ice && b.day < k; b.lastChance = ice ? k >= OP.end : b.day < k || k >= s.profile.seasonEnd; out.push(b); }
   return out;
 }
 function defeatDuel(s, i, k) { if (duelStatus(s, i, k) !== 'active') return null; s.duels.won[i] = k; return duelInfo(i, s); }
@@ -2227,6 +2265,7 @@ var OP = {
   /* OPERATION 80.0 — set 1 Dec 2026. 85.4kg on Sat 28 Nov to 80.0kg on Thu 31 Dec. */
   name: 'OPERATION 80.0',
   start: '2026-11-28', end: '2026-12-31', startKg: 85.4, target: 80, need: 41580, // 5.4kg of fat at 7,700 kcal
+  judgeFrom: '2026-11-13',   // days from 13 Nov (when OPERATION 79.9 began) keep being judged by the operation's checklist
   cal: 1450, low: 1300, protein: 170, proteinGoal: 170, fat: 50, fibre: 25, treatMax: 150, walkMin: 25,
   treatDays: ['football'],                                   // one treat, football days only
   iceland: ['2026-12-08', '2026-12-13'], icelandCap: 2300, icelandSteps: 12000, icelandDeficit: 500, noWeigh: ['2026-12-09', '2026-12-13'],
@@ -2347,7 +2386,7 @@ var OP_VERSES = [
   ['2 Timothy 4:7', 'Fight well, finish the race, keep the faith.']
 ];
 function hasOp(s) { return isObj(s.op) && s.op.v >= 1; }
-function inOp(s, k) { return hasOp(s) && k >= OP.start && k <= OP.end; }
+function inOp(s, k) { return hasOp(s) && k >= OP.judgeFrom && k <= OP.end; }
 function isIceland(k) { return k >= OP.iceland[0] && k <= OP.iceland[1]; }
 /* '' outside the operation · 'diet' · 'iceland' (maintenance, 9–13 Dec) · 'off' (21 Dec at 1,700, Christmas Day at 2,100) */
 function opMode(s, k) { if (!inOp(s, k)) return ''; return isIceland(k) ? 'iceland' : OP.caps[k] ? 'off' : 'diet'; }
@@ -2444,18 +2483,19 @@ function opTracker(s, k) {
    nothing); a day in surplus takes out of the bank, whatever kind of day it was. */
 function opBank(s, k) {
   if (!hasOp(s)) return null;
+  var B = isObj(s.op.bank) && isKey(s.op.bank.from) ? s.op.bank : { from: OP.start, kg: OP.startKg, need: OP.need }, NEED = B.need, FROM = B.from;
   var banked = 0, missing = [], days = [], kk = k > OP.end ? addDays(OP.end, 1) : k;
-  rangeKeys(OP.start, addDays(kk, -1)).forEach(function (dk) {
+  rangeKeys(FROM, addDays(kk, -1)).forEach(function (dk) {
     var d = s.days[dk];
     if (d && d.foods.length) { var v = deficit(s, d); banked += v; days.push({ day: dk, deficit: v, mode: opMode(s, dk) }); }
     else { days.push({ day: dk, deficit: 0, mode: opMode(s, dk), missing: true }); if (opMode(s, dk) === 'diet') missing.push(dk); }
   });
   var td = k <= OP.end ? s.days[k] : null, today = td && td.foods.length ? deficit(s, td) : null, dietLeft = 0, dietTotal = 0, dietDone = 0;
-  rangeKeys(OP.start, OP.end).forEach(function (dk) { if (opMode(s, dk) !== 'diet') return; dietTotal++; if (dk >= kk) dietLeft++; else dietDone++; });
-  var iceLeft = 0; rangeKeys(OP.start, OP.end).forEach(function (dk) { if (dk >= kk && isIceland(dk)) iceLeft++; });
-  var left = Math.max(0, OP.need - banked), fromIce = iceLeft * OP.icelandDeficit;   // the holiday is planned at about 500 a day, so the diet days do not have to cover it
-  var perDay = dietLeft ? Math.ceil(Math.max(0, left - fromIce) / dietLeft / 10) * 10 : null, should = Math.round(OP.need * dietDone / Math.max(1, dietTotal));
-  return { need: OP.need, banked: Math.round(banked), left: Math.round(left), iceLeft: iceLeft, fromIce: fromIce, pct: clamp(banked / OP.need, 0, 1), dietLeft: dietLeft, dietTotal: dietTotal, perDay: perDay, planPerDay: Math.round(OP.need / dietTotal), today: today,
+  rangeKeys(FROM, OP.end).forEach(function (dk) { if (opMode(s, dk) !== 'diet') return; dietTotal++; if (dk >= kk) dietLeft++; else dietDone++; });
+  var iceLeft = 0, iceTotal = 0; rangeKeys(FROM, OP.end).forEach(function (dk) { if (!isIceland(dk)) return; iceTotal++; if (dk >= kk) iceLeft++; });
+  var left = Math.max(0, NEED - banked), fromIce = iceLeft * OP.icelandDeficit;   // the holiday is planned at about 500 a day, so the diet days do not have to cover it
+  var perDay = dietLeft ? Math.ceil(Math.max(0, left - fromIce) / dietLeft / 10) * 10 : null, should = Math.round(NEED * dietDone / Math.max(1, dietTotal));
+  return { need: NEED, from: FROM, fromKg: B.kg, banked: Math.round(banked), left: Math.round(left), iceLeft: iceLeft, fromIce: fromIce, pct: NEED ? clamp(banked / NEED, 0, 1) : 1, dietLeft: dietLeft, dietTotal: dietTotal, perDay: perDay, planPerDay: Math.round(Math.max(0, NEED - iceTotal * OP.icelandDeficit) / Math.max(1, dietTotal)), today: today,
     should: should, behind: Math.round(should - banked), missing: missing, days: days, kgFat: r2(banked / 7700) };
 }
 /* over the calorie cap today: the steps that cover it (35 kcal per 1,000 steps) */
@@ -2525,15 +2565,18 @@ function confirmOpFinish(s, k) { var f = opFinish(s, k); if (!f || !f.weighed) r
    were judged by. Bosses already beaten stay beaten; every other boss is drawn onto a new day between now and 30 Dec
    (no bosses in Iceland), some days two, and a boss that had escaped comes back with a harder challenge. Heroes already
    freed stay freed; the rest are spread evenly from 86.5kg so the last one breaks free at 80.0kg. */
-var OP_V = 2;   // 1 was OPERATION 79.9; 2 is OPERATION 80.0, which replaces it in place
+var OP_V = 3;   // 1 OPERATION 79.9 · 2 OPERATION 80.0 · 3 Agent: Ice (bank from 0, easiest bosses that wait for you)
 function ensureOp(s, todayK) {
   if (hasOp(s) && (s.op.v || 1) >= OP_V) return false;
   var again = hasOp(s);   // an earlier operation is being replaced: its won bosses and freed heroes stay won and freed
   var k = isKey(todayK) ? todayK : dayKey(); if (k < OP.start) k = OP.start; if (k > OP.end) k = OP.end;
   var hs = heroStatus(s, k), had = hs.milestones.filter(function (x) { return x.hit; }).map(function (x) { return x.hitDay || OP.start; });
   var rest = []; for (var i = 0; i < DUELS.length; i++) if (!s.duels.won[i]) rest.push(i);   // everything still standing, missed ones included, goes back in the draw
-  freezeDays(s, OP.start, false);
-  Object.keys(s.days).forEach(function (dk) { if (dk >= OP.start && s.days[dk].tg) delete s.days[dk].tg; }); // from 13 Nov the new checklist judges the day
+  // replacing a running season: every day before today keeps the targets it was judged by, so no past tick, streak or
+  // XP changes; the new targets apply from today. Starting fresh: from 13 Nov the operation's checklist judges the day.
+  var cut = again ? k : OP.judgeFrom;
+  freezeDays(s, cut, false);
+  Object.keys(s.days).forEach(function (dk) { if (dk >= cut && s.days[dk].tg) delete s.days[dk].tg; }); // from the cut the new checklist judges the day
   var T = s.targets;
   T.calDay = [OP.cal, OP.cal, OP.cal, OP.cal, OP.cal, OP.cal, OP.cal]; T.cal = { gym: OP.cal, football: OP.cal, rest: OP.cal }; T.floor = FLOOR_MIN;
   T.protein = OP.protein; T.fat = OP.fat; T.fibre = OP.fibre; T.fibreQuest = OP.fibre; T.carbsMin = 70; T.carbsMax = 110; T.waterMl = 3000; T.lightsOut = '23:00';
@@ -2549,16 +2592,18 @@ function ensureOp(s, todayK) {
   s.heroes.op = { day: OP.start, from: OP.startKg, had: had, needs: needs };   // the rest spread evenly, the last at 80.1kg
   // bosses
   if (duelStart(s) && rest.length) {
-    var first = again && k > OP.start ? addDays(k, 1) : k, last = OP.end;   // replacing a season: the new draw starts tomorrow
+    var first = k, last = OP.end;   // the new draw starts today: bosses wait now, so an early update costs nothing
     var days = rangeKeys(first > last ? last : first, last).filter(function (dk) { return !isIceland(dk); }); if (!days.length) days = [OP.end];
     var rnd = seededRandom(hash((Array.isArray(s.heroes.order) ? s.heroes.order.join(',') : '') + '|' + duelStart(s) + '|' + k));
     var sh = function (a) { for (var x = a.length - 1; x > 0; x--) { var y = Math.floor(rnd() * (x + 1)), t = a[x]; a[x] = a[y]; a[y] = t; } return a; };
     sh(rest); var per = Math.floor(rest.length / days.length), extra = rest.length - per * days.length, bonus = {}; sh(days.slice()).slice(0, extra).forEach(function (dk) { bonus[dk] = 1; });
     var sched = {}, at = 0; days.forEach(function (dk) { for (var c = per + (bonus[dk] ? 1 : 0); c > 0 && at < rest.length; c--) sched[rest[at++]] = dk; });
     while (at < rest.length) sched[rest[at++]] = days[days.length - 1];
-    s.duels.op = { day: k, sched: sched, hard: {}, easy: true };   // nothing comes back harder, and every challenge drops to its easiest level
+    s.duels.op = { day: k, sched: sched, hard: {}, easy: true, ice: true };   // nothing comes back harder; every challenge is at its Ice level and waits for you
   }
-  s.op = { v: OP_V, at: k, name: OP.name };
+  // the bank restarts at 0 today and asks only for what gets the latest weight to 80.0 by 31 Dec
+  var ws = weightSeries(s).filter(function (x) { return x.key >= OP.start && x.key <= k; }), lw = ws.length ? ws[ws.length - 1].kg : null, fromKg = lw && lw > OP.target ? lw : OP.startKg;
+  s.op = { v: OP_V, at: k, name: OP.name, bank: { from: k, kg: r1(fromKg), need: Math.max(0, Math.round((fromKg - OP.target) * 7700)) } };
   return true;
 }
 
@@ -2588,7 +2633,7 @@ var API = {
   planAdvice: planAdvice, reviewDue: reviewDue, reviewDate: reviewDate, nextReview: nextReview, applyAdjustment: applyAdjustment, checkpoints: checkpoints, planWeightOn: planWeightOn, planLine: planLine, planStatus: planStatus, avgWindow: avgWindow, underFloorNow: underFloorNow, floorBreach: floorBreach, leanMassAlert: leanMassAlert, weeklyBudget: weeklyBudget,
   syncDecision: syncDecision, dayHasData: dayHasData, loggedDays: loggedDays, stateSummary: stateSummary, HEROES: HEROES, HERO_KG: HERO_KG, heroMilestones: heroMilestones, THEMES: THEMES, LIGHT_THEMES: LIGHT_THEMES, cleanPhoto: cleanPhoto, AURA: AURA, auraInfo: auraInfo, auraOrder: auraOrder, auraToday: auraToday, auraDiscovered: auraDiscovered, auraPalette: auraPalette, seededRandom: seededRandom, HERO_DROP: HERO_DROP, HERO_WEEKS: HERO_WEEKS, validHeroOrder: validHeroOrder, shuffledHeroes: shuffledHeroes, heroInfo: heroInfo, lockHeroWeeks: lockHeroWeeks, recheckHeroWeek: recheckHeroWeek, heroStatus: heroStatus, DUELS: DUELS, DUEL_ART: DUEL_ART, DUEL_CUT: DUEL_CUT, DUEL_TASKS: DUEL_TASKS, DUEL_GYM_ONLY: DUEL_GYM_ONLY, DUEL_LINES: DUEL_LINES, duelStart: duelStart, duelPlan: duelPlan, duelInfo: duelInfo, duelDay: duelDay, duelStatus: duelStatus, duelsToday: duelsToday, defeatDuel: defeatDuel, undoDuel: undoDuel, duelSummary: duelSummary, duelTitles: duelTitles,
   createStore: createStore, STORE_KEY: STORE_KEY, exportState: exportState, importState: importState, noticeLines: noticeLines,
-  OP: OP, GYM_LEVELS: GYM_LEVELS, FOOT_INT: FOOT_INT, OP_QUESTS: OP_QUESTS, OP_PROGRAM: OP_PROGRAM, OP_VERSES: OP_VERSES, OP_MOTIVE: OP_MOTIVE, opMotive: opMotive, hasOp: hasOp, inOp: inOp, isIceland: isIceland, opMode: opMode, opCap: opCap, opNoWeigh: opNoWeigh, opVerse: opVerse,
+  OP: OP, OP_V: OP_V, GYM_LEVELS: GYM_LEVELS, FOOT_INT: FOOT_INT, OP_QUESTS: OP_QUESTS, OP_PROGRAM: OP_PROGRAM, OP_VERSES: OP_VERSES, OP_MOTIVE: OP_MOTIVE, opMotive: opMotive, hasOp: hasOp, inOp: inOp, isIceland: isIceland, opMode: opMode, opCap: opCap, opNoWeigh: opNoWeigh, opVerse: opVerse,
   isBannedFood: isBannedFood, opTreats: opTreats, bowlDone: bowlDone, inclineMinutes: inclineMinutes, gymKcal: gymKcal, footballKcal: footballKcal, inclineKcal: inclineKcal, weighNear: weighNear, opBoost: opBoost, opWalkNeed: opWalkNeed,
   opQuests: opQuests, opLine: opLine, opTracker: opTracker, opBank: opBank, opOver: opOver, opMissing: opMissing, opWeek: opWeek, opMuscle: opMuscle, opFinish: opFinish, confirmOpFinish: confirmOpFinish, ensureOp: ensureOp, duelOp: duelOp, heroOp: heroOp
 };

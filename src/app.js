@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   ASCEND · app.js (UI)
+   KAIZEN · app.js (UI)
    All maths lives in core.js (window.RTL). Today's character and their aura are drawn by aura.js.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
@@ -20,8 +20,8 @@ var openLadders = {};
 var lastQuestDone = null, lastPRCount = R.strengthLog(S).prs.length;
 var evQueue = [], evShowing = false, cloudTimer = null, cloudState = '';
 var inboxQueue = [];
-var TAB_ORDER = ['status', 'bosses', 'log', 'body', 'stats', 'aura'];
-var TABCOL = { status: 'var(--holo)', log: 'var(--kcal)', body: 'var(--holo)', stats: 'var(--train)', aura: 'var(--xp3)', bosses: 'var(--bad)' };
+var TAB_ORDER = ['status', 'bosses', 'log', 'body', 'aura'];
+var TABCOL = { status: 'var(--holo)', log: 'var(--kcal)', body: 'var(--holo)', aura: 'var(--xp3)', bosses: 'var(--bad)' };
 var QCOL = { protein: 'var(--protein)', calories: 'var(--kcal)', water: 'var(--water)', steps: 'var(--steps)', training: 'var(--train)', lights: 'var(--sleep)', fibre: 'var(--fibre)' };
 var STATCOL_DARK = { STR: '#9C8CFF', AGI: '#4FE3D0', END: '#38B6F5', VIT: '#7CF0C0', DISC: '#DFF4FF', FOCUS: '#6FB4FF' }, STATCOL = STATCOL_DARK;
 var STATCOL_LIGHT = { STR: '#5B48D6', AGI: '#087A6E', END: '#0A6699', VIT: '#087A52', DISC: '#2E4A6B', FOCUS: '#2B5CC0' };
@@ -140,7 +140,10 @@ function confirmBox(title, msg, okLabel, onOk, danger) {
 function persist(quiet) {
   try { var nt = opNudgeText(); S.meta.nudge = { day: today(), text: nt || '' }; } catch (e0) {}
   if (quiet !== true) S.meta.changedAt = Math.max(Date.now(), (S.meta.changedAt || 0) + 1); // when this copy last really changed
-  if (!store.save(S)) { if (!storageBlocked) toast('Couldn’t save on this device. Export a backup in Settings.', { bad: true, ms: 5000 }); else if (quiet !== true && !saveWarned) { saveWarned = true; toast('Not saved: this window cannot store anything. Open Winter Arc from its web address or your Home Screen icon.', { bad: true, ms: 8000 }); } }
+  var saved = store.save(S);
+  // the device is full: the backups make room for today's data, oldest first, before anything is lost
+  if (!saved && !storageBlocked) { var bl = backups(); while (!saved && bl.length) { bl.pop(); lsSet(BACKUP_KEY, bl.length ? JSON.stringify(bl) : null); saved = store.save(S); } }
+  if (!saved) { if (!storageBlocked) toast('Couldn’t save on this device. Export a backup in Settings.', { bad: true, ms: 5000 }); else if (quiet !== true && !saveWarned) { saveWarned = true; toast('Not saved: this window cannot store anything. Open Winter Arc from its web address or your Home Screen icon.', { bad: true, ms: 8000 }); } }
   if (quiet === true) return;
   changeSeq++; setDirty(true);
   scheduleCloud();
@@ -406,7 +409,7 @@ function render(dir) {
   var k = today(), type = R.dayType(S, k), dp = $('#daypill');
   dp.innerHTML = esc(R.fmtDate(k)) + ' · <b>' + (R.seasonOver(S, k) ? 'Arc complete' : R.notStarted(S, k) ? 'Starts ' + startsWhen(k) : ({ gym: 'Gym', football: 'Football', rest: 'Rest' })[type]) + '</b>';
   dp.style.setProperty('--c', type === 'gym' ? 'var(--train)' : type === 'football' ? 'var(--steps)' : 'var(--sleep)');
-  $$('.tab').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'); b.style.setProperty('--c', TABCOL[b.dataset.tab]); });
+  $$('.tab').forEach(function (b) { if (!b.dataset.tab) return; b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false'); b.style.setProperty('--c', TABCOL[b.dataset.tab]); }); // the Settings button is in the dock but is not a screen
   // only the view being switched to changes class, so a re-render after a tap never makes the browser lay out twice
   $$('.view').forEach(function (v) {
     var on = v.id === 'v-' + tab;
@@ -416,7 +419,7 @@ function render(dir) {
   document.body.classList.toggle('calm', S.settings.motion === 'reduced'); applyTheme();
   if (window.Aura) window.Aura.calm = calm();
   snowCtl();
-  RENDERERS = RENDERERS || { status: renderStatus, log: renderLog, body: renderBody, stats: renderStats, aura: renderAura, bosses: renderBosses };
+  RENDERERS = RENDERERS || { status: renderStatus, log: renderLog, body: renderBody, aura: renderAura, bosses: renderBosses };
   try { RENDERERS[tab](); } catch (e) { reportErr(e, 'screen ' + tab); var v = $('#v-' + tab); if (v) { v.innerHTML = failCard('THIS SCREEN'); v._html = null; } }
   // VF: on a tab switch the new screen shows first; the character moves into it on the next frame (measuring the screen
   // straight away would hold up that first frame)
@@ -472,9 +475,11 @@ function renderStatus() {
   });
   var over = R.seasonOver(S, k), pre = R.notStarted(S, k);
   var op = opOn(k);
+  /* Agent: Ice — Home reads top to bottom as the day does: where you stand, what is urgent, today's numbers, the
+     checklist, the bank, the bosses waiting, the session, then the verse. Nothing else stacks up here. */
   html += safe('WINTER ARC', function () { return over ? finishCardHTML(k) : pre ? startCardHTML(k) : op ? (k >= OPK.end ? opFinishCardHTML(k) : '') + trackerCardHTML(k) : planCardHTML(k); });
-  if (op) html += safe('TODAY', function () { return motiveHTML(k); }) + safe('TONIGHT', function () { return nudgeHTML(k); });
-  html += safe('TODAY’S BOSS', function () { return over && !R.duelsToday(S, k).length ? '' : duelCardsHTML(k, true); });
+  if (op && !over) html += safe('TODAY', function () { return motiveHTML(k); });
+  if (op && !over && !pre) html += safe('OPERATION', function () { return opAlertsHTML(k); }) + homeAlertsHTML(k);
   html += safe('TODAY', function () {
     var d = R.getDay(S, k), tot = R.dayTotals(d), ct = R.calTarget(S, k), eb = R.energyBreakdown(S, d), DR = R.dayRules(S, k);
     var rings = [
@@ -493,12 +498,14 @@ function renderStatus() {
   else if (pre) html += '<div class="alert cyan" id="arc-soon"><span>❄️</span><div>The arc starts ' + startsWhen(k) + ', ' + esc(R.fmtDate(S.profile.startDate)) + '. You can log food, weight and training now and it is all kept, but nothing counts towards XP, streaks, bosses or heroes until then. Weigh in on the first morning: everything is measured from your ' + n1(S.profile.startKg) + 'kg start.</div></div>' +
     alertList([function () { return !connected() ? '<div class="alert cyan"><span>🔌</span><div class="grow">Connect the System in Settings for cloud backup and the online food databases. The built-in UK menus and foods work without it.</div><button class="btn small" data-act="settings">Connect</button></div>' : ''; }]);
   else {
-    if (op) html += safe('DEFICIT BANK', function () { return bankCardHTML(k); }) + safe('OPERATION', function () { return opAlertsHTML(k); });
-    html += planAlertsHTML(k) + alertsHTML(k);
     html += safe('DAILY QUESTS', function () { var q = R.questStatus(S, k), doneN = q.filter(function (x) { return x.done; }).length; return '<div class="sec-h"><h2>' + (op ? 'Today’s checklist' : 'Daily quests') + '</h2><span class="num">' + doneN + '/7 · +' + R.CLEAR_XP + ' XP for all</span></div><div class="tiles">' + q.map(tileHTML).join('') + '</div>'; });
+    if (op) html += safe('TONIGHT', function () { return nudgeHTML(k); }) + safe('DEFICIT BANK', function () { return bankCardHTML(k); });
+    else html += homeAlertsHTML(k);
+  }
+  html += safe('TODAY’S BOSS', function () { return over && !R.duelsToday(S, k).length ? '' : duelCardsHTML(k, true); });
+  if (!over && !pre) {
     html += safe('TODAY’S SESSION', function () { return sessionCardHTML(k); });
     if (op) html += '<div style="height:14px"></div>' + safe('REVIEW', function () { return reviewCardHTML(k); }) + safe('VERSE', function () { return verseCardHTML(k); });
-    html += '<div style="height:14px"></div>' + safe('WEEKLY BOSS', function () { return bossHTML(R.bossFor(S, R.mondayOf(k), k), true); });
   }
   $('#v-status').innerHTML = html;
   if (gold != null) countUp($('#st-gold'), gold);
@@ -883,21 +890,12 @@ function radarSVG(cur, ghost) {
   var dots = ids.map(function (id, i) { var e = pt(i, Math.max(3, cur[id])); return '<circle cx="' + e[0].toFixed(1) + '" cy="' + e[1].toFixed(1) + '" r="4.5" fill="' + STATCOL[id] + '" style="filter:drop-shadow(0 0 6px ' + STATCOL[id] + ')"/>'; }).join('');
   return '<svg class="radar" viewBox="0 0 320 300" role="img" aria-label="Stats radar">' + defs + grid + g + wedges + outline + dots + labels + '</svg>';
 }
-function renderStats() {
-  var k = today(), lg = R.strengthLog(S), p = R.player(S, k);
-  var html = safe('STATUS WINDOW', function () { var cur = R.statsFor(S, k), ghost = R.statsFor(S, R.addDays(k, -28)); return win('STATUS WINDOW', radarSVG(cur, ghost) + '<div class="row" style="gap:14px;font-size:12px;justify-content:center"><span style="color:' + tc('#ffffff') + '">◆ last 28 days</span>' + (ghost.n ? '<span style="color:' + tc('#cfe8ff') + '">┅ the 28 days before</span>' : '') + '</div>' +
-    '<div class="statgrid">' + R.STATS.map(function (s) { var d = cur[s.id] - (ghost.n ? ghost[s.id] : 0); return '<button class="statc lift" style="--c:' + STATCOL[s.id] + '" data-act="stat" data-id="' + esc(s.id) + '"><span class="sid">' + s.id + '</span><b>' + cur[s.id] + (ghost.n && d ? '<em class="' + (d > 0 ? 'good' : 'blood') + '">' + (d > 0 ? '+' : '−') + Math.abs(d) + '</em>' : '') + '</b><span>' + s.name + '</span></button>'; }).join('') + '</div>', '', 'Tap a stat'); });
-  var bests = Object.keys(lg.best).map(function (key) { return lg.best[key]; });
-  html += win('STRENGTH', (bests.length ? '<table class="tbl"><thead><tr><th>Exercise</th><th>Best</th><th>Set</th></tr></thead><tbody>' + bests.map(function (b) { return '<tr><td>' + esc(b.name) + '</td><td>' + n1(b.v) + ' ' + (b.unit === 'reps' ? 'reps' : 'kg') + '</td><td>' + R.fmtDate(b.day).slice(4) + '</td></tr>'; }).join('') + '</tbody></table>' : '<p class="muted" style="margin:0">Log a session like “lat pulldown 60kg 3x10” and your bests appear here. Beat them for PRs.</p>') +
-    (lg.prs.length ? '<div class="qname" style="margin-top:12px">Recent PRs</div>' + lg.prs.slice(-5).reverse().map(function (pr) { return '<div class="kv"><span>💥 ' + esc(pr.name) + '</span><b>' + n1(pr.from) + ' → ' + n1(pr.to) + '</b></div>'; }).join('') : ''), 'violet', 'Estimated 1RM (Epley)');
-  var L = p.lines;
-  html += win('XP SOURCES', [['Daily quests', L.quests], ['Daily Clears', L.clears], ['Streak bonus', L.streak], ['Penalty Quests', L.penalties], ['Bosses', L.bosses], ['Trials', L.trials], ['Achievements', L.achievements], ['PRs', L.prs], ['InBody scans', L.inbody || 0], ['Kg milestones', L.milestones]].filter(function (r) { return r[0] !== 'Penalty Quests' || r[1] > 0; }).map(function (r) { return '<div class="kv"><span>' + r[0] + '</span><b>' + n0(r[1]) + '</b></div>'; }).join('') +
-    '<div class="kv" style="border-top:1px solid var(--line);padding-top:6px;margin-top:4px"><span>Total XP</span><b class="holo">' + n0(p.xp) + '</b></div>' + (p.floored ? '<p class="dim" style="font-size:12px;margin:6px 0 0">Your level is protected: XP never drops below the level you reached.</p>' : ''));
-  html += safe('AWARDS', awardsHTML);
-  $('#v-stats').innerHTML = html; bindAwards();
-}
 
 /* ───────────── AWARDS (shown at the foot of Stats since v16) ───────────── */
+function titleHTML() {
+  var titles = R.titles(S, today());
+  return win('TITLE', '<label class="field">Equipped title<select class="inp" id="title-sel"><option value="">None</option>' + titles.map(function (t) { return '<option' + (t === S.player.title ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></label><p class="dim" style="font-size:12px;margin:8px 0 0">' + titles.length + ' titles unlocked. Every boss you beat gives one.</p>', 'violet');
+}
 function awardsHTML() {
   var k = today(), lp = R.ladderProgress(S, k).filter(function (l) { return l.metric !== 'penalties' || l.got > 0; }), titles = R.titles(S, k), got = Object.keys(S.player.ach).length, total = lp.reduce(function (n, l) { return n + l.total; }, 0);
   var html = win('TITLE', '<label class="field">Equipped title<select class="inp" id="title-sel"><option value="">None</option>' + titles.map(function (t) { return '<option' + (t === S.player.title ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select></label><p class="dim" style="font-size:12px;margin:8px 0 0">' + titles.length + ' titles unlocked. Every achievement, boss and rank gives one.</p>', 'violet');
@@ -1327,9 +1325,9 @@ function pushProblem() {
   if (!connected()) return 'Connect the System above first: the reminders come from your Worker.';
   if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
     var ios = /iPhone|iPad|iPod/.test(navigator.userAgent), standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-    return ios && !standalone ? 'On iPhone, notifications only work when Ascend is opened from its Home Screen icon (iOS 16.4 or later). In Safari: Share → Add to Home Screen, then open it from there.' : 'This browser can’t receive notifications.';
+    return ios && !standalone ? 'On iPhone, notifications only work when KAIZEN is opened from its Home Screen icon (iOS 16.4 or later). In Safari: Share → Add to Home Screen, then open it from there.' : 'This browser can’t receive notifications.';
   }
-  if (Notification.permission === 'denied') return 'Notifications are blocked for Ascend. On iPhone: Settings → Notifications → Ascend → Allow Notifications.';
+  if (Notification.permission === 'denied') return 'Notifications are blocked for KAIZEN. On iPhone: Settings → Notifications → KAIZEN → Allow Notifications.';
   return '';
 }
 function remindHTML() {
@@ -1349,7 +1347,7 @@ function pushOn() {
   var why = pushProblem(); if (why) { pushNote(why, true); return; }
   pushNote('Asking the phone…');
   Notification.requestPermission().then(function (p) {
-    if (p !== 'granted') throw new Error('Notifications weren’t allowed. You can allow them in iPhone Settings → Notifications → Ascend.');
+    if (p !== 'granted') throw new Error('Notifications weren’t allowed. You can allow them in iPhone Settings → Notifications → KAIZEN.');
     return Promise.all([navigator.serviceWorker.ready, pushCall('/push/key')]);
   }).then(function (a) {
     var reg = a[0], k = a[1]; if (!k || !k.ok) throw new Error((k && k.error) || 'The Worker didn’t answer. Paste the new worker.js into Cloudflare first.');
@@ -1500,6 +1498,15 @@ function maybeFinish() {
   beep('level'); vib([120, 60, 120, 60, 200]); confetti(110);
   ceremony('WINTER ARC COMPLETE', (f.lostKg >= 0 ? '−' : '+') + n1(Math.abs(f.lostKg)) + 'kg', n1(f.startKg) + 'kg to ' + n1(f.endKg) + 'kg in ' + f.days + ' days.\n' + f.clears + ' Daily Clears · ' + f.bossesWon + ' bosses · ' + f.heroes + ' heroes · level ' + f.level + '.\nWell done, ' + S.profile.name + '.', 'rank', function () { finishSheet(); });
 }
+/* Home keeps three alerts only: the penalty quest (it has a button and a deadline), eating too little today, and
+   losing weight dangerously fast. Everything else that used to stack here was removed in Agent: Ice. */
+function homeAlertsHTML(k) {
+  return alertList([
+    function () { var pen = R.penaltyFor(S, k); return pen && !pen.done ? '<div class="alert red"><span>⛓️</span><div><b>Penalty Quest</b><br>' + esc(pen.text) + '<br><span class="dim">You missed a Daily Clear on ' + R.fmtDate(pen.missed) + '.</span></div></div>' : ''; },
+    function () { var u = R.underFloorNow(S, k, R.londonTime()); return u ? '<div class="alert red" id="under-floor"><span>⛔</span><div>You’ve eaten ' + n0(u.cal) + ' kcal today, under ' + n0(u.floor) + '. Have about ' + n0(u.short) + ' kcal more before bed — a protein shake does it.</div></div>' : ''; },
+    function () { var tr = R.trend(S, k); return tr && tr.tooFast ? '<div class="alert red"><span>⚠️</span><div>You’re losing ' + n1(-tr.perWeek) + 'kg a week, faster than is safe for muscle. Eat to target, not under it.</div></div>' : ''; }
+  ]);
+}
 function planAlertsHTML(k) {
   var d = R.getDay(S, k);
   return alertList([
@@ -1530,10 +1537,6 @@ function sessionCardHTML(k) {
   } else {
     html += win('TODAY: REST', '<p class="muted" style="margin:0">No lifting. Steps are the job today: ' + n0(R.stepsTarget(S, k)) + '.' + (R.weekday(k) === 0 ? ' Sunday is your higher day at ' + n0(R.calTarget(S, k)) + ' kcal.' : '') + '</p>', 'violet');
   }
-  var abs = R.absThisWeek(S, k), absT = S.plan.absPerWeek, absToday = d.activities.some(function (a) { return a.type === 'abs'; });
-  html += win('HOME ABS & SUPPLEMENTS', '<div class="quest ' + (abs >= 2 ? 'done' : '') + '" style="--c:var(--fibre)"><div class="qicon">🧱</div><div><div class="qname">Home abs <span class="num dim">' + abs + ' / 2–' + absT + ' this week</span></div><div class="qsub">' + R.ABS_MOVES.join(' · ') + '</div></div><button class="btn small ' + (absToday ? 'done' : 'tint') + '" style="--c:var(--fibre)" data-act="abs-done"' + (absToday ? ' disabled' : '') + '>' + (absToday ? 'Done today' : 'Abs done') + '</button></div>' +
-    R.SUPPS.map(function (x) { var on = !!d.supps[x.id]; return '<div class="toggle" style="--c:var(--steps)"><span>' + esc(x.name) + (x.id === 'vitd' ? ' <span class="dim" style="font-size:12px">Oct–Mar</span>' : '') + '</span><button class="sw" role="switch" aria-checked="' + on + '" data-act="supp" data-id="' + esc(x.id) + '" aria-label="' + esc(x.name) + '"></button></div>'; }).join('') +
-    '<p class="dim" style="font-size:12px;margin:4px 0 0">Whey isolate is in your yogurt bowl. Caffeine before 2pm.</p>', 'mint');
   return html;
 }
 function logExercise(key) {
@@ -1632,11 +1635,30 @@ var PLAN_ACTIONS = {
 var ART = window.RTL_ART || {};
 var NB = R.DUELS.length; // how many daily bosses there are
 function artSrc(k) { return ART[k] || k; }
+/* the opening's seven cards: three bosses, your latest freed hero, three bosses. The bosses are the ones waiting for
+   you now, then the next ones due, so the fan changes as you go. Small tile pictures, so it starts instantly. */
+function introCards() {
+  var k = today(), hero = null, bosses = [], seen = {};
+  try {
+    var got = R.heroStatus(S, k).slots.filter(function (x) { return x.unlocked; });
+    if (got.length) { var h = got[got.length - 1], nn = (h.h < 9 ? '0' : '') + (h.h + 1); hero = { src: artSrc('art/t/h/' + nn + '.webp'), name: h.name }; }
+  } catch (e) {}
+  if (!hero) hero = { src: artSrc('art/x/sae.webp'), name: '' };
+  try {
+    R.duelsToday(S, k).forEach(function (b) { if (!seen[b.i]) { seen[b.i] = 1; bosses.push(b); } });
+    var rest = []; for (var i = 0; R.duelInfo(i, S); i++) if (!S.duels.won[i] && !seen[i]) rest.push({ i: i, d: R.duelDay(S, i) || '9' });
+    rest.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : a.i - b.i; });
+    rest.forEach(function (x) { if (bosses.length < 6) { seen[x.i] = 1; bosses.push(R.duelInfo(x.i, S)); } });
+    for (i = 0; bosses.length < 6 && R.duelInfo(i, S); i++) if (!seen[i]) { seen[i] = 1; bosses.push(R.duelInfo(i, S)); }   // all beaten: show the ones you beat
+  } catch (e) {}
+  var tile = function (b) { return b && b.art ? { src: artSrc(b.art.replace('art/b/', 'art/t/b/')) } : null; };
+  return [tile(bosses[4]), tile(bosses[2]), tile(bosses[0]), hero, tile(bosses[1]), tile(bosses[3]), tile(bosses[5])];
+}
 function artHTML(src, icon, cls, eager, tile) {
   // a picture shown whole ("fit") sits on a blurred, darkened copy of itself instead of black bars (the small tile copy,
   // already loaded for the grid, so it costs nothing extra)
   var bk = /\bfit\b/.test(cls || '') ? '<img class="bk" src="' + tileSrc(src) + '" alt="" aria-hidden="true" decoding="async"' + (eager ? '' : ' loading="lazy"') + ' onerror="this.remove()">' : '';
-  return '<span class="art ' + (cls || '') + '" data-k="' + src + '" data-ic="' + icon + '"><img src="' + (tile ? tileSrc(src) : artSrc(src)) + '" alt="" decoding="async"' + (eager ? '' : ' loading="lazy"') + ' onerror="this.remove()">' + bk + '</span>';
+  return '<span class="art ' + (cls || '') + '" data-k="' + src + '" data-ic="' + icon + '"><img src="' + (tile ? tileSrc(src) : artSrc(src)) + '" alt="" decoding="async"' + (eager ? '' : ' loading="lazy"') + ' onerror="this.remove()">' + bk + '<i class="ho" aria-hidden="true"></i></span>'; // Agent: Ice: a holographic foil over every hero, boss and weapon
 }
 /* the grid tiles use a copy sized for the tile (sharp on a 3x iPhone), so a tab of 80 pictures opens without decoding 80 full-size ones */
 function tileSrc(k) { return ART['art/t/' + k.slice(4)] || artSrc(k); }
@@ -1645,7 +1667,7 @@ function tileSrc(k) { return ART['art/t/' + k.slice(4)] || artSrc(k); }
 function setView(id, html) { var v = $(id); if (!v) return; if (v._html === html) return; v.innerHTML = html; v._html = html; }
 window.addEventListener('online', function () { $$('#v-bosses').forEach(function (v) { v._html = null; }); });
 function duelCardHTML(b, k) {
-  return '<div class="win duel' + (b.lastChance ? ' last' : '') + '"><div class="win-h"><div class="win-t">' + (b.lastChance ? 'LAST CHANCE' : b.returned ? 'RETURNED · HARDER' : 'TODAY’S BOSS') + '</div><div class="win-s">' + b.no + ' / ' + NB + ' · ' + (b.lastChance ? 'gone at midnight' : 'gone tomorrow night') + '</div></div>' +
+  return '<div class="win duel' + (b.lastChance ? ' last' : '') + '"><div class="win-h"><div class="win-t">' + (b.lastChance ? 'LAST CHANCE' : b.waiting ? 'WAITING FOR YOU' : b.returned ? 'RETURNED · HARDER' : 'TODAY’S BOSS') + '</div><div class="win-s">' + b.no + ' / ' + NB + ' · ' + (b.lastChance ? 'gone at midnight' : R.duelOp(S) && R.duelOp(S).ice ? 'waits until 31 Dec' : 'gone tomorrow night') + '</div></div>' +
     '<div class="duel-top"><button class="duel-pic" data-act="duel-info" data-i="' + b.i + '" aria-label="' + esc(b.name) + ' details"><span class="clip">' + artHTML(b.art, b.icon, '', true) + '<i class="shine"></i></span></button><div class="grow"><div class="duel-n">' + esc(b.name) + '</div><div class="qsub">' + esc(b.anime) + '</div><div class="duel-tt">“' + esc(b.title) + '”</div></div></div>' +
     '<div class="duel-task"><b>' + esc(b.task) + (b.gymTask ? ' · at the gym' : '') + '</b><span>' + esc(b.taskText) + '</span></div>' +
     '<div class="duel-rw"><span>🏷️ Title: <b>' + esc(b.title) + '</b></span><span>' + b.icon + ' Weapon: <b>' + esc(b.weapon) + '</b></span></div>' +
@@ -1658,6 +1680,10 @@ function duelCardsHTML(k, compact) {
     var sum = R.duelSummary(S, k);
     return compact ? '<button class="alert cyan" style="width:100%;text-align:left;color:var(--ink);font:inherit" data-act="tab" data-tab="bosses"><span>⚔️</span><div class="grow">' + (bossesNotBegun(k) ? 'The first boss arrives on ' + R.fmtDate(R.duelDay(S, 0)) + '.' : sum.upcoming ? (countArriving(k) > 1 ? 'Today’s bosses are beaten.' : 'Today’s boss is beaten.') + ' The next one arrives at midnight.' : R.seasonOver(S, k) ? 'The arc is over. ' + sum.won + ' of ' + NB + ' bosses defeated.' : 'Every boss has arrived. ' + sum.won + ' of ' + NB + ' defeated.') + '</div><span class="holo">' + sum.won + ' / ' + NB + ' ›</span></button>' : '';
   }
+  if (R.duelOp(S) && R.duelOp(S).ice) {   // Agent: Ice: bosses wait for you until 31 Dec
+    var shown = compact ? list.slice(0, 3) : list, more = list.length - shown.length;
+    return shown.map(function (b) { return duelCardHTML(b, k); }).join('') + (more > 0 ? '<button class="alert cyan" style="width:100%;text-align:left;color:var(--ink);font:inherit" data-act="tab" data-tab="bosses"><span>⚔️</span><div class="grow"><b>' + more + ' more waiting</b><br>They stay until you beat them. Open Bosses to see them all.</div><span>›</span></button>' : '');
+  }
   var words = ['', '', 'Two', 'Three', 'Four', 'Five', 'Six'], n = list.length, lastN = list.filter(function (b) { return b.lastChance; }).length, note = '';
   if (n > 1) note = '<div class="alert red" id="boss-count"><span>⚔️</span><div>' + (words[n] || n) + ' bosses today. ' + (lastN === n ? (k >= S.profile.seasonEnd ? 'It is the last day of the arc: every one of them is gone at midnight.' : 'All of them escape at midnight.') : lastN === 0 ? (n === 2 ? 'Both' : 'All of them') + ' arrived today and stay until tomorrow night.' : lastN === 1 ? 'The one marked Last chance escapes at midnight, so take it first.' : 'The ' + (words[lastN] || lastN).toLowerCase() + ' marked Last chance escape at midnight, so take those first.') + '</div></div>';
   return note + list.map(function (b) { return duelCardHTML(b, k); }).join('');
@@ -1666,7 +1692,8 @@ function duelCardsHTML(k, compact) {
 function bossRuleText() {
   var p = R.duelPlan(S), end = S.profile.seasonEnd, last = R.fmtDate(end).slice(4);
   var base = 'You get the day a boss arrives and the day after to beat its challenge. Win and you take their nickname as a title and their weapon, which you open from the boss itself. Miss both days and the boss escapes for good.';
-  if (R.duelOp(S)) { var back = Object.keys(R.duelOp(S).hard || {}).length; return R.OP.name + ' put every boss you had not beaten back in the draw, spread at random over the days to 31 Dec, none while you are in Iceland. Each one is set at its most achievable level, and nothing comes back harder. Bosses you beat stay beaten. ' + base; }
+  if (R.duelOp(S) && R.duelOp(S).ice) return 'Agent: Ice put every boss you had not beaten — escaped or still to come — back in the draw, spread over the days to 31 Dec, none while you are in Iceland. Every challenge is at its easiest level yet, and no boss escapes now: once its day comes it waits for you until 31 Dec. Beat one and you take its nickname as a title and its weapon, which you open from the boss itself. Bosses you beat stay beaten.';
+  if (R.duelOp(S)) { var back = Object.keys(R.duelOp(S).hard || {}).length; return (R.duelOp(S).ice ? 'Agent: Ice put every boss you had not beaten — escaped or still to come — back in the draw, spread over the days to 31 Dec with none while you are in Iceland. Every challenge is at its easiest level yet, and no boss escapes any more: once its day comes it waits for you until 31 Dec. Bosses you beat stay beaten. ' : R.OP.name + ' put every boss you had not beaten back in the draw, spread at random over the days to 31 Dec, none while you are in Iceland. Each one is set at its most achievable level, and nothing comes back harder. Bosses you beat stay beaten. ') + base; }
   if (!p) return 'One boss a day. ' + base;
   if (!p.doubled) return 'One boss a day for ' + NB + ' days, ' + R.fmtDate(p.start).slice(4) + ' to ' + R.fmtDate(R.duelDay(S, NB - 1)).slice(4) + '. ' + base;
   var close = ' Nothing can be fought after ' + last + ', the last day of the arc.';
@@ -1678,6 +1705,8 @@ function renderBosses() {
   var k = today(), sum = R.duelSummary(S, k), html = '';
   html += win('BOSS RUSH', '<div class="plan3"><div><span>Defeated</span><b style="color:var(--good)">' + sum.won + '</b></div><div><span>Escaped</span><b style="color:var(--bad)">' + sum.escaped + '</b></div><div><span>Still to come</span><b>' + (sum.upcoming + sum.active) + '</b></div></div>' +
     '<div class="bar" style="--c:var(--good);margin-top:10px"><i style="width:' + Math.round(sum.won / sum.total * 100) + '%"></i></div>' +
+    (function () { if (!(R.duelOp(S) && R.duelOp(S).ice)) return ''; var left = sum.total - sum.won, days = R.rangeKeys(k, R.OP.end).filter(function (d) { return !R.isIceland(d); }).length;
+      return left > 0 && days > 0 ? '<div class="pace-line"><b>' + left + '</b> left · <b>' + days + '</b> fighting days to 31 Dec · about <b>' + Math.ceil(left / days) + '</b> a day</div>' : left <= 0 ? '<div class="pace-line">Every boss beaten.</div>' : ''; })() +
     '<p class="dim" id="boss-rule" style="font-size:12px;margin:8px 0 0">' + esc(bossRuleText()) + '</p>', 'danger', sum.won + ' / ' + NB);
   html += safe('TODAY’S BOSS', function () { return duelCardsHTML(k, false) || '<div class="alert cyan" id="boss-none"><span>✓</span><div>' + (bossesNotBegun(k) ? 'The first boss arrives on ' + R.fmtDate(R.duelDay(S, 0)) + '.' : sum.upcoming ? 'No boss waiting. The next one arrives at midnight.' : R.seasonOver(S, k) ? 'The arc is over, so no more bosses can be fought. ' + sum.won + ' of ' + NB + ' defeated.' : 'No boss waiting. All ' + NB + ' have arrived.') + '</div></div>'; });
   html += safe('SECRET HEROES', function () { return heroesHTML(k); });
@@ -1687,8 +1716,10 @@ function renderBosses() {
     html += st === 'upcoming' ? '<button class="rost upcoming" data-act="duel-info" data-i="' + i + '" aria-label="Boss ' + b.no + ', locked until ' + R.fmtDate(R.duelDay(S, i)).slice(4) + '"><span class="chains"></span><span class="rn num">' + b.no + '</span><span class="lockic lk"></span><span class="rt"><b>Locked</b><small>' + R.fmtDate(R.duelDay(S, i)).slice(4) + '</small></span></button>' :
       '<button class="rost ' + st + '" data-act="duel-info" data-i="' + i + '">' + (st === 'active' ? '<span class="clip">' : '') + artHTML(b.art, b.icon, '', false, true) + '<span class="rn num">' + b.no + '</span><span class="rb">' + ({ won: '✓', escaped: '🔒', active: '⚔️' })[st] + '</span><span class="rt"><b>' + esc(b.name) + '</b><small>' + ({ won: 'defeated', escaped: 'escaped', active: 'fight now', upcoming: R.fmtDate(R.duelDay(S, i)).slice(4) })[st] + '</small></span>' + (st === 'active' ? '</span>' : '') + '</button>';
   }
-  html += '<div style="height:14px"></div>' + safe('TRIALS', function () { return trialsHTML(); });
-  setView('#v-bosses', html + '</div>');
+  html += '</div><div style="height:14px"></div>' + safe('TRIALS', function () { return trialsHTML(); });
+  html += safe('TITLE', titleHTML);
+  setView('#v-bosses', html);
+  bindAwards();
 }
 /* the weapon or power picture, opened from inside the boss or hero sheet (this replaces the Armoury screen) */
 function dropHTML(label, name, art, icon, note) {
@@ -1961,7 +1992,7 @@ function settingsSheet() {
     '<div class="qname" style="margin:18px 0 8px">Your data</div><div class="row"><button class="btn small" data-act="shop">Reward shop</button><button class="btn small" data-act="export">Export backup</button><label class="btn small ghost">Import backup<input type="file" accept="application/json,.json" id="imp" class="sr"></label></div>' +
     '<div class="row" style="margin-top:8px"><button class="btn small ghost" data-act="diag">Diagnostics</button><button class="btn small danger" data-act="reset">Reset everything</button></div>' +
     '<div class="qname" style="margin:18px 0 8px">App version</div><div class="row"><button class="btn small" data-act="app-update">Update the app</button><span class="dim" style="font-size:11.5px;align-self:center">Gets the newest version and reloads</span></div>' +
-    '<p class="dim" id="app-ver" style="font-size:11px;margin-top:16px">Ascend V25 · data v' + S.version + ' · stored on this device' + (connected() ? ' + your cloud copy' : '') + '.</p>';
+    '<p class="dim" id="app-ver" style="font-size:11px;margin-top:16px">KAIZEN · Agent: Ice · data v' + S.version + ' · stored on this device' + (connected() ? ' + your cloud copy' : '') + '.</p>';
   openLayer(html);
   $$('[data-set]').forEach(function (inp) { inp.addEventListener('change', function () { setPath(inp.dataset.set, inp.dataset.text ? inp.value.trim().slice(0, 30) || 'Pavi' : inp.value, !!inp.dataset.text, inp); }); });
   $$('[data-week]').forEach(function (sel) { sel.addEventListener('change', function () { R.freezeDays(S, today()); S.week.pattern[+sel.dataset.week] = sel.value; persist(); render(); toast('Weekly pattern updated from today.'); }); });
@@ -2151,8 +2182,8 @@ function dShort(k) { return esc(R.fmtDate(k).slice(4)); }
 /* starts the operation on this save the first time the update opens. A copy of the save as it was is kept first
    (Settings → Restore an earlier version), and nothing logged is changed. */
 function opStart() {
-  if (R.hasOp(S)) return;
-  try { backupLocal('Before ' + R.OP.name); } catch (e) { reportErr(e, 'operation backup'); }
+  if (R.hasOp(S) && (+S.op.v || 1) >= R.OP_V) return;
+  try { backupLocal(R.hasOp(S) ? 'Before Agent: Ice' : 'Before ' + R.OP.name); } catch (e) { reportErr(e, 'operation backup'); }
   if (R.ensureOp(S, today())) { opIntroDue = true; try { persist(); } catch (e2) { reportErr(e2, 'operation save'); } }
 }
 function opNudgeText() { try { var k = today(), m = R.opMissing(S, k); return m.length ? m.join(' · ') : ''; } catch (e) { return ''; } }
@@ -2200,7 +2231,7 @@ function bankSheet() {
   var k = today(), b = R.opBank(S, k);
   var rows = b.days.slice().reverse().map(function (x) { return '<tr><td>' + dShort(x.day) + (x.mode === 'iceland' ? ' <span class="dim">Iceland</span>' : x.mode === 'off' ? ' <span class="dim">day off</span>' : '') + '</td><td style="text-align:right">' + (x.missing ? '<span class="dim">not logged</span>' : '<b style="color:' + (x.deficit < 0 ? 'var(--bad)' : 'var(--good)') + '">' + sgn(x.deficit) + '</b>') + '</td></tr>'; }).join('');
   openLayer('<div class="grab"></div><div class="win-h"><div class="win-t" style="color:var(--good)">DEFICIT BANK</div><div class="win-s">' + n0(b.banked) + ' of ' + n0(b.need) + '</div></div>' +
-    '<p class="muted" style="margin:-4px 0 10px;font-size:13.5px">About ' + n1(R.OP.startKg - R.OP.target) + 'kg of fat is ' + n0(R.OP.need) + ' kcal. Every day you log food, its deficit (burn minus food) goes in. A surplus comes out, holiday or not. A day with no food logged banks nothing. Iceland is counted at about ' + n0(R.OP.icelandDeficit) + ' a day, so the diet days do not carry it.</p>' +
+    '<p class="muted" style="margin:-4px 0 10px;font-size:13.5px">The bank restarted at 0 on ' + R.fmtDate(b.from).slice(4) + ' from ' + n1(b.fromKg) + 'kg. Getting to ' + R.OP.target.toFixed(1) + 'kg is about ' + n1(Math.max(0, b.fromKg - R.OP.target)) + 'kg of fat, ' + n0(b.need) + ' kcal. Every day you log food, its deficit (burn minus food) goes in. A surplus comes out, holiday or not. A day with no food logged banks nothing. Iceland is counted at about ' + n0(R.OP.icelandDeficit) + ' a day, so the diet days do not carry it.</p>' +
     '<div class="kv"><span>Banked</span><b>' + n0(b.banked) + ' kcal · about ' + n1(b.kgFat) + 'kg of fat</b></div><div class="kv"><span>Left</span><b>' + n0(b.left) + ' kcal</b></div><div class="kv"><span>Diet days left</span><b>' + b.dietLeft + ' of ' + b.dietTotal + '</b></div><div class="kv"><span>Needed on each of them</span><b>' + (b.perDay != null ? n0(b.perDay) + ' kcal' : '—') + '</b></div><div class="kv"><span>Where the plan says you should be</span><b>' + n0(b.should) + ' kcal</b></div>' +
     (b.missing.length ? '<div class="alert" style="margin-top:10px"><span>📝</span><div>' + b.missing.length + ' diet day' + (b.missing.length === 1 ? ' has' : 's have') + ' no food logged (' + b.missing.slice(-4).map(dShort).join(', ') + '). Log them from the Log tab and they count.</div></div>' : '') +
     '<p class="dim" style="font-size:12px;margin:10px 0 6px">Burn = 1,900 + 35 per 1,000 steps + gym (light 175, moderate 275, high 325) + football (11.2 a minute; low ×0.75, high ×1.2) + incline walk (7 a minute). These are estimates: the scale has the final word.</p>' +
@@ -2232,7 +2263,7 @@ function reviewSheet() {
 /* one line a day, written for this operation */
 function motiveHTML(k) {
   var m = R.opMotive(k); if (!m) return '';
-  return '<div class="win opcard opmotive" style="--c:var(--holo)"><div class="win-h"><div class="win-t">TODAY</div><div class="win-s">' + dShort(k) + '</div></div><p class="mline">' + esc(m) + '</p></div>';
+  return '<div class="win opcard opmotive" style="--c:var(--holo)"><div class="win-h"><div class="win-t">FOCUS</div><div class="win-s">' + dShort(k) + '</div></div><p class="mline">' + esc(m) + '</p></div>';
 }
 function verseCardHTML(k) {
   var v = R.opVerse(k); if (!v) return '';
@@ -2316,7 +2347,8 @@ function opIntro() {
   if (!opIntroDue) return; if ($('.ceremony') || $('#splash') || $('#layer').innerHTML || $('.notice') || evShowing || evQueue.length) { setTimeout(opIntro, 800); return; }
   opIntroDue = false; var k = today(), ds = R.duelSummary(S, k), hs = R.heroStatus(S, k), back = R.duelOp(S) ? Object.keys(R.duelOp(S).hard).length : 0;
   beep('level'); vib([80, 40, 120]);
-  ceremony('A NEW SEASON', R.OP.target.toFixed(1), n1(R.OP.startKg) + 'kg to ' + R.OP.target.toFixed(1) + 'kg by 31 Dec.\n' + n0(R.OP.cal) + ' kcal a day · protein ' + R.OP.protein + 'g · ' + n0(R.OP.need) + ' kcal to bank.\n' + (ds.total - ds.won) + ' bosses are back in the draw, every one at its easiest level. ' + (hs.total - hs.unlocked) + ' heroes break free by ' + R.OP.heroAt.toFixed(1) + 'kg.\nEverything you logged is kept.' + (ds.total - ds.won) + ' bosses are back in the draw' + (back ? ', ' + back + ' of them harder' : '') + '. ' + (hs.total - hs.unlocked) + ' heroes break free by 80.0kg.\nEverything you logged is kept.', 'rank', function () { try { trackerSheet(); } catch (e) { reportErr(e, 'tracker'); } });
+  var bk = S.op && S.op.bank;
+  ceremony('AGENT: ICE', R.OP.target.toFixed(1), 'KAIZEN · ' + R.OP.name + '\n' + (bk ? n1(bk.kg) : n1(R.OP.startKg)) + 'kg to ' + R.OP.target.toFixed(1) + 'kg by 31 Dec. The bank starts again at 0: ' + n0(bk ? bk.need : R.OP.need) + ' kcal to go.\n' + n0(R.OP.cal) + ' kcal a day · protein ' + R.OP.protein + 'g.\n' + (ds.total - ds.won) + ' bosses are back, every one easier, and none escapes now: each waits for you until 31 Dec. ' + (hs.total - hs.unlocked) + ' heroes left to free by ' + R.OP.heroAt.toFixed(1) + 'kg.\nEverything you logged is kept.', 'rank', function () { try { trackerSheet(); } catch (e) { reportErr(e, 'tracker'); } });
 }
 
 /* ───────────── system notice ───────────── */
@@ -2580,22 +2612,22 @@ function boot() {
   afterSplash(function () { syncCheck(false); }, 900);
   afterSplash(function () { try { updateNow(false); } catch (e) {} }, 4000); // a quiet look for a newer version, well after the opening // VF: once the opening is over, so it has the phone to itself
   var sp = $('#splash'), gone = false;
-  try { var spd = sp && $('.sp-s', sp); if (spd) spd.textContent = (R.fmtDate(S.profile.startDate).slice(4) + ' – ' + R.fmtDate(S.profile.seasonEnd).slice(4)).toUpperCase(); } catch (e) {} // the dates on the opening screen are the arc's real ones
+  try { var spd = sp && $('.sp-s', sp); if (spd) spd.textContent = (R.hasOp(S) ? R.fmtDate(R.OP.start).slice(4) + ' – ' + R.fmtDate(R.OP.end).slice(4) + ' · ' + R.OP.target.toFixed(1) : R.fmtDate(S.profile.startDate).slice(4) + ' – ' + R.fmtDate(S.profile.seasonEnd).slice(4)).toUpperCase(); } catch (e) {} // the dates on the opening screen are the arc's real ones
   var imp = null; try { imp = R.parseImportQuery(location.search); } catch (e) {}
   if (imp || /[?&]nosplash/.test(location.search)) { try { history.replaceState(null, '', location.pathname + (/[?&]nosplash/.test(location.search) && !imp ? '?nosplash' : '')); } catch (e) {} }
   var doParam = (/[?&]do=(water|log)/.exec(location.search) || [])[0] || '';
   if (doParam) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
-  function afterIntro() { if (doParam) setTimeout(function () { notifyOpen(doParam); }, 500); try { showNotice(); } catch (e) { reportErr(e, 'daily notice'); } try { restartNote(); } catch (e) { reportErr(e, 'restart note'); } if (opIntroDue) { opIntroDue = false; setTimeout(opIntro, 700); } else { setTimeout(maybeBossIntro, 900); setTimeout(maybeHeroReveal, 1600); } if (imp) { if (!imp.date) imp.date = today(); setTimeout(function () { scanForm(imp, { banner: 'Body data from your iPhone Shortcut. Check it, then save.' }); }, 300); } setTimeout(function () { checkInbox(); }, 1200); }
+  function afterIntro() { if (doParam) setTimeout(function () { notifyOpen(doParam); }, 500); try { showNotice(); } catch (e) { reportErr(e, 'daily notice'); } try { restartNote(); } catch (e) { reportErr(e, 'restart note'); } if (opIntroDue) { setTimeout(opIntro, 700); /* opIntro clears the flag once shown */ } else { setTimeout(maybeBossIntro, 900); setTimeout(maybeHeroReveal, 1600); } if (imp) { if (!imp.date) imp.date = today(); setTimeout(function () { scanForm(imp, { banner: 'Body data from your iPhone Shortcut. Check it, then save.' }); }, 300); } setTimeout(function () { checkInbox(); }, 1200); }
   // VF: the character's aura and the puzzle pieces start again only once the opening has faded away, so the fade is smooth
   function hideSplash() { if (gone) return; gone = true; sp.classList.add('out'); setTimeout(function () { sp.remove(); if (window.Aura) window.Aura.pause(false); if (window.Puzzle) window.Puzzle.hold(false); splashDone(); afterIntro(); }, 650); }
   setTimeout(function () { if (window.Aura) window.Aura.pause(false); splashDone(); }, 15000); // a safety net: never wait longer than this
   if (!sp) { gone = true; splashDone(); setTimeout(afterIntro, 200); }
   else if (!S.settings.splash || calm() || /[?&]nosplash/.test(location.search) || imp || doParam) { sp.remove(); gone = true; splashDone(); setTimeout(afterIntro, 200); }
   else {
-    // Ascend: the card intro (full on the first three opens on this device, short after that); a tap skips it
+    // KAIZEN · Agent: Ice: the fan of characters, then the logo builds itself; a tap skips it
     var intro = null;
     if (window.Aura) window.Aura.pause(true); if (window.Puzzle) window.Puzzle.hold(true); // they wait for the opening to finish
-    try { if (window.AscendIntro) intro = window.AscendIntro.play(sp, { art: { sae: artSrc('art/x/sae.webp'), natsu: artSrc('art/x/natsu.webp') }, video: ART['art/intro/hevc.mp4'] ? { hevc: ART['art/intro/hevc.mp4'], h264: ART['art/intro/h264.mp4'] } : null, onDone: hideSplash }); } catch (e) { reportErr(e, 'opening'); }
+    try { if (window.AscendIntro) intro = window.AscendIntro.play(sp, { cards: introCards(), onDone: hideSplash }); } catch (e) { reportErr(e, 'opening'); }
     var skip = function () { if (intro) intro.end(); hideSplash(); };
     sp.addEventListener('click', skip); sp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') skip(); });
     if (!intro) setTimeout(hideSplash, 3200);

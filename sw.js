@@ -1,4 +1,4 @@
-/* Ascend service worker — offline app shell. Never caches the System (Cloudflare Worker) API. */
+/* KAIZEN service worker — offline app shell. Never caches the System (Cloudflare Worker) API. */
 const VERSION = 'rtl-ascend-2', ART = 'rtl-art-3', MINE = 'rtl-';
 const PAGE = './index.html', REST = ['./zxing.min.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const END = '<!--winter-arc:end-->'; // the build writes this as the very last thing in the app page
@@ -75,7 +75,7 @@ self.addEventListener('message', e => {
 // iPhone reminders: the Worker sends water and protein reminders here; tapping one opens the app at the right place
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Ascend', { body: d.body || '', tag: d.tag || 'ascend', icon: 'icon-192.png', badge: 'icon-192.png', data: { url: d.url || './' } }));
+  e.waitUntil(self.registration.showNotification(d.title || 'KAIZEN', { body: d.body || '', tag: d.tag || 'ascend', icon: 'icon-192.png', badge: 'icon-192.png', data: { url: d.url || './' } }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();

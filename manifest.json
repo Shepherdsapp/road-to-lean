@@ -1,13 +1,13 @@
 {
-  "name": "Ascend",
-  "short_name": "Ascend",
-  "description": "Pavi's levelling fitness tracker: food logging from UK menus and databases, quests, bosses, InBody scans and auras.",
+  "name": "KAIZEN",
+  "short_name": "KAIZEN",
+  "description": "Pavi's KAIZEN tracker: food logging, the deficit bank, bosses, heroes and auras. Small improvement, every day.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#04080f",
-  "theme_color": "#04080f",
+  "background_color": "#050306",
+  "theme_color": "#050306",
   "lang": "en-GB",
   "icons": [
     {
