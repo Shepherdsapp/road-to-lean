@@ -131,6 +131,7 @@ function normalizeActivity(a) {
   var o = { id: cleanId(a.id), type: type, min: Math.max(0, num(a.min)), kcal: Math.max(0, num(a.kcal)), t: num(a.t, 0) };
   if (type === 'gym' && GYM_LEVELS[a.lvl]) o.lvl = a.lvl;         // light | moderate | high
   if (type === 'football' && FOOT_INT[a.int]) o.int = a.int;      // low | medium | high
+  if ((type === 'gym' || type === 'incline') && num(a.kc) > 0) o.kc = Math.round(num(a.kc));   // burn fixed at the rate it was judged by
   return o;
 }
 function emptyDay() { return { foods: [], workouts: [], activities: [], water: 0, steps: 0, weight: null, bf: null, meas: {}, lightsOut: false, recover: false, penaltyDone: false, supps: {} }; }
@@ -401,7 +402,7 @@ function calTarget(s, k) { var g = tgOf(s, k); return g ? g.c : liveCal(s, k); }
 /* the other targets a day is judged against */
 function dayRules(s, k) { var r = dayRules0(s, k); if (inOp(s, k)) r.floor = OP.low; return r; } // OPERATION 79.9: 1,450 is the most you eat; under 1,300 is too little
 function dayRules0(s, k) { var g = tgOf(s, k), T = s.targets; return g ? { protein: g.p, waterMl: g.w, fibreQuest: g.fb, calTol: g.tol, floor: g.fl, stepsMin: g.m, legacy: !!g.lg } : { protein: T.protein, waterMl: T.waterMl, fibreQuest: T.fibreQuest, calTol: T.calTol, floor: T.floor, stepsMin: T.stepsMin, legacy: false }; }
-function liveStepsBase(s, k) { if (inOp(s, k) && isIceland(k)) return OP.icelandSteps; var v = s.targets.stepsDay[weekday(k)]; return v > 0 ? v : s.targets.steps; }
+function liveStepsBase(s, k) { if (inOp(s, k) && isIceland(k)) return OP.icelandSteps; if (inOp(s, k) && k >= OP.bankFrom && OP_STEPS[dayType(s, k)]) return OP_STEPS[dayType(s, k)]; var v = s.targets.stepsDay[weekday(k)]; return v > 0 ? v : s.targets.steps; }
 function snapshotTargets(s, k) { var T = s.targets; return { t: liveType(s, k), c: liveCal(s, k), s: liveStepsBase(s, k), p: T.protein, w: T.waterMl, fb: T.fibreQuest, tol: T.calTol, fl: T.floor, m: T.stepsMin }; }
 /* store today's targets with every day before `upto` (and `upto` itself when inclusive) that doesn't have them yet.
    Called before anything changes the targets, so the past keeps the result it had. */
@@ -456,7 +457,7 @@ function activityKcal(s, d) {
 }
 function tdeeFor(s, d) { return Math.round(s.tdee.base + activityKcal(s, d)); }
 /* what the plan expects a day to burn and to leave as a deficit */
-function plannedBurn(s, k) { var t = dayType(s, k); return Math.round(s.tdee.base + stepsBase(s, k) / 1000 * s.tdee.perKSteps + (t === 'gym' ? s.tdee.gym : t === 'football' ? s.tdee.footballPerHour : 0)); }
+function plannedBurn(s, k) { var t = dayType(s, k); if (inOp(s, k) && k >= OP.bankFrom && opMode(s, k) === 'diet' && OP.dayDeficit[t]) return calTarget(s, k) + OP.dayDeficit[t];   /* the 5 Dec plan's own sums */ return Math.round(s.tdee.base + stepsBase(s, k) / 1000 * s.tdee.perKSteps + (t === 'gym' ? s.tdee.gym : t === 'football' ? s.tdee.footballPerHour : 0)); }
 function plannedDeficit(s, k) { return Math.max(0, plannedBurn(s, k) - calTarget(s, k)); }
 var DEFICIT_AMBER = 1100; // a single day's deficit above this is shown as a caution, not as a win
 function deficit(s, d) { return Math.round(tdeeFor(s, d) - dayTotals(d).cal); }
@@ -1896,7 +1897,7 @@ var DUEL_TASKS = [
   ['Pike push-ups', ['3 × 6 for the shoulders', '3 × 8', '4 × 8, feet raised on a step']],
   ['Back armour', ['3 × 8 bird dogs each side and 3 × 20s side plank each side', '3 × 10 bird dogs each side, 3 × 30s side planks', '3 × 12 slow bird dogs each side, 3 × 40s side planks']],
   ['Early lights out', ['Phone away by 10:30pm, in bed by 11pm', 'Phone away by 10:15pm', 'Phone away by 10pm, 10 minutes of stretching before bed']],
-  ['Prep the win', ['Tonight, prep tomorrow’s yogurt bowl and lunch', 'Prep tomorrow’s bowl, lunch and gym bag', 'Prep two days of bowls and lunches']],
+  ['Prep the win', ['Tonight, prep tomorrow’s protein breakfast and lunch', 'Prep tomorrow’s breakfast, lunch and gym bag', 'Prep two days of breakfasts and lunches']],
   ['Lat activation', ['3 × 8 scapular pull-ups, or 3 × 20s active hangs', '3 × 10 scapular pull-ups', '4 × 10 scapular pull-ups, then one max dead hang']],
   ['Diamond push-ups', ['3 × 6', '3 × 8', '4 × 10']],
   ['100-rep core', ['25 dead bugs, 25 heel taps, 25 bird dogs, 25 bent-knee reverse crunches', 'The same 100, then a 45s plank', 'The same 100 at a slow 2-second count, then a 60s plank']],
@@ -1963,7 +1964,7 @@ var DUEL_ICE = {
   'Pike push-ups': '2 × 5',
   'Back armour': '2 × 6 bird dogs each side',
   'Early lights out': 'In bed by 11pm',
-  'Prep the win': 'Prep tomorrow’s yogurt bowl tonight',
+  'Prep the win': 'Prep tomorrow’s protein breakfast tonight',
   'Lat activation': '2 × 15s active hangs',
   'Diamond push-ups': '2 × 5, knees are fine',
   '100-rep core': '50-rep core: 15 dead bugs, 15 heel taps, 10 bird dogs, 10 reverse crunches',
@@ -2075,8 +2076,9 @@ function stepsTarget(s, k) {
   var g = tgOf(s, k); if (g && g.st > 0) return g.st; // a day from before v12 keeps the target it had
   var base = stepsBase(s, k), yk = addDays(k, -1), y = s.days[yk], min = dayRules(s, k).stepsMin, owed = 0;
   if (y && y.steps > 0 && y.steps < min && yk >= s.profile.startDate) owed = Math.min(5000, min - y.steps);
-  var b = opBoost(s, k); if (b) owed += b.steps; // behind a checkpoint: +2,000 a day for the week after it
-  return Math.round(Math.max(base, Math.min(base + owed, STEP_CAP)));
+  var b = opBoost(s, k), cap = STEP_CAP; if (b) { owed += b.steps; cap = Math.max(STEP_CAP, base + b.steps); } // amber or red: +2,000 a day until back on the line
+  var m = opMissed(s, k); if (m) { owed += 5000; cap = Math.max(cap, base + owed); }   // a missed diet day yesterday: +5k today
+  return Math.round(Math.max(base, Math.min(base + owed, cap)));
 }
 function stepsOwed(s, k) { return stepsTarget(s, k) - stepsBase(s, k); }
 /* yesterday has no steps entered (and the app was already in use): worth a nudge, because today's target depends on it */
@@ -2262,24 +2264,30 @@ function noticeLines(s, k) {
    A season inside the Winter Arc. Everything logged before it is kept and stays judged by the rules of its day; from
    13 Nov the day is judged by the checklist below. Nothing here runs unless the save carries s.op (set by ensureOp). */
 var OP = {
-  /* OPERATION 80.0 — set 1 Dec 2026. 85.4kg on Sat 28 Nov to 80.0kg on Thu 31 Dec. */
+  /* OPERATION 80.0 — the final push, as updated Sat 5 Dec 2026. 85.4kg on 28 Nov; 82.8kg on 5 Dec; 80.0kg on 31 Dec (stretch 79.9). */
   name: 'OPERATION 80.0',
-  start: '2026-11-28', end: '2026-12-31', startKg: 85.4, target: 80, need: 41580, // 5.4kg of fat at 7,700 kcal
+  start: '2026-11-28', end: '2026-12-31', startKg: 85.4, target: 80, stretch: 79.9, need: 41580,
   judgeFrom: '2026-11-13',   // days from 13 Nov (when OPERATION 79.9 began) keep being judged by the operation's checklist
-  cal: 1450, low: 1300, protein: 170, proteinGoal: 170, fat: 50, fibre: 25, treatMax: 150, walkMin: 25,
-  treatDays: ['football'],                                   // one treat, football days only
-  iceland: ['2026-12-08', '2026-12-13'], icelandCap: 2300, icelandSteps: 12000, icelandDeficit: 500, noWeigh: ['2026-12-09', '2026-12-13'],
-  caps: { '2026-12-25': 2200 },                              // Christmas Day is the only cheat day; 21 Dec is a normal diet day
-  checkpoints: [{ date: '2026-12-05', kg: 83.8 }, { date: '2026-12-08', kg: 83.3 }, { date: '2026-12-14', kg: 83 }, { date: '2026-12-21', kg: 81.7 },
-    { date: '2026-12-24', kg: 81.2 }, { date: '2026-12-26', kg: 81.5 }, { date: '2026-12-31', kg: 80 }],
-  dayDeficit: { gym: 1300, rest: 1280, football: 1800 },     // what the plan expects each kind of diet day to bank
+  /* the bank restarts on 5 Dec at 82.8kg: 2.8kg of fat is 21,560 kcal. It runs to 30 Dec, since the 31 Dec weigh-in is that morning. */
+  bankFrom: '2026-12-05', bankKg: 82.8, bankEnd: '2026-12-30', xmasSurplus: 300,
+  cal: 1450, low: 1300, protein: 150, proteinGoal: 150, fat: 50, fibre: 25, treatMax: 150, walkMin: 25, breakfastP: 30, breakfastFrom: '2026-12-05',
+  treatDays: ['football'],                                   // one treat of 150 kcal at most, football days only
+  iceland: ['2026-12-08', '2026-12-13'], icelandCap: 1900, icelandSteps: 12000, icelandDeficit: 400, noWeigh: ['2026-12-09', '2026-12-13'],
+  caps: { '2026-12-25': 2200 },                              // Christmas Day is the only cheat day (about +300); 21 Dec is a normal diet day
+  checkpoints: [{ date: '2026-12-05', kg: 82.8 }, { date: '2026-12-08', kg: 82.4 }, { date: '2026-12-14', kg: 82.1, ceil: 82.6, note: 'Holiday salt: the scale may read 82.3–82.6. Ignore it.' },
+    { date: '2026-12-20', kg: 81.3 }, { date: '2026-12-21', kg: 81.1 }, { date: '2026-12-25', kg: 80.6 }, { date: '2026-12-26', kg: 81, ceil: 81.6, note: 'Christmas water. Ignore it.' }, { date: '2026-12-31', kg: 80 }],
+  weighIns: ['2026-12-08', '2026-12-20', '2026-12-27', '2026-12-31'],   // the ⚖️ days: debloat the 2–3 days before each
+  dayDeficit: { gym: 1040, rest: 1010, football: 1600 },     // what each kind of diet day banks at 1,450 eaten
   seasonKg: 90.5, seasonFrom: '2026-09-14', yearKg: 100, heroAt: 80.1,
-  /* Sun gym · Mon gym · Tue football · Wed rest · Thu rest · Fri football · Sat gym. Rest days carry the steps. */
-  stepsDay: [13000, 13000, 10000, 18000, 18000, 10000, 13000], pattern: ['gym', 'gym', 'football', 'rest', 'rest', 'football', 'gym']
-};var GYM_LEVELS = { light: 180, moderate: 240, high: 300 };      // weights only; a session plus 30 min of incline walking comes to about 450
+  /* Sun gym (knee-safe legs + abs, after church) · Mon gym · Tue gym · Wed rest · Thu rest · Fri football · Sat gym.
+     Gym days: weights + 25 min incline + ~4k steps. Rest days: ~16k steps. Football: 1.5h + ~10k steps. */
+  stepsDay: [4000, 4000, 4000, 16000, 16000, 10000, 4000], pattern: ['gym', 'gym', 'gym', 'rest', 'rest', 'football', 'gym'],
+  restDays: ['2026-12-05']                                   // the calendar makes Sat 5 Dec a rest day
+};
+var GYM_LEVELS = { light: 150, moderate: 200, high: 250 };      // weights only (~200); with 25 min of incline at 10 kcal a minute a session comes to about 450
 var FOOT_INT = { low: 0.75, medium: 1, high: 1.2 };            // football effort, times the per-minute burn
 var OP_QUESTS = [
-  { id: 'bowl', name: 'Yogurt bowl', icon: '🥣', xp: 20, gold: 5 },
+  { id: 'bowl', name: 'Protein breakfast', icon: '🍳', xp: 20, gold: 5 },
   { id: 'calories', name: 'Food', icon: '🔥', xp: 40, gold: 15 },
   { id: 'steps', name: 'Steps', icon: '👣', xp: 20, gold: 5 },
   { id: 'training', name: 'Training', icon: '⚔️', xp: 30, gold: 10 },
@@ -2296,34 +2304,33 @@ var OP_MOTIVE = [
   'Nobody feels like it on a Wednesday. Hit 18k steps anyway and the week holds.',
   'Protein first, then look at what is left. It never works the other way round.',
   'Football again. Play hard, eat your 1,450, bank the 1,800.',
-  'Checkpoint tomorrow. Plain dinner tonight, low salt, and let the scale tell the truth.',
-  '83.8 or not, the next seven days decide the Iceland number, not today.',
-  'Iceland tomorrow. Today is the last clean day before the trip: make it count.',
-  'Iceland. Walk everywhere, protein at every meal, and stop apologising for it.',
-  'You are not here to be perfect in Iceland. You are here not to undo November.',
-  'Hike today. A 500 deficit on holiday is worth more than a perfect day at home.',
-  'Eat the meal, skip the second one. That is the whole holiday strategy.',
-  'Last full day away. Water, steps, protein. The scale lies for three days after flights.',
-  'Home tomorrow. Nothing you ate this week is fat yet, it is mostly water and salt.',
-  'The scale will be high today. Ignore the number, log the day, carry on.',
-  'Back on it. First clean day after a trip is always the hardest and the most valuable.',
-  'Two weeks and two days left. Every single day now has to be a diet day.',
-  'The bank does not care how you feel. Steps, protein, 1,450.',
-  'Mid-December. This is where most people quit and most of your lead is built.',
-  'Football day. Earn the treat, do not take it in advance.',
-  '81.7 territory. You are closer to 80 than you have been all year.',
-  'Nine days. Nothing fancy left to do, just do not stop.',
-  'Christmas week. The plan already has room for the 25th. Everything else is normal.',
-  '81.2 by today. Plain dinner, low salt, early night.',
-  'Christmas Eve. Normal day. The food is tomorrow.',
-  'Christmas Day. 2,200, eat it with your family and do not log guilt.',
-  'Back to 1,450 today. One day does not undo a month unless you let it become three.',
-  'The scale is water, not fat. Keep walking.',
-  'Five days. This is the part you will remember in January.',
-  '80-point-something is not 80.0. Finish it.',
-  'Two days. Low salt, high water, plain food.',
-  'Last full day. Plain dinner, early bed, weigh in the morning.',
-  'Weigh in. Whatever it says, you did thirty-four days of this on purpose.'
+  '82.8 this morning, ahead of the line. Rest day: 16k steps and 1,450. Being ahead is not permission to relax.',
+  'Church, then knee-safe legs and abs with 25 min incline. About 1,000 a day from here gets you to 80.0.',
+  'Chest, back, biceps and 25 min incline. Plain low-salt dinner before 7pm: weigh-in tomorrow.',
+  '⚖️ Weigh-in, then Iceland. Around 82.4 is the line. Up to 1,900 a day away, and walk everywhere.',
+  'Iceland. 1,900 is the ceiling, not the target. Protein at every meal.',
+  'A 400 deficit on holiday is the whole job. Eat the meal, skip the second one.',
+  'Enjoy it. Water, steps, protein. The plan already counts this week at 400 a day.',
+  'Last full day away. The scale lies for days after flights; the bank does not.',
+  'Home today. Nothing you ate this week is fat yet. It is mostly water and salt.',
+  'Back on it. Holiday salt can put 82.3–82.6 on the scale. Ignore it and log the day.',
+  'Shoulders, triceps, legs and 25 min incline. About 1,000 a day now, and every normal day carries it.',
+  '16k steps. Nobody feels like it on a Wednesday. Do it anyway.',
+  '16k again. Protein first, then look at what is left.',
+  'Football: 1.5 hours and 10k steps banks about 1,600. One treat, 150 at most, if you want it.',
+  'Legs hold water after football, so the scale can wait. Upper body and 25 min incline.',
+  '⚖️ Check-in: around 81.3 is the line. Green, amber or red, the rule tells you what to do next.',
+  'A normal diet day. 81.1 is the line. Gym, incline, 1,450.',
+  'Christmas is three days away and already counted. Today is a normal day.',
+  '16k steps. The plan has room for the 25th and nowhere else.',
+  'Christmas Eve. A normal day. The food is tomorrow.',
+  'Christmas Day. 2,200 at most. Eat with your family and do not log guilt.',
+  'Christmas water on the scale today. Ignore it and get back to 1,450.',
+  '⚖️ Weigh-in. Expect it a little high after Christmas. Legs, abs, incline.',
+  'Four days. 80-point-something is not 80.0. Finish it.',
+  'Three days. Low salt, high water, plain food from here.',
+  'Last full day. Plain low-salt dinner before 7pm and 7 hours of sleep.',
+  'Final weigh-in. Whatever it says, you did thirty-four days of this on purpose.'
 ];
 /* his split: weekdays two exercises × three sets per muscle group; weekends different exercises × two sets */
 var OP_PROGRAM = {
@@ -2332,92 +2339,61 @@ var OP_PROGRAM = {
   6: { key: 'upper', name: 'Chest, back, arms, shoulders', list: [['db_bench', 2, 8, 10, 'c'], ['dip', 2, 8, 12, 'c'], ['cable_row', 2, 10, 12, 'c'], ['straight_arm_pulldown', 2, 12, 15, 'i'], ['hammer_curl', 2, 10, 12, 'i'], ['tricep_pushdown', 2, 10, 15, 'i'], ['machine_shoulder_press', 2, 8, 10, 'c'], ['reverse_pec_deck', 2, 12, 15, 'i']] },
   0: { key: 'legsabs', name: 'Legs and abs', note: 'After church', list: [['hip_thrust', 3, 8, 12, 'c'], ['db_rdl', 3, 10, 12, 'c', 'flat back'], ['split_squat', 2, 10, 12, 'c'], ['calf_raise', 3, 12, 15, 'i'], ['cable_crunch', 3, 12, 15, 'i'], ['hanging_knee_raise', 3, 10, 15, 'i']] }
 };
-/* one verse a day. The NIV is a copyrighted translation, so the app carries the reference and a one-line summary in our
-   own words, and opens the verse itself in the NIV when tapped. */
+/* one verse a day, from the five Pavi chose for the final push (NIV), in turn. Tap opens it in the NIV. */
 var OP_VERSES = [
-  ['Hebrews 12:11', 'Discipline stings today and pays you back later.'],
-  ['Proverbs 25:28', 'No self-control is a city with its walls down.'],
-  ['1 Corinthians 9:27', 'Make your body follow you, not lead you.'],
-  ['Galatians 5:22-23', 'Self-control is grown by the Spirit, not forced.'],
-  ['Philippians 3:14', 'Keep pushing toward what God has called you to.'],
-  ['Philippians 4:13', 'The strength for this is not only yours.'],
-  ['1 Corinthians 9:24-25', 'Run to win. Athletes train hard for a prize that fades; yours does not.'],
-  ['1 Corinthians 10:13', 'Every temptation comes with a way out.'],
-  ['Romans 12:1', 'Your body is something to offer back to God.'],
-  ['1 Corinthians 6:19-20', 'Your body is not only yours, so honour God with it.'],
-  ['1 Corinthians 10:31', 'Even eating and drinking can be done for God.'],
-  ['Romans 5:3-4', 'Hard days build endurance, endurance builds character, character builds hope.'],
-  ['Galatians 6:9', 'Do not quit doing good: the harvest is on its way.'],
-  ['2 Timothy 1:7', 'Fear is not from God. Power, love and self-discipline are.'],
-  ['Hebrews 12:1', 'Drop what slows you down and run your race with endurance.'],
-  ['Hebrews 10:36', 'Keep going: the promise is on the far side of perseverance.'],
-  ['James 1:2-4', 'Testing produces staying power. Let it finish its work.'],
-  ['James 1:12', 'Blessing waits for the one who holds firm under trial.'],
-  ['Isaiah 40:31', 'Hope in the Lord and your strength is renewed.'],
-  ['Isaiah 41:10', 'Do not be afraid: God holds you up.'],
-  ['Joshua 1:9', 'Be brave. God goes with you wherever you go.'],
-  ['Proverbs 13:4', 'Wanting is not enough: the diligent are the ones satisfied.'],
-  ['Proverbs 16:3', 'Hand your plans to God and they stand firm.'],
-  ['Proverbs 16:32', 'Ruling yourself beats conquering a city.'],
-  ['Proverbs 21:5', 'Steady, careful work wins; shortcuts cost you.'],
-  ['Proverbs 24:16', 'Fall seven times, get up seven times.'],
-  ['Psalm 121:8', 'God watches over your going out and your coming home.'],
-  ['Psalm 19:1', 'The sky itself tells you how great God is.'],
-  ['Psalm 46:1', 'God is your shelter and your strength, close at hand.'],
-  ['Matthew 11:28', 'Tired? Come to Jesus and rest.'],
-  ['Psalm 37:5', 'Commit your way to God and trust him with it.'],
-  ['Lamentations 3:22-23', 'Mercy is fresh every morning.'],
-  ['Proverbs 3:5-6', 'Trust God over your own read of things and he straightens the path.'],
-  ['Psalm 73:26', 'Body and heart may give out; God does not.'],
-  ['Psalm 119:105', 'God’s word lights the next step.'],
-  ['Psalm 28:7', 'God is both your strength and your cover.'],
-  ['Matthew 6:33', 'Put God’s kingdom first; the rest follows.'],
-  ['Matthew 26:41', 'Stay alert and pray: wanting to do right is not the same as having the strength.'],
-  ['Matthew 4:4', 'You live on more than food.'],
-  ['Luke 16:10', 'Faithful in small things, faithful in big ones.'],
-  ['Luke 9:23', 'Following Jesus means saying no to yourself daily.'],
-  ['Colossians 3:23', 'Whatever you do, do it wholeheartedly, for the Lord.'],
-  ['Luke 2:10-11', 'Good news of great joy: a Saviour is born.'],
-  ['1 Timothy 4:8', 'Training the body has value; godliness has more.'],
-  ['Titus 2:11-12', 'Grace teaches you to say no.'],
-  ['2 Peter 1:5-6', 'Build on your faith: goodness, knowledge, self-control, perseverance.'],
-  ['2 Corinthians 12:9', 'Grace is enough, and strength shows up in weakness.'],
-  ['Philippians 1:6', 'God finishes what he starts in you.'],
-  ['2 Timothy 4:7', 'Fight well, finish the race, keep the faith.']
+  ['Hebrews 12:11', 'No discipline seems pleasant at the time, but painful. Later on, however, it produces a harvest of righteousness and peace for those who have been trained by it.'],
+  ['Galatians 6:9', 'Let us not become weary in doing good, for at the proper time we will reap a harvest if we do not give up.'],
+  ['Philippians 3:14', 'I press on toward the goal to win the prize for which God has called me heavenward in Christ Jesus.'],
+  ['Philippians 4:13', 'I can do all this through him who gives me strength.'],
+  ['Proverbs 25:28', 'Like a city whose walls are broken through is a person who lacks self-control.']
 ];
 function hasOp(s) { return isObj(s.op) && s.op.v >= 1; }
 function inOp(s, k) { return hasOp(s) && k >= OP.judgeFrom && k <= OP.end; }
 function isIceland(k) { return k >= OP.iceland[0] && k <= OP.iceland[1]; }
-/* '' outside the operation · 'diet' · 'iceland' (maintenance, 9–13 Dec) · 'off' (21 Dec at 1,700, Christmas Day at 2,100) */
+/* '' outside the operation · 'diet' · 'iceland' (8–13 Dec, up to 1,900) · 'off' (Christmas Day, up to 2,200) */
 function opMode(s, k) { if (!inOp(s, k)) return ''; return isIceland(k) ? 'iceland' : OP.caps[k] ? 'off' : 'diet'; }
 function opCap(k) { return isIceland(k) ? OP.icelandCap : OP.caps[k] || 0; }
 function opNoWeigh(k) { return k >= OP.noWeigh[0] && k <= OP.noWeigh[1]; }
 function opMotive(k) { var i = diffDays(OP.start, k); return i >= 0 && OP_MOTIVE[i] ? OP_MOTIVE[i] : (OP_MOTIVE[OP_MOTIVE.length - 1] || ''); }
-function opVerse(k) { var i = diffDays(OP.start, k), v = OP_VERSES[i % OP_VERSES.length]; if (!v || i < 0) return null; return { ref: v[0].replace(/-/g, '–'), line: '', url: 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(v[0]) + '&version=NIV', n: i + 1, total: OP_VERSES.length }; }
+function opVerse(k) { var i = diffDays(OP.start, k), v = OP_VERSES[i % OP_VERSES.length]; if (!v || i < 0) return null; return { ref: v[0].replace(/-/g, '–'), line: v[1], url: 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(v[0]) + '&version=NIV', n: i % OP_VERSES.length + 1, total: OP_VERSES.length }; }
 /* banned at home until 31 Dec unless it is the day's one treat */
 function isBannedFood(name) {
   var n = String(name || '').toLowerCase();
   if (/whey|protein|isolate|shake|skyr|yog/.test(n)) return false; // a chocolate protein shake is not a chocolate snack
   return /mutton\s*roll|samosa|cr[eêe]pe|chocolate|\bchoc\b|brownie|nutella|kit\s?kat|twix|snickers|mars bar|dairy milk|maltesers|bounty|ferrero|kinder|galaxy|oreo|m&m/.test(n);
 }
+/* the 5 Dec plan's limit list: a warning on the day, never a failed tick */
+function opLimits(d) {
+  var out = [], parotta = 0;
+  ((d && d.foods) || []).forEach(function (f) {
+    var n = String(f.name || '').toLowerCase();
+    if (/chicken\s*shop|takeaway|take-away|kfc|mcdonald|maccies|burger king|dixy|chicken cottage|perfect fried|pfc|morley|fried chicken|nando|domino|pizza hut|kebab/.test(n)) out.push({ name: f.name, why: 'Takeaway / chicken shop: limit it.' });
+    else if (/milk\s*choc|dairy milk|galaxy|kinder|maltesers|kit\s?kat|twix|snickers|mars bar|bounty|ferrero|m&m/.test(n) && !/whey|protein|isolate/.test(n)) out.push({ name: f.name, why: 'Milk chocolate: lactose, and it bloats you.' });
+    else if (/biryani|fried\s*rice/.test(n) && f.cal > 480) out.push({ name: f.name, why: 'Keep biryani or fried rice to 250–300g.' });
+    else if (/parott?a|paratha|porotta/.test(n)) parotta += 1;
+  });
+  if (parotta > 1) out.push({ name: 'Parotta ×' + parotta, why: 'About 250 kcal each. One is plenty.' });
+  return out;
+}
 function opTreats(d) {
   var foods = (d && d.foods) || [], tr = foods.filter(function (f) { return f.tr; }), ban = foods.filter(function (f) { return !f.tr && isBannedFood(f.name); });
   return { n: tr.length, kcal: r1(tr.reduce(function (a, f) { return a + f.cal; }, 0)), list: tr, banned: ban };
 }
-/* the yogurt bowl: ticked by hand, or seen in breakfast (yogurt and whey logged there) */
-function bowlDone(d) {
+/* the breakfast quest: ticked by hand, or seen in breakfast. Before 5 Dec it was the yogurt bowl; from 5 Dec any breakfast with 30g+ protein. */
+function bowlDone(d, k) {
   if (!d) return false; if (d.bowl) return true;
   var b = (d.foods || []).filter(function (f) { return f.meal === 'breakfast'; });
-  return b.some(function (f) { return /yog|skyr/i.test(f.name); }) && b.some(function (f) { return /whey|protein/i.test(f.name); });
+  if (k && k >= OP.breakfastFrom) return b.reduce(function (a, f) { return a + num(f.p); }, 0) >= OP.breakfastP;   // from 5 Dec: 30g+ protein at breakfast
+  return b.some(function (f) { return /yog|skyr/i.test(f.name); }) && b.some(function (f) { return /whey|protein/i.test(f.name); });   // before: the yogurt bowl
 }
 function inclineMinutes(d) { return ((d && d.activities) || []).filter(function (a) { return a.type === 'incline'; }).reduce(function (a, b) { return a + (b.min > 0 ? b.min : 0); }, 0); }
 function gymKcal(s, d) {
   var acts = (d.activities || []).filter(function (a) { return a.type === 'gym'; });
   if (!acts.length) return d.workouts && d.workouts.length ? s.tdee.gym : 0;
-  return acts.reduce(function (a, x) { return a + (GYM_LEVELS[x.lvl] || s.tdee.gym); }, 0);
+  return acts.reduce(function (a, x) { return a + (x.kc > 0 ? x.kc : GYM_LEVELS[x.lvl] || s.tdee.gym); }, 0);
 }
 function footballKcal(s, d) { return (d.activities || []).filter(function (a) { return a.type === 'football'; }).reduce(function (a, x) { return a + (x.min > 0 ? x.min : 0) / 60 * s.tdee.footballPerHour * (FOOT_INT[x.int] || 1); }, 0); }
-function inclineKcal(s, d) { return inclineMinutes(d) * num(s.tdee.inclinePerMin, 7); }
+function inclineKcal(s, d) { var r = num(s.tdee.inclinePerMin, 7); return ((d && d.activities) || []).filter(function (a) { return a.type === 'incline'; }).reduce(function (t, a) { return t + (a.kc > 0 ? a.kc : (a.min > 0 ? a.min : 0) * r); }, 0); }
 /* the weight you logged on a day, or (for a checkpoint) the last one in the two days before it */
 function weighNear(s, k, back) {
   for (var i = 0; i <= (back == null ? 2 : back); i++) { var d = s.days[addDays(k, -i)]; if (d && d.weight != null) return { kg: d.weight, day: addDays(k, -i) }; }
@@ -2425,13 +2401,34 @@ function weighNear(s, k, back) {
 }
 /* the behind-schedule rule: more than 0.3kg over a checkpoint → for the week after it, +2,000 steps a day and +20
    minutes of incline walk on gym days. Calories never move. */
+/* AMBER (up to 0.3kg above the line): +2k steps a day. RED (more than 0.3kg above): +2k steps and +20 min incline a day.
+   Both last until a weigh-in puts you back on the line. Judged on the latest weigh-in (up to a week old). */
 function opBoost(s, k) {
   if (opMode(s, k) !== 'diet') return null;
-  var cp = null; OP.checkpoints.forEach(function (c) { if (c.date < k && k <= addDays(c.date, 7)) cp = c; });
-  if (!cp) return null; var w = weighNear(s, cp.date); if (!w) return null;
-  var over = r1(w.kg - cp.kg); return over > 0.3 ? { steps: 2000, walk: 20, cp: cp, over: over, weighed: w } : null;
+  var t = opTracker(s, k); if (!t || !t.weighed || t.age > 7) return null;
+  var w = { key: t.curDay, kg: t.cur };
+  if (t.state === 'amber') return { state: 'amber', steps: 2000, walk: 0, over: t.diff, line: t.plan, weighed: w };
+  if (t.state === 'red') return { state: 'red', steps: 2000, walk: 20, over: t.diff, line: t.plan, weighed: w };
+  return null;
 }
-function opWalkNeed(s, k) { return OP.walkMin + (opBoost(s, k) ? 20 : 0); }
+/* debloat: the 2–3 days before a ⚖️ weigh-in, and the night before. Nothing here changes a tick. */
+function opDebloat(k) {
+  var w = OP.weighIns.filter(function (x) { return x > k && diffDays(k, x) <= 3; })[0]; if (!w) return null;
+  var n = diffDays(k, w);
+  return { day: w, days: n, tonight: n === 1,
+    avoid: ['Salty food', 'Lactose (milk, cheese, yogurt)', 'Onion and garlic', 'Gassy veg', 'Fizzy drinks', 'Sugar-free sweets and gum', 'Big late meals'],
+    eat: ['Lean protein', 'Low-gas veg', 'Banana or kiwi', 'Rice or potato, earlier in the day', '3L water: never cut it'] };
+}
+/* legs hold water the morning after hard football */
+function opAfterFootball(s, k) { var yk = addDays(k, -1), y = s.days[yk]; return inOp(s, k) && y && footballMinutes(y) >= 45 ? yk : null; }
+var OP_STEPS = { gym: 4000, rest: 16000, football: 10000 };
+/* the plan: a missed day costs ~0.13–0.17kg, so the next day gets +5k steps. Missed = yesterday was a diet day, logged, and banked under 300. */
+function opMissed(s, k) {
+  if (!inOp(s, k) || k <= OP.bankFrom) return null; var yk = addDays(k, -1), y = s.days[yk];
+  if (opMode(s, yk) !== 'diet' || !y || !y.foods.length || !(y.steps > 0)) return null;
+  var v = deficit(s, y); return v < 300 ? { day: yk, deficit: v } : null;
+}
+function opWalkNeed(s, k) { var b = opBoost(s, k); return OP.walkMin + (b ? b.walk : 0); }
 function opQuests(s, k) {
   var d = getDay(s, k), tot = dayTotals(d), mode = opMode(s, k), ct = calTarget(s, k), P = dayRules(s, k).protein, type = dayType(s, k), relaxed = mode !== 'diet';
   var st = stepsTarget(s, k), tr = opTreats(d), logged = d.foods.length > 0, sess = sessionFor(s, k), walk = inclineMinutes(d), need = opWalkNeed(s, k);
@@ -2439,19 +2436,21 @@ function opQuests(s, k) {
   var foodOk = logged && tot.cal <= ct && (mode === 'off' || tot.p >= P) && (relaxed || tot.cal >= OP.low);
   var trainDone, trainLabel, trainPct, trainName;
   if (relaxed) { trainDone = true; trainPct = 1; trainName = 'Training'; trainLabel = mode === 'iceland' ? 'Holiday: walk and enjoy it' : 'Day off: nothing owed'; }
-  else if (type === 'gym') { trainDone = gymDone && walk >= need; trainPct = (gymDone ? 0.5 : 0) + 0.5 * clamp(walk / need, 0, 1); trainName = sess ? sess.name : 'Gym'; trainLabel = (gymDone ? 'Gym ✓' : 'Gym') + ' + incline walk ' + Math.round(walk) + '/' + need + ' min'; }
+  else if (type === 'gym') { var alt = k >= OP.bankFrom && d.steps >= 11000 + (need > OP.walkMin ? 2000 : 0); trainDone = gymDone && (walk >= need || alt); trainPct = (gymDone ? 0.5 : 0) + 0.5 * clamp(walk / need, 0, 1); trainName = sess ? sess.name : 'Gym'; trainLabel = (gymDone ? 'Gym ✓' : 'Gym') + ' + incline walk ' + Math.round(walk) + '/' + need + ' min'; }
   else if (type === 'football') { trainDone = footDone; trainPct = footDone ? 1 : 0; trainName = 'Football'; trainLabel = footDone ? Math.round(footballMinutes(d)) + ' min played' : 'Log your minutes after the game'; }
-  else { trainDone = !!d.recover || gymDone || footDone; trainPct = trainDone ? 1 : 0; trainName = 'Recover'; trainLabel = 'Rest day: stretch or walk'; }
+  else { var rb = opBoost(s, k), rw = rb ? rb.walk : 0;
+    if (rw) { trainDone = walk >= rw; trainPct = clamp(walk / rw, 0, 1); trainName = 'Incline walk'; trainLabel = Math.round(walk) + ' / ' + rw + ' min incline (red: back on the line)'; }
+    else { trainDone = !!d.recover || gymDone || footDone; trainPct = trainDone ? 1 : 0; trainName = 'Recover'; trainLabel = 'Rest day: stretch or walk'; } }
   var treatAllowed = mode !== 'diet' || OP.treatDays.indexOf(type) >= 0;   // one treat, football days only
   var treatDone = mode === 'off' ? true : mode === 'iceland' ? tr.n <= 1 : !treatAllowed ? (logged && tr.n === 0 && !tr.banned.length) : logged && tr.n <= 1 && tr.kcal <= OP.treatMax && !tr.banned.length;
   var treatLabel = mode === 'off' ? 'Day off' : !treatAllowed && tr.n ? 'Treats are football days only' : !treatAllowed ? 'None today — treats are football days only' : tr.banned.length ? esc0(tr.banned[0].name) + ' is banned unless it is your treat' : tr.n > 1 ? tr.n + ' treats today, 1 allowed' : tr.n === 1 ? nf(tr.kcal) + ' kcal' + (mode === 'diet' ? ' of ' + OP.treatMax + ' max' : '') : mode === 'iceland' ? 'One a day' : logged ? 'None today' : 'One allowed, ' + OP.treatMax + ' kcal max';
   var map = {
-    bowl: { done: relaxed || bowlDone(d), label: relaxed ? 'Not needed today' : bowlDone(d) ? 'Eaten' : 'Before 10am · 377 kcal, 72g protein' },
+    bowl: { done: relaxed || bowlDone(d, k), label: relaxed ? 'Not needed today' : bowlDone(d, k) ? 'Eaten' : k >= OP.breakfastFrom ? 'Before 10am · 30g+ protein (no yogurt)' : 'Before 10am · 377 kcal, 72g protein' },
     calories: { done: foodOk, val: tot.cal, target: ct, unit: 'kcal', label: nf(tot.cal) + ' / ' + nf(ct) + ' max' + (mode === 'off' ? '' : ' · ' + Math.round(tot.p) + '/' + P + 'g protein'), pct: clamp(ct ? tot.cal / ct : 0, 0, 1) },
-    steps: { done: mode === 'off' || d.steps >= st, val: d.steps, target: st, unit: '', label: nf(d.steps) + ' / ' + nf(st), pct: clamp(st ? d.steps / st : 0, 0, 1) },
+    steps: { done: mode === 'off' || d.steps >= st || (type === 'rest' && mode === 'diet' && k >= OP.bankFrom && d.steps >= st - 4000 && walk >= 15), val: d.steps, target: st, unit: '', label: nf(d.steps) + ' / ' + nf(st), pct: clamp(st ? d.steps / st : 0, 0, 1) },
     training: { done: trainDone, label: trainLabel, pct: trainPct, name: trainName },
     treat: { done: treatDone, label: treatLabel },
-    weigh: { done: d.weight != null || opNoWeigh(k), label: d.weight != null ? d.weight + 'kg' : opNoWeigh(k) ? 'No weigh-ins until 15 Dec' : 'Morning, fasted, after the toilet' },
+    weigh: { done: d.weight != null || opNoWeigh(k), label: d.weight != null ? d.weight + 'kg' : opNoWeigh(k) ? 'No weigh-ins until you are home (14 Dec)' : 'Morning, fasted, after the toilet' },
     lights: { done: relaxed || !!d.lightsOut, label: mode === 'iceland' ? 'Holiday' : mode === 'off' ? 'Day off' : lightsLabel(s.targets.lightsOut) }
   };
   return OP_QUESTS.map(function (q) { var m = map[q.id]; return { id: q.id, name: m.name || q.name, icon: q.icon, xp: q.xp, gold: q.gold, done: !!m.done, val: m.val == null ? (m.done ? 1 : 0) : m.val, target: m.target == null ? 1 : m.target, unit: m.unit || '', label: m.label, pct: m.pct == null ? (m.done ? 1 : 0) : m.pct }; });
@@ -2472,31 +2471,51 @@ function opTracker(s, k) {
   var cur = last ? last.kg : OP.startKg, curDay = last ? last.key : OP.start, plan = r1(opLine(curDay)), diff = r1(cur - plan), age = diffDays(curDay, kk);
   var cps = OP.checkpoints.map(function (c) { var w = c.date <= kk ? weighNear(s, c.date) : null; return { date: c.date, kg: c.kg, past: c.date < kk || (c.date === kk && !!w), actual: w ? w.kg : null, hit: w ? w.kg <= c.kg + 1e-9 : null, daysLeft: Math.max(0, diffDays(kk, c.date)) }; });
   var next = cps.filter(function (c) { return c.date >= kk && c.hit == null; })[0] || cps.filter(function (c) { return c.date >= kk; })[0] || null;
-  var hold = isIceland(kk) || (opNoWeigh(kk) && age > 0), state = !last ? 'none' : hold ? 'hold' : diff <= 0 ? 'green' : diff <= 0.3 ? 'amber' : 'red';
+  var cpw = null; OP.checkpoints.forEach(function (c) { if (c.ceil && last && last.key >= c.date && diffDays(c.date, last.key) <= 1) cpw = c; });
+  var water = !!(cpw && last && last.kg <= cpw.ceil && diff > 0);   // inside the holiday-salt range on the day after Iceland
+  var hold = isIceland(kk) || (opNoWeigh(kk) && age > 0) || water, state = !last ? 'none' : hold ? 'hold' : diff <= 0 ? 'green' : diff <= 0.3 ? 'amber' : 'red';
+  var cpToday = OP.checkpoints.filter(function (c) { return c.date === (last ? last.key : '') || c.date === kk; })[0];
   var total = OP.startKg - OP.target, lost = r1(OP.startKg - cur);
   return { cur: cur, curDay: curDay, age: age, stale: !hold && !!last && age >= 3, weighed: !!last, avg7: rollingAvg(s, kk), plan: plan, planToday: r1(opLine(kk)), diff: diff, state: state, next: next, checkpoints: cps,
     daysLeft: Math.max(0, diffDays(kk, OP.end)), toGo: r1(Math.max(0, cur - OP.target)), lost: lost, pct: clamp(lost / total, 0, 1), target: OP.target, startKg: OP.startKg,
     // said plainly whenever you are behind: there is almost no slack in this plan
-    warn: state === 'amber' || state === 'red' ? 'The margin is about 0.1kg. A few slips from here finishes around 80.3–80.5kg, not 79.9.' : '' };
+    note: cpToday && cpToday.note ? cpToday.note : water ? cpw.note : '',
+    warn: state === 'amber' ? 'Amber: +2k steps a day until a weigh-in puts you back on the line.' : state === 'red' ? 'Red: +2k steps and +20 min incline a day until a weigh-in puts you back on the line.' : state === 'green' && diff < -0.2 ? 'Ahead of the line. Being ahead is not permission to relax — bank the buffer.' : '' };
 }
 /* the deficit bank: 47,000 kcal to lose the fat. A day counts once its food is logged (a day with nothing logged banks
    nothing); a day in surplus takes out of the bank, whatever kind of day it was. */
 function opBank(s, k) {
   if (!hasOp(s)) return null;
-  var B = isObj(s.op.bank) && isKey(s.op.bank.from) ? s.op.bank : { from: OP.start, kg: OP.startKg, need: OP.need }, NEED = B.need, FROM = B.from;
-  var banked = 0, missing = [], days = [], kk = k > OP.end ? addDays(OP.end, 1) : k;
+  var B = isObj(s.op.bank) && isKey(s.op.bank.from) ? s.op.bank : { from: OP.start, kg: OP.startKg, need: OP.need }, NEED = B.need, FROM = B.from, END = OP.bankEnd;
+  var banked = 0, missing = [], days = [], kk = k > END ? addDays(END, 1) : k;
   rangeKeys(FROM, addDays(kk, -1)).forEach(function (dk) {
     var d = s.days[dk];
     if (d && d.foods.length) { var v = deficit(s, d); banked += v; days.push({ day: dk, deficit: v, mode: opMode(s, dk) }); }
     else { days.push({ day: dk, deficit: 0, mode: opMode(s, dk), missing: true }); if (opMode(s, dk) === 'diet') missing.push(dk); }
   });
-  var td = k <= OP.end ? s.days[k] : null, today = td && td.foods.length ? deficit(s, td) : null, dietLeft = 0, dietTotal = 0, dietDone = 0;
-  rangeKeys(FROM, OP.end).forEach(function (dk) { if (opMode(s, dk) !== 'diet') return; dietTotal++; if (dk >= kk) dietLeft++; else dietDone++; });
-  var iceLeft = 0, iceTotal = 0; rangeKeys(FROM, OP.end).forEach(function (dk) { if (!isIceland(dk)) return; iceTotal++; if (dk >= kk) iceLeft++; });
-  var left = Math.max(0, NEED - banked), fromIce = iceLeft * OP.icelandDeficit;   // the holiday is planned at about 500 a day, so the diet days do not have to cover it
-  var perDay = dietLeft ? Math.ceil(Math.max(0, left - fromIce) / dietLeft / 10) * 10 : null, should = Math.round(NEED * dietDone / Math.max(1, dietTotal));
-  return { need: NEED, from: FROM, fromKg: B.kg, banked: Math.round(banked), left: Math.round(left), iceLeft: iceLeft, fromIce: fromIce, pct: NEED ? clamp(banked / NEED, 0, 1) : 1, dietLeft: dietLeft, dietTotal: dietTotal, perDay: perDay, planPerDay: Math.round(Math.max(0, NEED - iceTotal * OP.icelandDeficit) / Math.max(1, dietTotal)), today: today,
-    should: should, behind: Math.round(should - banked), missing: missing, days: days, kgFat: r2(banked / 7700) };
+  var td = k <= END ? s.days[k] : null, today = td && td.foods.length ? deficit(s, td) : null;
+  // what is still planned: Iceland at ~400 a day, each football day at ~1,600, Christmas at about +300. The normal days carry the rest.
+  var c = { normal: 0, normalLeft: 0, foot: 0, footLeft: 0, ice: 0, iceLeft: 0, xmas: 0, xmasLeft: 0, diet: 0, dietDone: 0 };
+  rangeKeys(FROM, END).forEach(function (dk) {
+    var m = opMode(s, dk), fut = dk >= kk;
+    if (m === 'iceland') { c.ice++; if (fut) c.iceLeft++; return; }
+    if (m === 'off') { c.xmas++; if (fut) c.xmasLeft++; return; }
+    if (m !== 'diet') return;
+    c.diet++; if (!fut) c.dietDone++;
+    if (dayType(s, dk) === 'football') { c.foot++; if (fut) c.footLeft++; } else { c.normal++; if (fut) c.normalLeft++; }
+  });
+  var planned = c.iceLeft * OP.icelandDeficit + c.footLeft * OP.dayDeficit.football - c.xmasLeft * OP.xmasSurplus;
+  var left = Math.max(0, NEED - banked), r10 = function (v) { return Math.round(v / 5) * 5; };
+  var perDay = c.normalLeft ? r10(Math.max(0, left - planned) / c.normalLeft) : null;
+  var NEED2 = Math.max(0, Math.round((B.kg - OP.stretch) * 7700)), left2 = Math.max(0, NEED2 - banked), perDay2 = c.normalLeft ? r10(Math.max(0, left2 - planned) / c.normalLeft) : null;
+  var plannedAll = c.ice * OP.icelandDeficit + c.foot * OP.dayDeficit.football - c.xmas * OP.xmasSurplus;
+  var planPerDay = c.normal ? r10(Math.max(0, NEED - plannedAll) / c.normal) : null;
+  var should = Math.round(NEED * c.dietDone / Math.max(1, c.diet));
+  return { need: NEED, need2: NEED2, from: FROM, fromKg: B.kg, end: END, banked: Math.round(banked), left: Math.round(left), left2: Math.round(left2),
+    iceLeft: c.iceLeft, fromIce: c.iceLeft * OP.icelandDeficit, footLeft: c.footLeft, xmasLeft: c.xmasLeft, planned: Math.round(planned),
+    pct: NEED ? clamp(banked / NEED, 0, 1) : 1, dietLeft: c.normalLeft + c.footLeft, dietTotal: c.diet, normalLeft: c.normalLeft,
+    perDay: perDay, perDay2: perDay2, stretch: OP.stretch, planPerDay: planPerDay, footDeficit: OP.dayDeficit.football, weekPlan: OP.pattern.reduce(function (a, t) { return a + (OP.dayDeficit[t] || 0); }, 0), weekNeed: OP.dayDeficit.football + 6 * (perDay || 0),
+    today: today, should: should, behind: Math.round(should - banked), missing: missing, days: days, kgFat: r2(banked / 7700) };
 }
 /* over the calorie cap today: the steps that cover it (35 kcal per 1,000 steps) */
 function opOver(s, k) {
@@ -2565,10 +2584,10 @@ function confirmOpFinish(s, k) { var f = opFinish(s, k); if (!f || !f.weighed) r
    were judged by. Bosses already beaten stay beaten; every other boss is drawn onto a new day between now and 30 Dec
    (no bosses in Iceland), some days two, and a boss that had escaped comes back with a harder challenge. Heroes already
    freed stay freed; the rest are spread evenly from 86.5kg so the last one breaks free at 80.0kg. */
-var OP_V = 3;   // 1 OPERATION 79.9 · 2 OPERATION 80.0 · 3 Agent: Ice (bank from 0, easiest bosses that wait for you)
+var OP_V = 4;   // 1 OPERATION 79.9 · 2 OPERATION 80.0 · 3 Agent: Ice · 4 the final push of 5 Dec (bank from 82.8kg, 150g protein, new week)
 function ensureOp(s, todayK) {
   if (hasOp(s) && (s.op.v || 1) >= OP_V) return false;
-  var again = hasOp(s);   // an earlier operation is being replaced: its won bosses and freed heroes stay won and freed
+  var again = hasOp(s), prevV = again ? (+s.op.v || 1) : 0;   // an earlier operation is being replaced: its won bosses and freed heroes stay won and freed
   var k = isKey(todayK) ? todayK : dayKey(); if (k < OP.start) k = OP.start; if (k > OP.end) k = OP.end;
   var hs = heroStatus(s, k), had = hs.milestones.filter(function (x) { return x.hit; }).map(function (x) { return x.hitDay || OP.start; });
   var rest = []; for (var i = 0; i < DUELS.length; i++) if (!s.duels.won[i]) rest.push(i);   // everything still standing, missed ones included, goes back in the draw
@@ -2576,18 +2595,29 @@ function ensureOp(s, todayK) {
   // XP changes; the new targets apply from today. Starting fresh: from 13 Nov the operation's checklist judges the day.
   var cut = again ? k : OP.judgeFrom;
   freezeDays(s, cut, false);
+  if (again && prevV < 4) {   // 5 Dec plan: weights ~200 (was 240) and incline 10 kcal/min (was 7). Days already lived keep the burn they were judged by.
+    var oldLv = { light: 180, moderate: 240, high: 300 }, oldInc = num(s.tdee.inclinePerMin, 7);
+    Object.keys(s.days).forEach(function (dk) { if (dk >= k) return; (s.days[dk].activities || []).forEach(function (a) {
+      if (a.kc > 0) return;
+      if (a.type === 'gym' && oldLv[a.lvl]) a.kc = oldLv[a.lvl];
+      if (a.type === 'incline' && a.min > 0) a.kc = Math.round(a.min * oldInc);
+    }); });
+  }
   Object.keys(s.days).forEach(function (dk) { if (dk >= cut && s.days[dk].tg) delete s.days[dk].tg; }); // from the cut the new checklist judges the day
   var T = s.targets;
   T.calDay = [OP.cal, OP.cal, OP.cal, OP.cal, OP.cal, OP.cal, OP.cal]; T.cal = { gym: OP.cal, football: OP.cal, rest: OP.cal }; T.floor = FLOOR_MIN;
   T.protein = OP.protein; T.fat = OP.fat; T.fibre = OP.fibre; T.fibreQuest = OP.fibre; T.carbsMin = 70; T.carbsMax = 110; T.waterMl = 3000; T.lightsOut = '23:00';
-  T.stepsDay = OP.stepsDay.slice(); T.steps = 13000; T.stepsMin = 10000;
+  T.stepsDay = OP.stepsDay.slice(); T.steps = 10000; T.stepsMin = 4000;   // gym days only need ~4k on top of the incline, so a 4k gym day owes nothing the next day
   s.week.pattern = OP.pattern.slice();
   s.plan.checkpoints = clone(OP.checkpoints); s.plan.deloads = s.plan.deloads.filter(function (d) { return d[1] < OP.start; });
-  s.tdee.base = 1900; s.tdee.perKSteps = 35; s.tdee.footballPerHour = 700; s.tdee.inclinePerMin = 7;
+  s.tdee.base = 1900; s.tdee.perKSteps = 35; s.tdee.footballPerHour = 700; s.tdee.inclinePerMin = 10;   // incline at 12%, 3.5mph, hands off the rails
   s.profile.goalKg = OP.target; s.profile.seasonEnd = OP.end;
   rangeKeys(OP.iceland[0], OP.iceland[1]).forEach(function (dk) { s.overrides[dk] = 'rest'; });
-  Object.keys(s.overrides).forEach(function (dk) { if (dk >= OP.start && !isIceland(dk) && s.overrides[dk] === 'rest') delete s.overrides[dk]; }); // the old holiday dates are no longer rest days
-  // heroes
+  Object.keys(s.overrides).forEach(function (dk) { if (dk >= OP.start && !isIceland(dk) && s.overrides[dk] === 'rest' && OP.restDays.indexOf(dk) < 0 && dk >= k) delete s.overrides[dk]; }); // old holiday dates are no longer rest days
+  OP.restDays.forEach(function (dk) { if (dk >= k) s.overrides[dk] = 'rest'; });
+  // heroes and bosses: Agent: Ice (v3) already spread them to 31 Dec; a later upgrade leaves both exactly as they are
+  var keepDraw = prevV >= 3;
+  if (!keepDraw) {
   var left = HEROES.length - had.length, needs = []; for (var j = 1; j <= left; j++) needs.push(r2(OP.startKg - j * (OP.startKg - OP.heroAt) / left));
   s.heroes.op = { day: OP.start, from: OP.startKg, had: had, needs: needs };   // the rest spread evenly, the last at 80.1kg
   // bosses
@@ -2601,9 +2631,14 @@ function ensureOp(s, todayK) {
     while (at < rest.length) sched[rest[at++]] = days[days.length - 1];
     s.duels.op = { day: k, sched: sched, hard: {}, easy: true, ice: true };   // nothing comes back harder; every challenge is at its Ice level and waits for you
   }
+  }
   // the bank restarts at 0 today and asks only for what gets the latest weight to 80.0 by 31 Dec
-  var ws = weightSeries(s).filter(function (x) { return x.key >= OP.start && x.key <= k; }), lw = ws.length ? ws[ws.length - 1].kg : null, fromKg = lw && lw > OP.target ? lw : OP.startKg;
-  s.op = { v: OP_V, at: k, name: OP.name, bank: { from: k, kg: r1(fromKg), need: Math.max(0, Math.round((fromKg - OP.target) * 7700)) } };
+  // from 5 Dec the plan sets it: 82.8kg that morning, 2.8kg of fat = 21,560 kcal, counted from 5 Dec to 30 Dec
+  var bank;
+  if (k >= OP.bankFrom) bank = { from: OP.bankFrom, kg: OP.bankKg, need: Math.round((OP.bankKg - OP.target) * 7700) };
+  else { var ws = weightSeries(s).filter(function (x) { return x.key >= OP.start && x.key <= k; }), lw = ws.length ? ws[ws.length - 1].kg : null, fromKg = lw && lw > OP.target ? lw : OP.startKg;
+    bank = { from: k, kg: r1(fromKg), need: Math.max(0, Math.round((fromKg - OP.target) * 7700)) }; }
+  s.op = { v: OP_V, at: k, name: OP.name, bank: bank };
   return true;
 }
 
@@ -2634,7 +2669,7 @@ var API = {
   syncDecision: syncDecision, dayHasData: dayHasData, loggedDays: loggedDays, stateSummary: stateSummary, HEROES: HEROES, HERO_KG: HERO_KG, heroMilestones: heroMilestones, THEMES: THEMES, LIGHT_THEMES: LIGHT_THEMES, cleanPhoto: cleanPhoto, AURA: AURA, auraInfo: auraInfo, auraOrder: auraOrder, auraToday: auraToday, auraDiscovered: auraDiscovered, auraPalette: auraPalette, seededRandom: seededRandom, HERO_DROP: HERO_DROP, HERO_WEEKS: HERO_WEEKS, validHeroOrder: validHeroOrder, shuffledHeroes: shuffledHeroes, heroInfo: heroInfo, lockHeroWeeks: lockHeroWeeks, recheckHeroWeek: recheckHeroWeek, heroStatus: heroStatus, DUELS: DUELS, DUEL_ART: DUEL_ART, DUEL_CUT: DUEL_CUT, DUEL_TASKS: DUEL_TASKS, DUEL_GYM_ONLY: DUEL_GYM_ONLY, DUEL_LINES: DUEL_LINES, duelStart: duelStart, duelPlan: duelPlan, duelInfo: duelInfo, duelDay: duelDay, duelStatus: duelStatus, duelsToday: duelsToday, defeatDuel: defeatDuel, undoDuel: undoDuel, duelSummary: duelSummary, duelTitles: duelTitles,
   createStore: createStore, STORE_KEY: STORE_KEY, exportState: exportState, importState: importState, noticeLines: noticeLines,
   OP: OP, OP_V: OP_V, GYM_LEVELS: GYM_LEVELS, FOOT_INT: FOOT_INT, OP_QUESTS: OP_QUESTS, OP_PROGRAM: OP_PROGRAM, OP_VERSES: OP_VERSES, OP_MOTIVE: OP_MOTIVE, opMotive: opMotive, hasOp: hasOp, inOp: inOp, isIceland: isIceland, opMode: opMode, opCap: opCap, opNoWeigh: opNoWeigh, opVerse: opVerse,
-  isBannedFood: isBannedFood, opTreats: opTreats, bowlDone: bowlDone, inclineMinutes: inclineMinutes, gymKcal: gymKcal, footballKcal: footballKcal, inclineKcal: inclineKcal, weighNear: weighNear, opBoost: opBoost, opWalkNeed: opWalkNeed,
+  isBannedFood: isBannedFood, opLimits: opLimits, opTreats: opTreats, bowlDone: bowlDone, inclineMinutes: inclineMinutes, gymKcal: gymKcal, footballKcal: footballKcal, inclineKcal: inclineKcal, weighNear: weighNear, opBoost: opBoost, opMissed: opMissed, OP_STEPS: OP_STEPS, opDebloat: opDebloat, opAfterFootball: opAfterFootball, opWalkNeed: opWalkNeed,
   opQuests: opQuests, opLine: opLine, opTracker: opTracker, opBank: opBank, opOver: opOver, opMissing: opMissing, opWeek: opWeek, opMuscle: opMuscle, opFinish: opFinish, confirmOpFinish: confirmOpFinish, ensureOp: ensureOp, duelOp: duelOp, heroOp: heroOp
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = API;

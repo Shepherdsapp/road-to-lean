@@ -1485,3 +1485,36 @@ html:not(.light) .toast{-webkit-backdrop-filter:none;backdrop-filter:none;backgr
 .dock .tab[data-act="settings"]{--c:var(--ink-2)}
 .pace-line{margin-top:10px;font-size:13px;color:var(--ink-2)}
 .pace-line b{color:#fff;font-variant-numeric:tabular-nums}
+
+/* 7. The final push (5 Dec): more glow, still smooth. Every glow here is a painted shadow or a fixed gradient, drawn once
+      and never animated, so scrolling costs the same as before. The one moving light is on the tracker card: a soft halo
+      that breathes by changing only its opacity, which the GPU does on its own. */
+html:not(.light) .win.opcard{border-color:color-mix(in srgb,var(--c) 34%,rgba(255,255,255,.06));
+  box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 0 0 1px color-mix(in srgb,var(--c) 10%,transparent) inset,
+    0 0 26px -8px color-mix(in srgb,var(--c) 55%,transparent),0 10px 22px -12px rgba(0,0,0,.85),0 30px 60px -30px rgba(0,0,0,.95)}
+html:not(.light) .win.opcard::before{content:"";position:absolute;left:12%;right:12%;top:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 90%,#fff),transparent);box-shadow:0 0 12px 1px color-mix(in srgb,var(--c) 70%,transparent)}
+.win.opcard{position:relative}
+.op-big b{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--c) 70%,transparent))}
+.op-pill{box-shadow:0 0 18px -4px color-mix(in srgb,var(--c) 80%,transparent)}
+.optrack::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;opacity:.25;
+  box-shadow:0 0 34px 2px color-mix(in srgb,var(--c) 55%,transparent);will-change:opacity;animation:opBreath 3.6s ease-in-out infinite}
+@keyframes opBreath{50%{opacity:.75}}
+.op-fill{box-shadow:0 0 14px color-mix(in srgb,var(--c) 80%,transparent)}
+.op-me{box-shadow:0 0 0 3px rgba(255,255,255,.2),0 0 16px 3px color-mix(in srgb,var(--c) 90%,transparent)}
+.bar>i{box-shadow:0 0 12px -1px currentColor}
+.bankbar i{box-shadow:0 0 16px rgba(124,240,192,.7)}
+.glow{text-shadow:0 0 14px currentColor}
+.plan3 b{text-shadow:0 0 16px rgba(255,255,255,.12)}
+.op-warn.good{--c:var(--good)}
+.op-ends em{font-style:normal;font-size:11px}
+.alert.amber{border-color:rgba(255,207,122,.45);background:rgba(255,207,122,.08)}
+.alert.glowcard{box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 0 22px -8px rgba(var(--acc),.7),0 10px 22px -14px rgba(0,0,0,.85)}
+.alert.red{box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 0 22px -10px rgba(255,107,142,.8),0 10px 22px -14px rgba(0,0,0,.85)}
+.opverse .vtext{font-size:15.5px;line-height:1.55;color:var(--ink);font-style:italic;margin:2px 0 10px;text-shadow:0 0 18px rgba(255,227,163,.18)}
+.opverse .vref{font-size:14px;letter-spacing:.02em;text-shadow:0 0 14px rgba(255,227,163,.55)}
+.opmotive .mline{text-shadow:0 0 20px rgba(var(--acc),.25)}
+.quest.done .qicon,.qicon.done{box-shadow:0 0 16px -2px rgba(124,240,192,.75)}
+.rkb.climb,.brand{filter:drop-shadow(0 0 10px rgba(var(--acc),.55))}
+html:not(.light) .dock{box-shadow:0 1px 0 rgba(var(--acc-hi),.18) inset,0 0 30px -10px rgba(var(--acc),.55),0 24px 60px -12px #000}
+@media (prefers-reduced-motion:reduce){.optrack::after{animation:none}}

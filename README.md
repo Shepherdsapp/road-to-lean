@@ -354,3 +354,19 @@ always saved.
 
 Tests: `node test/run-core.js` (126) and `node test/op-tests.js` (48), including upgrades from 79.9 and from 80.0 with
 XP, level, past ticks and every logged day checked unchanged.
+
+## KAIZEN · Final Push (5 Dec 2026) — season version 4
+
+The updated plan of Sat 5 Dec, built into the app. Opening the app (or Settings → Update the app) applies it once.
+
+- **Bank** restarts at 0 from 82.8kg on 5 Dec: 2.8kg = 21,560 kcal, counted to 30 Dec. Still planned: Iceland 6 × 400, football 18 Dec 1,600, Christmas +300. The 18 normal days carry the rest: **~990 a day for 80.0, ~1,035 for 79.9**. A planned week banks ~7,780.
+- **Targets**: 1,450 floor, protein 150g, fat <50g, fibre 25g+, 3L water, one treat ≤150 on football days only.
+- **Week**: Sun legs + abs (after church), Mon chest/back/biceps, Tue shoulders/triceps/legs, Wed + Thu rest, Fri football, Sat upper. Gym days ~4k steps + 25 min incline (or no incline and ~11k); rest days ~16k (or 12k + 15 min incline); football 1.5h + ~10k. Sat 5 Dec is a rest day.
+- **Burn**: weights ~200 (150/200/250), incline 10 kcal/min, football 700/hr. Days before 5 Dec keep the burn they were judged by (old rates stamped on their activities), so no past tick, XP or level changes.
+- **Iceland** 8–13 Dec up to 1,900. **Christmas Day** up to 2,200, the only cheat day.
+- **Checkpoints**: 5 Dec 82.8 · 8 Dec 82.4 ⚖️ · 14 Dec 82.1 (82.3–82.6 holiday salt is held, not red) · 20 Dec 81.3 ⚖️ · 21 Dec 81.1 · 25 Dec 80.6 · 26 Dec 81.0 (Christmas water) · 31 Dec 80.0 ⚖️ (27 Dec is also a weigh-in).
+- **Status**: GREEN at/under the line. AMBER (≤0.3 over): +2k steps a day until back on the line. RED (>0.3 over): +2k steps and +20 min incline a day until back on the line. A missed diet day (logged, banked under 300): +5k steps next day.
+- **Breakfast quest** is now "Protein breakfast" (30g+ before 10am, no yogurt) from 5 Dec; earlier days keep the yogurt-bowl rule.
+- **Alerts**: debloat list the 3 days before each weigh-in, plain low-salt dinner before 7pm the night before, legs-hold-water note after football, limit-list warnings (takeaway, milk chocolate, biryani/fried rice >300g, parotta ×2) that never fail a tick.
+- **Verses**: the five NIV verses Pavi chose (Hebrews 12:11, Galatians 6:9, Philippians 3:14, Philippians 4:13, Proverbs 25:28), one a day in full.
+- **Look**: static glows on the season cards, big numbers, bars and dock; one opacity-only breathing halo on the tracker. Bosses and heroes left exactly as Agent: Ice drew them.
